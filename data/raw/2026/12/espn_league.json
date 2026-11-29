@@ -894,7 +894,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-11-28T04:39:15.000Z",
+  "syncedAt": "2026-11-29T22:07:57.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -913,7 +913,7 @@
       "name": "Brock Bowers",
       "pos": "TE",
       "proTeamId": 13,
-      "slot": "TE"
+      "slot": "BN"
      },
      {
       "espnId": 3953687,
@@ -1004,20 +1004,20 @@
       "slot": "BN"
      },
      {
-      "espnId": 5081397,
-      "injuryStatus": "NORMAL",
-      "name": "Dylan Sampson",
-      "pos": "RB",
-      "proTeamId": 5,
-      "slot": "BN"
-     },
-     {
       "espnId": -16019,
       "injuryStatus": "NORMAL",
       "name": "Giants D/ST",
       "pos": "D/ST",
       "proTeamId": 19,
       "slot": "D/ST"
+     },
+     {
+      "espnId": 4576297,
+      "injuryStatus": "NORMAL",
+      "name": "AJ Barner",
+      "pos": "TE",
+      "proTeamId": 26,
+      "slot": "TE"
      }
     ],
     "teamId": 1
@@ -1409,7 +1409,7 @@
       "name": "Jordan Mason",
       "pos": "RB",
       "proTeamId": 16,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4832800,
@@ -1417,7 +1417,7 @@
       "name": "Denzel Boston",
       "pos": "WR",
       "proTeamId": 5,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4685247,
@@ -1465,7 +1465,7 @@
       "name": "Chris Rodriguez Jr.",
       "pos": "RB",
       "proTeamId": 30,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4569559,
@@ -1473,7 +1473,7 @@
       "name": "Devaughn Vele",
       "pos": "WR",
       "proTeamId": 18,
-      "slot": "BN"
+      "slot": "WR"
      }
     ],
     "teamId": 5
@@ -2085,7 +2085,7 @@
       "name": "Ashton Jeanty",
       "pos": "RB",
       "proTeamId": 13,
-      "slot": "RB"
+      "slot": "FLEX"
      },
      {
       "espnId": 4239996,
@@ -2181,7 +2181,7 @@
       "name": "Rhamondre Stevenson",
       "pos": "RB",
       "proTeamId": 17,
-      "slot": "FLEX"
+      "slot": "RB"
      },
      {
       "espnId": 4038441,
@@ -2551,6 +2551,6 @@
   ],
   "week": 12
  },
- "fetchedAt": "2026-11-28T04:39:15Z",
+ "fetchedAt": "2026-11-29T22:07:57Z",
  "source": "espn_league"
 }
