@@ -584,7 +584,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Questionable",
    "name": "Christian Watson",
    "opponent": "LAR",
    "playerId": "8167",
@@ -843,7 +843,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Questionable",
    "name": "Tyler Higbee",
    "opponent": "GB",
    "playerId": "3271",
@@ -2254,7 +2254,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Questionable",
    "name": "Dallas Goedert",
    "opponent": "DAL",
    "playerId": "5022",
@@ -2466,7 +2466,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Questionable",
    "name": "Jalen Royals",
    "opponent": "BUF",
    "playerId": "12505",
@@ -3356,6 +3356,7 @@
     "rec_10_19": 1.0,
     "rec_5_9": 1.0,
     "rec_air_yd": 14.0,
+    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 12.0,
     "rec_tgt": 5.0,
@@ -3370,7 +3371,7 @@
     "tm_st_snp": 31.0
    },
    "team": "CHI",
-   "updatedAt": 1795788507776,
+   "updatedAt": 1796162939943,
    "week": 12
   },
   {
@@ -3542,6 +3543,7 @@
     "bonus_fd_rb": 2.0,
     "gms_active": 1.0,
     "gp": 1.0,
+    "off_snp": 7.0,
     "pass_rush_yd": 27.0,
     "pts_half_ppr": 2.7,
     "pts_ppr": 2.7,
@@ -3553,10 +3555,13 @@
     "rush_rec_yd": 27.0,
     "rush_yac": 6.0,
     "rush_yd": 27.0,
-    "rush_ypa": 3.86
+    "rush_ypa": 3.86,
+    "tm_def_snp": 48.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 27.0
    },
    "team": "DEN",
-   "updatedAt": 1796080141487,
+   "updatedAt": 1796173748532,
    "week": 12
   },
   {
@@ -4447,13 +4452,16 @@
     "pts_ppr": 21.8,
     "pts_std": 21.8,
     "q1_rush_yd": 8.0,
+    "rec_drop": 1.0,
     "rec_tgt": 1.0,
     "rush_att": 12.0,
+    "rush_btkl": 1.0,
     "rush_lng": 7.0,
     "rush_rec_yd": 38.0,
     "rush_rz_att": 5.0,
     "rush_td": 3.0,
     "rush_td_lng": 1.0,
+    "rush_yac": 21.0,
     "rush_yd": 38.0,
     "rush_ypa": 3.17,
     "tm_def_snp": 70.0,
@@ -4461,7 +4469,7 @@
     "tm_st_snp": 28.0
    },
    "team": "JAX",
-   "updatedAt": 1796051339085,
+   "updatedAt": 1796159346202,
    "week": 12
   },
   {
@@ -4744,6 +4752,7 @@
     "rush_rec_yd": 28.0,
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -1.0,
+    "rush_yac": 11.0,
     "rush_yd": 28.0,
     "rush_ypa": 4.0,
     "st_snp": 3.0,
@@ -4752,7 +4761,7 @@
     "tm_st_snp": 26.0
    },
    "team": "NE",
-   "updatedAt": 1796051346144,
+   "updatedAt": 1796155749190,
    "week": 12
   },
   {
@@ -5150,7 +5159,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "IR",
    "name": "Deshaun Watson",
    "opponent": "LV",
    "playerId": "4017",
@@ -5357,18 +5366,13 @@
     "kr_lng": 33.0,
     "kr_yd": 77.0,
     "kr_ypa": 25.67,
-    "off_snp": 5.0,
     "pr": 1.0,
     "pts_half_ppr": -2.0,
     "pts_ppr": -2.0,
-    "pts_std": -2.0,
-    "st_snp": 10.0,
-    "tm_def_snp": 61.0,
-    "tm_off_snp": 63.0,
-    "tm_st_snp": 27.0
+    "pts_std": -2.0
    },
    "team": "ARI",
-   "updatedAt": 1796051332281,
+   "updatedAt": 1796162936317,
    "week": 12
   },
   {
@@ -5866,7 +5870,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Questionable",
    "name": "Derius Davis",
    "opponent": "NE",
    "playerId": "10234",
@@ -5974,6 +5978,7 @@
     "rec": 1.0,
     "rec_20_29": 1.0,
     "rec_air_yd": 1.0,
+    "rec_drop": 1.0,
     "rec_lng": 20.0,
     "rec_tgt": 2.0,
     "rec_yar": 19.0,
@@ -5981,12 +5986,14 @@
     "rec_ypr": 20.0,
     "rec_ypt": 10.0,
     "rush_att": 13.0,
+    "rush_btkl": 2.0,
     "rush_fd": 1.0,
     "rush_lng": 18.0,
     "rush_rec_yd": 74.0,
     "rush_rz_att": 3.0,
     "rush_tkl_loss": 2.0,
     "rush_tkl_loss_yd": -7.0,
+    "rush_yac": 39.0,
     "rush_yd": 54.0,
     "rush_ypa": 4.15,
     "st_snp": 6.0,
@@ -5995,7 +6002,7 @@
     "tm_st_snp": 31.0
    },
    "team": "NYJ",
-   "updatedAt": 1796051342563,
+   "updatedAt": 1796155745852,
    "week": 12
   },
   {
@@ -6288,6 +6295,7 @@
     "rush_rz_att": 2.0,
     "rush_td": 1.0,
     "rush_td_lng": 9.0,
+    "rush_yac": 8.0,
     "rush_yd": 43.0,
     "rush_ypa": 6.14,
     "tm_def_snp": 59.0,
@@ -6295,7 +6303,7 @@
     "tm_st_snp": 28.0
    },
    "team": "TEN",
-   "updatedAt": 1796051339227,
+   "updatedAt": 1796152141612,
    "week": 12
   },
   {
@@ -7305,6 +7313,7 @@
     "rec": 1.0,
     "rec_10_19": 1.0,
     "rec_air_yd": -2.0,
+    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 11.0,
     "rec_tgt": 3.0,
@@ -7318,7 +7327,7 @@
     "tm_st_snp": 34.0
    },
    "team": "HOU",
-   "updatedAt": 1796051339001,
+   "updatedAt": 1796152140864,
    "week": 12
   },
   {
@@ -7463,7 +7472,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "IR",
    "name": "Malik Washington",
    "opponent": "NYJ",
    "playerId": "11610",
@@ -7689,6 +7698,7 @@
     "rush_lng": 4.0,
     "rush_rec_yd": 48.0,
     "rush_rz_att": 2.0,
+    "rush_yac": 5.0,
     "rush_yd": 13.0,
     "rush_ypa": 1.86,
     "tm_def_snp": 62.0,
@@ -7696,11 +7706,11 @@
     "tm_st_snp": 34.0
    },
    "team": "HOU",
-   "updatedAt": 1796051339019,
+   "updatedAt": 1796152140910,
    "week": 12
   },
   {
-   "injuryStatus": "Questionable",
+   "injuryStatus": null,
    "name": "Ollie Gordon II",
    "opponent": "NYJ",
    "playerId": "12495",
@@ -7734,10 +7744,12 @@
     "rec_ypr": 6.86,
     "rec_ypt": 6.86,
     "rush_att": 16.0,
+    "rush_btkl": 1.0,
     "rush_fd": 3.0,
     "rush_lng": 12.0,
     "rush_rec_yd": 113.0,
     "rush_rz_att": 1.0,
+    "rush_yac": 32.0,
     "rush_yd": 65.0,
     "rush_ypa": 4.06,
     "tm_def_snp": 54.0,
@@ -7745,7 +7757,7 @@
     "tm_st_snp": 31.0
    },
    "team": "MIA",
-   "updatedAt": 1796051342448,
+   "updatedAt": 1796155745771,
    "week": 12
   },
   {
@@ -7825,6 +7837,7 @@
     "rush_td_lng": 4.0,
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -1.0,
+    "rush_yac": 38.0,
     "rush_yd": 100.0,
     "rush_ypa": 4.55,
     "tm_def_snp": 57.0,
@@ -7832,7 +7845,7 @@
     "tm_st_snp": 26.0
    },
    "team": "LAC",
-   "updatedAt": 1796051345939,
+   "updatedAt": 1796155749009,
    "week": 12
   },
   {
@@ -8016,6 +8029,7 @@
     "rush_rz_att": 1.0,
     "rush_tkl_loss": 2.0,
     "rush_tkl_loss_yd": -11.0,
+    "rush_yac": 1.0,
     "rush_yd": 25.0,
     "rush_ypa": 5.0,
     "tm_def_snp": 57.0,
@@ -8023,7 +8037,7 @@
     "tm_st_snp": 26.0
    },
    "team": "LAC",
-   "updatedAt": 1796051345991,
+   "updatedAt": 1796155749048,
    "week": 12
   },
   {
@@ -8100,6 +8114,7 @@
     "q1_rush_yd": 5.0,
     "rec": 1.0,
     "rec_0_4": 1.0,
+    "rec_drop": 1.0,
     "rec_rz_tgt": 2.0,
     "rec_tgt": 4.0,
     "rush_att": 2.0,
@@ -8107,6 +8122,7 @@
     "rush_rec_yd": 1.0,
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -4.0,
+    "rush_yac": 4.0,
     "rush_yd": 1.0,
     "rush_ypa": 0.5,
     "st_snp": 8.0,
@@ -8115,7 +8131,7 @@
     "tm_st_snp": 31.0
    },
    "team": "MIA",
-   "updatedAt": 1796051342370,
+   "updatedAt": 1796144951265,
    "week": 12
   },
   {
@@ -8243,6 +8259,7 @@
     "rec": 1.0,
     "rec_0_4": 1.0,
     "rec_air_yd": -5.0,
+    "rec_drop": 1.0,
     "rec_lng": 3.0,
     "rec_rz_tgt": 1.0,
     "rec_tgt": 3.0,
@@ -8257,6 +8274,7 @@
     "rush_rz_att": 5.0,
     "rush_tkl_loss": 2.0,
     "rush_tkl_loss_yd": -6.0,
+    "rush_yac": 44.0,
     "rush_yd": 83.0,
     "rush_ypa": 4.15,
     "tm_def_snp": 77.0,
@@ -8264,7 +8282,7 @@
     "tm_st_snp": 34.0
    },
    "team": "BAL",
-   "updatedAt": 1796051339127,
+   "updatedAt": 1796159345989,
    "week": 12
   },
   {
@@ -8538,6 +8556,7 @@
     "rush_rz_att": 5.0,
     "rush_td": 3.0,
     "rush_td_lng": 15.0,
+    "rush_yac": 36.0,
     "rush_yd": 109.0,
     "rush_ypa": 6.06,
     "tm_def_snp": 73.0,
@@ -8545,7 +8564,7 @@
     "tm_st_snp": 26.0
    },
    "team": "NE",
-   "updatedAt": 1796051346141,
+   "updatedAt": 1796155749188,
    "week": 12
   },
   {
@@ -8583,7 +8602,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Questionable",
    "name": "Brenton Strange",
    "opponent": "TEN",
    "playerId": "9480",
@@ -9243,6 +9262,7 @@
     "rush_att": 1.0,
     "rush_lng": 3.0,
     "rush_rec_yd": 3.0,
+    "rush_yac": 1.0,
     "rush_yd": 3.0,
     "rush_ypa": 3.0,
     "tm_def_snp": 59.0,
@@ -9250,7 +9270,7 @@
     "tm_st_snp": 28.0
    },
    "team": "TEN",
-   "updatedAt": 1796051339172,
+   "updatedAt": 1796152141559,
    "week": 12
   },
   {
@@ -9505,6 +9525,7 @@
     "rush_lng": 26.0,
     "rush_rec_yd": 65.0,
     "rush_rz_att": 2.0,
+    "rush_yac": 23.0,
     "rush_yd": 43.0,
     "rush_ypa": 5.38,
     "st_snp": 6.0,
@@ -9513,7 +9534,7 @@
     "tm_st_snp": 28.0
    },
    "team": "JAX",
-   "updatedAt": 1796051339059,
+   "updatedAt": 1796152141432,
    "week": 12
   },
   {
@@ -9852,12 +9873,14 @@
     "rec_ypr": 3.4,
     "rec_ypt": 3.4,
     "rush_att": 20.0,
+    "rush_btkl": 2.0,
     "rush_fd": 5.0,
     "rush_lng": 10.0,
     "rush_rec_yd": 92.0,
     "rush_rz_att": 2.0,
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -2.0,
+    "rush_yac": 42.0,
     "rush_yd": 75.0,
     "rush_ypa": 3.75,
     "tm_def_snp": 59.0,
@@ -9865,7 +9888,7 @@
     "tm_st_snp": 28.0
    },
    "team": "TEN",
-   "updatedAt": 1796051339152,
+   "updatedAt": 1796159346293,
    "week": 12
   },
   {
@@ -10142,7 +10165,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Out",
+   "injuryStatus": "Doubtful",
    "name": "Zonovan Knight",
    "opponent": "WAS",
    "playerId": "8122",
@@ -10200,6 +10223,7 @@
     "rec_20_29": 1.0,
     "rec_30_39": 1.0,
     "rec_air_yd": 67.0,
+    "rec_drop": 1.0,
     "rec_fd": 3.0,
     "rec_lng": 38.0,
     "rec_tgt": 5.0,
@@ -10214,7 +10238,7 @@
     "tm_st_snp": 31.0
    },
    "team": "NYJ",
-   "updatedAt": 1796051342523,
+   "updatedAt": 1796144951478,
    "week": 12
   },
   {
@@ -10283,7 +10307,6 @@
     "rec_10_19": 1.0,
     "rec_5_9": 2.0,
     "rec_air_yd": 12.0,
-    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 11.0,
     "rec_rz_tgt": 1.0,
@@ -10298,7 +10321,7 @@
     "tm_st_snp": 27.0
    },
    "team": "WAS",
-   "updatedAt": 1796080129374,
+   "updatedAt": 1796166541647,
    "week": 12
   },
   {
@@ -10333,6 +10356,7 @@
     "rush_att": 1.0,
     "rush_lng": 2.0,
     "rush_rec_yd": 20.0,
+    "rush_yac": 2.0,
     "rush_yd": 2.0,
     "rush_ypa": 2.0,
     "tm_def_snp": 73.0,
@@ -10340,7 +10364,7 @@
     "tm_st_snp": 26.0
    },
    "team": "NE",
-   "updatedAt": 1796051346052,
+   "updatedAt": 1796155749122,
    "week": 12
   },
   {
@@ -10857,6 +10881,7 @@
     "rush_att": 1.0,
     "rush_lng": 1.0,
     "rush_rec_yd": 11.0,
+    "rush_yac": 1.0,
     "rush_yd": 1.0,
     "rush_ypa": 1.0,
     "st_snp": 10.0,
@@ -10865,11 +10890,11 @@
     "tm_st_snp": 28.0
    },
    "team": "JAX",
-   "updatedAt": 1796051339080,
+   "updatedAt": 1796152141450,
    "week": 12
   },
   {
-   "injuryStatus": "Questionable",
+   "injuryStatus": "Out",
    "name": "Tyler Shough",
    "opponent": "CIN",
    "playerId": "12545",
@@ -10962,7 +10987,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Questionable",
+   "injuryStatus": "Doubtful",
    "name": "Antonio Williams",
    "opponent": "ARI",
    "playerId": "13301",
@@ -11305,7 +11330,7 @@
    "week": 12
   },
   {
-   "injuryStatus": null,
+   "injuryStatus": "Questionable",
    "name": "Jameis Winston",
    "opponent": "IND",
    "playerId": "2306",
@@ -11542,6 +11567,7 @@
     "rec_10_19": 1.0,
     "rec_5_9": 1.0,
     "rec_air_yd": -8.0,
+    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 19.0,
     "rec_tgt": 3.0,
@@ -11556,6 +11582,7 @@
     "rush_rz_att": 1.0,
     "rush_td": 1.0,
     "rush_td_lng": 3.0,
+    "rush_yac": 2.0,
     "rush_yd": 41.0,
     "rush_ypa": 5.13,
     "st_snp": 1.0,
@@ -11564,7 +11591,7 @@
     "tm_st_snp": 34.0
    },
    "team": "BAL",
-   "updatedAt": 1796051339123,
+   "updatedAt": 1796159345980,
    "week": 12
   },
   {
@@ -11621,6 +11648,7 @@
     "pts_half_ppr": 2.3,
     "pts_ppr": 2.3,
     "pts_std": 2.3,
+    "rec_drop": 1.0,
     "rec_tgt": 2.0,
     "rush_att": 11.0,
     "rush_fd": 1.0,
@@ -11629,6 +11657,7 @@
     "rush_rz_att": 4.0,
     "rush_tkl_loss": 2.0,
     "rush_tkl_loss_yd": -5.0,
+    "rush_yac": 11.0,
     "rush_yd": 23.0,
     "rush_ypa": 2.09,
     "st_snp": 1.0,
@@ -11637,7 +11666,7 @@
     "tm_st_snp": 31.0
    },
    "team": "NYJ",
-   "updatedAt": 1796051342570,
+   "updatedAt": 1796155745856,
    "week": 12
   },
   {
@@ -11939,7 +11968,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Questionable",
+   "injuryStatus": "Doubtful",
    "name": "Kimani Vidal",
    "opponent": "NE",
    "playerId": "11647",
@@ -11974,6 +12003,7 @@
     "rush_rec_yd": 39.0,
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -2.0,
+    "rush_yac": 9.0,
     "rush_yd": 19.0,
     "rush_ypa": 3.8,
     "st_snp": 8.0,
@@ -11982,7 +12012,7 @@
     "tm_st_snp": 26.0
    },
    "team": "LAC",
-   "updatedAt": 1796051345967,
+   "updatedAt": 1796155749018,
    "week": 12
   },
   {
@@ -12153,6 +12183,7 @@
     "rush_att": 1.0,
     "rush_lng": 11.0,
     "rush_rec_yd": 11.0,
+    "rush_yac": 11.0,
     "rush_yd": 11.0,
     "rush_ypa": 11.0,
     "tm_def_snp": 54.0,
@@ -12160,7 +12191,7 @@
     "tm_st_snp": 31.0
    },
    "team": "MIA",
-   "updatedAt": 1796051342434,
+   "updatedAt": 1796155745766,
    "week": 12
   },
   {
@@ -12396,6 +12427,7 @@
     "rush_att": 2.0,
     "rush_lng": 4.0,
     "rush_rec_yd": 4.0,
+    "rush_yac": 3.0,
     "rush_yd": 4.0,
     "rush_ypa": 2.0,
     "st_snp": 17.0,
@@ -12405,7 +12437,7 @@
     "tm_st_snp": 26.0
    },
    "team": "NE",
-   "updatedAt": 1796051346067,
+   "updatedAt": 1796155749130,
    "week": 12
   },
   {
@@ -12754,6 +12786,7 @@
     "rush_rec_yd": 49.0,
     "rush_tkl_loss": 2.0,
     "rush_tkl_loss_yd": -5.0,
+    "rush_yac": 16.0,
     "rush_yd": 35.0,
     "rush_ypa": 2.69,
     "tm_def_snp": 62.0,
@@ -12761,7 +12794,7 @@
     "tm_st_snp": 34.0
    },
    "team": "HOU",
-   "updatedAt": 1796051339007,
+   "updatedAt": 1796152140866,
    "week": 12
   },
   {
@@ -13179,7 +13212,7 @@
    "week": 12
   },
   {
-   "injuryStatus": "Questionable",
+   "injuryStatus": null,
    "name": "Zach Charbonnet",
    "opponent": "SF",
    "playerId": "9753",
@@ -13445,6 +13478,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rec_yd": 47.0,
+    "off_snp": 53.0,
     "pts_half_ppr": 10.7,
     "pts_ppr": 13.7,
     "pts_std": 7.7,
@@ -13460,10 +13494,13 @@
     "rec_yd": 77.0,
     "rec_ypr": 12.83,
     "rec_ypt": 12.83,
-    "rush_rec_yd": 77.0
+    "rush_rec_yd": 77.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796101747464,
+   "updatedAt": 1796134151492,
    "week": 12
   },
   {
@@ -13479,6 +13516,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rec_yd": 14.0,
+    "off_snp": 31.0,
     "pts_half_ppr": 1.9,
     "pts_ppr": 2.4,
     "pts_std": 1.4,
@@ -13493,10 +13531,13 @@
     "rec_yd": 14.0,
     "rec_ypr": 14.0,
     "rec_ypt": 4.67,
-    "rush_rec_yd": 14.0
+    "rush_rec_yd": 14.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796101747412,
+   "updatedAt": 1796134151434,
    "week": 12
   },
   {
@@ -13512,6 +13553,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rec_yd": 6.0,
+    "off_snp": 62.0,
     "pts_half_ppr": 6.4,
     "pts_ppr": 8.9,
     "pts_std": 3.9,
@@ -13521,6 +13563,7 @@
     "rec_10_19": 1.0,
     "rec_5_9": 3.0,
     "rec_air_yd": 26.0,
+    "rec_drop": 1.0,
     "rec_fd": 2.0,
     "rec_lng": 16.0,
     "rec_rz_tgt": 1.0,
@@ -13529,10 +13572,13 @@
     "rec_yd": 39.0,
     "rec_ypr": 7.8,
     "rec_ypt": 4.88,
-    "rush_rec_yd": 39.0
+    "rush_rec_yd": 39.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796101747331,
+   "updatedAt": 1796159359437,
    "week": 12
   },
   {
@@ -13549,6 +13595,7 @@
     "kr_lng": 35.0,
     "kr_yd": 174.0,
     "kr_ypa": 24.86,
+    "off_snp": 8.0,
     "pts_half_ppr": 1.4,
     "pts_ppr": 1.9,
     "pts_std": 0.9,
@@ -13561,10 +13608,14 @@
     "rec_yd": 9.0,
     "rec_ypr": 9.0,
     "rec_ypt": 9.0,
-    "rush_rec_yd": 9.0
+    "rush_rec_yd": 9.0,
+    "st_snp": 7.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796098893570,
+   "updatedAt": 1796137750855,
    "week": 12
   },
   {
@@ -13583,6 +13634,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rec_yd": 102.0,
+    "off_snp": 45.0,
     "pts_half_ppr": 25.2,
     "pts_ppr": 28.2,
     "pts_std": 22.2,
@@ -13602,10 +13654,13 @@
     "rec_yd": 162.0,
     "rec_ypr": 27.0,
     "rec_ypt": 23.14,
-    "rush_rec_yd": 162.0
+    "rush_rec_yd": 162.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796101747438,
+   "updatedAt": 1796134151469,
    "week": 12
   },
   {
@@ -13619,6 +13674,7 @@
     "gms_active": 1.0,
     "gp": 1.0,
     "gs": 1.0,
+    "off_snp": 49.0,
     "pts_half_ppr": 1.0,
     "pts_ppr": 1.5,
     "pts_std": 0.5,
@@ -13632,10 +13688,13 @@
     "rec_yd": 5.0,
     "rec_ypr": 5.0,
     "rec_ypt": 2.5,
-    "rush_rec_yd": 5.0
+    "rush_rec_yd": 5.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796101747411,
+   "updatedAt": 1796134151431,
    "week": 12
   },
   {
@@ -13703,6 +13762,7 @@
     "kr_lng": 28.0,
     "kr_yd": 28.0,
     "kr_ypa": 28.0,
+    "off_snp": 6.0,
     "pass_rush_yd": -3.0,
     "pr": 3.0,
     "pr_lng": 11.0,
@@ -13718,10 +13778,14 @@
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -4.0,
     "rush_yd": -3.0,
-    "rush_ypa": -1.5
+    "rush_ypa": -1.5,
+    "st_snp": 7.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796096519871,
+   "updatedAt": 1796134151428,
    "week": 12
   },
   {
@@ -13735,6 +13799,7 @@
     "bonus_rec_te": 3.0,
     "gms_active": 1.0,
     "gp": 1.0,
+    "off_snp": 10.0,
     "pts_half_ppr": 5.1,
     "pts_ppr": 6.6,
     "pts_std": 3.6,
@@ -13751,10 +13816,14 @@
     "rec_ypr": 12.0,
     "rec_ypt": 9.0,
     "rush_rec_yd": 36.0,
-    "st_tkl_solo": 1.0
+    "st_snp": 17.0,
+    "st_tkl_solo": 1.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796098030242,
+   "updatedAt": 1796137750830,
    "week": 12
   },
   {
@@ -13769,6 +13838,7 @@
     "gms_active": 1.0,
     "gp": 1.0,
     "h1_rec_yd": 13.0,
+    "off_snp": 18.0,
     "pts_half_ppr": 4.3,
     "pts_ppr": 6.3,
     "pts_std": 2.3,
@@ -13784,10 +13854,14 @@
     "rec_yd": 23.0,
     "rec_ypr": 5.75,
     "rec_ypt": 5.75,
-    "rush_rec_yd": 23.0
+    "rush_rec_yd": 23.0,
+    "st_snp": 4.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796097138251,
+   "updatedAt": 1796137750793,
    "week": 12
   },
   {
@@ -13809,11 +13883,15 @@
     "pts_half_ppr": 8.0,
     "pts_ppr": 8.0,
     "pts_std": 8.0,
+    "st_snp": 14.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0,
     "xpa": 5.0,
     "xpm": 5.0
    },
    "team": "CAR",
-   "updatedAt": 1796096683365,
+   "updatedAt": 1796134151432,
    "week": 12
   },
   {
@@ -13834,6 +13912,7 @@
     "h1_rush_yd": 20.0,
     "idp_tkl": 1.0,
     "idp_tkl_solo": 1.0,
+    "off_snp": 71.0,
     "pass_air_yd": 175.0,
     "pass_att": 46.0,
     "pass_cmp": 31.0,
@@ -13860,11 +13939,15 @@
     "rush_fd": 1.0,
     "rush_lng": 18.0,
     "rush_rec_yd": 20.0,
+    "rush_yac": 7.0,
     "rush_yd": 20.0,
-    "rush_ypa": 10.0
+    "rush_ypa": 10.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796098893531,
+   "updatedAt": 1796159359391,
    "week": 12
   },
   {
@@ -13881,6 +13964,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rec_yd": 26.0,
+    "off_snp": 59.0,
     "pts_half_ppr": 8.5,
     "pts_ppr": 11.0,
     "pts_std": 6.0,
@@ -13890,6 +13974,7 @@
     "rec_20_29": 1.0,
     "rec_5_9": 3.0,
     "rec_air_yd": 30.0,
+    "rec_drop": 1.0,
     "rec_fd": 2.0,
     "rec_lng": 26.0,
     "rec_rz_tgt": 1.0,
@@ -13898,10 +13983,13 @@
     "rec_yd": 60.0,
     "rec_ypr": 12.0,
     "rec_ypt": 7.5,
-    "rush_rec_yd": 60.0
+    "rush_rec_yd": 60.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796101747282,
+   "updatedAt": 1796159359378,
    "week": 12
   },
   {
@@ -13915,6 +14003,7 @@
     "gms_active": 1.0,
     "gp": 1.0,
     "h1_rec_yd": 5.0,
+    "off_snp": 13.0,
     "pts_half_ppr": 1.0,
     "pts_ppr": 1.5,
     "pts_std": 0.5,
@@ -13928,10 +14017,13 @@
     "rec_yd": 5.0,
     "rec_ypr": 5.0,
     "rec_ypt": 5.0,
-    "rush_rec_yd": 5.0
+    "rush_rec_yd": 5.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796089027966,
+   "updatedAt": 1796134151476,
    "week": 12
   },
   {
@@ -13948,6 +14040,7 @@
     "h1_rec_yd": 30.0,
     "idp_tkl": 1.0,
     "idp_tkl_solo": 1.0,
+    "off_snp": 47.0,
     "pts_half_ppr": 6.1,
     "pts_idp": 2.0,
     "pts_ppr": 7.6,
@@ -13964,10 +14057,13 @@
     "rec_yd": 46.0,
     "rec_ypr": 15.33,
     "rec_ypt": 7.67,
-    "rush_rec_yd": 46.0
+    "rush_rec_yd": 46.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796098893580,
+   "updatedAt": 1796137750859,
    "week": 12
   },
   {
@@ -13989,6 +14085,7 @@
     "gs": 1.0,
     "h1_rec_yd": 15.0,
     "h1_rush_yd": 97.0,
+    "off_snp": 55.0,
     "pass_rush_yd": 198.0,
     "pts_half_ppr": 42.0,
     "pts_ppr": 44.0,
@@ -13999,6 +14096,7 @@
     "rec_0_4": 3.0,
     "rec_10_19": 1.0,
     "rec_air_yd": -9.0,
+    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 11.0,
     "rec_rz_tgt": 2.0,
@@ -14009,6 +14107,7 @@
     "rec_ypt": 4.4,
     "rush_40p": 2.0,
     "rush_att": 25.0,
+    "rush_btkl": 1.0,
     "rush_fd": 7.0,
     "rush_lng": 71.0,
     "rush_rec_yd": 220.0,
@@ -14017,11 +14116,15 @@
     "rush_td_lng": 3.0,
     "rush_tkl_loss": 3.0,
     "rush_tkl_loss_yd": -6.0,
+    "rush_yac": 149.0,
     "rush_yd": 198.0,
-    "rush_ypa": 7.92
+    "rush_ypa": 7.92,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796101747433,
+   "updatedAt": 1796159359547,
    "week": 12
   },
   {
@@ -14038,6 +14141,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_pass_yd": 195.0,
+    "off_snp": 61.0,
     "pass_air_yd": 164.0,
     "pass_att": 29.0,
     "pass_cmp": 22.0,
@@ -14060,10 +14164,13 @@
     "pts_half_ppr": 20.16,
     "pts_ppr": 20.16,
     "pts_std": 20.16,
-    "q1_pass_yd": 63.0
+    "q1_pass_yd": 63.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796097545394,
+   "updatedAt": 1796134151445,
    "week": 12
   },
   {
@@ -14083,6 +14190,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rush_yd": 44.0,
+    "off_snp": 51.0,
     "pass_rush_yd": 144.0,
     "pts_half_ppr": 28.7,
     "pts_ppr": 29.7,
@@ -14101,6 +14209,7 @@
     "rec_ypt": 6.5,
     "rush_40p": 1.0,
     "rush_att": 15.0,
+    "rush_btkl": 1.0,
     "rush_fd": 5.0,
     "rush_lng": 69.0,
     "rush_rec_yd": 157.0,
@@ -14111,11 +14220,15 @@
     "rush_td_lng": 69.0,
     "rush_tkl_loss": 1.0,
     "rush_tkl_loss_yd": -6.0,
+    "rush_yac": 36.0,
     "rush_yd": 144.0,
-    "rush_ypa": 9.6
+    "rush_ypa": 9.6,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796101747304,
+   "updatedAt": 1796159359392,
    "week": 12
   },
   {
@@ -14131,6 +14244,7 @@
     "gms_active": 1.0,
     "gp": 1.0,
     "h1_rec_yd": 12.0,
+    "off_snp": 37.0,
     "penalty": 1.0,
     "penalty_yd": 10.0,
     "pts_half_ppr": 9.4,
@@ -14140,6 +14254,7 @@
     "rec_0_4": 1.0,
     "rec_5_9": 2.0,
     "rec_air_yd": 7.0,
+    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 9.0,
     "rec_rz_tgt": 1.0,
@@ -14150,10 +14265,14 @@
     "rec_yd": 19.0,
     "rec_ypr": 6.33,
     "rec_ypt": 4.75,
-    "rush_rec_yd": 19.0
+    "rush_rec_yd": 19.0,
+    "st_snp": 4.0,
+    "tm_def_snp": 71.0,
+    "tm_off_snp": 61.0,
+    "tm_st_snp": 28.0
    },
    "team": "CAR",
-   "updatedAt": 1796097419679,
+   "updatedAt": 1796159359573,
    "week": 12
   },
   {
@@ -14168,6 +14287,7 @@
     "gms_active": 1.0,
     "gp": 1.0,
     "gs": 1.0,
+    "off_snp": 27.0,
     "pr": 2.0,
     "pr_lng": 10.0,
     "pr_yd": 17.0,
@@ -14178,6 +14298,7 @@
     "rec": 1.0,
     "rec_20_29": 1.0,
     "rec_air_yd": 14.0,
+    "rec_drop": 1.0,
     "rec_fd": 1.0,
     "rec_lng": 23.0,
     "rec_tgt": 3.0,
@@ -14185,10 +14306,14 @@
     "rec_yd": 23.0,
     "rec_ypr": 23.0,
     "rec_ypt": 7.67,
-    "rush_rec_yd": 23.0
+    "rush_rec_yd": 23.0,
+    "st_snp": 3.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796101747274,
+   "updatedAt": 1796159359367,
    "week": 12
   },
   {
@@ -14205,6 +14330,7 @@
     "gp": 1.0,
     "gs": 1.0,
     "h1_rec_yd": 59.0,
+    "off_snp": 66.0,
     "pts_half_ppr": 16.9,
     "pts_ppr": 20.4,
     "pts_std": 13.4,
@@ -14213,6 +14339,7 @@
     "rec_10_19": 2.0,
     "rec_5_9": 5.0,
     "rec_air_yd": 49.0,
+    "rec_drop": 1.0,
     "rec_fd": 4.0,
     "rec_lng": 19.0,
     "rec_rz_tgt": 2.0,
@@ -14223,13 +14350,16 @@
     "rec_yd": 74.0,
     "rec_ypr": 10.57,
     "rec_ypt": 8.22,
-    "rush_rec_yd": 74.0
+    "rush_rec_yd": 74.0,
+    "tm_def_snp": 61.0,
+    "tm_off_snp": 71.0,
+    "tm_st_snp": 28.0
    },
    "team": "TB",
-   "updatedAt": 1796101747268,
+   "updatedAt": 1796159359361,
    "week": 12
   }
  ],
- "fetchedAt": "2026-12-01T12:17:49Z",
+ "fetchedAt": "2026-12-02T13:18:07Z",
  "source": "sleeper_stats"
 }

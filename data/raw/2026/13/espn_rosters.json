@@ -908,7 +908,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-12-01T12:17:51.000Z",
+  "syncedAt": "2026-12-02T13:18:09.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -927,7 +927,7 @@
       "name": "Brock Bowers",
       "pos": "TE",
       "proTeamId": 13,
-      "slot": "BN"
+      "slot": "IR"
      },
      {
       "espnId": 3953687,
@@ -943,7 +943,7 @@
       "name": "Jordan Addison",
       "pos": "WR",
       "proTeamId": 16,
-      "slot": "IR"
+      "slot": "BN"
      },
      {
       "espnId": -16023,
@@ -1010,28 +1010,28 @@
       "slot": "WR"
      },
      {
-      "espnId": 3117256,
-      "injuryStatus": "NORMAL",
-      "name": "Dalton Schultz",
-      "pos": "TE",
-      "proTeamId": 34,
-      "slot": "BN"
-     },
-     {
-      "espnId": -16019,
-      "injuryStatus": "NORMAL",
-      "name": "Giants D/ST",
-      "pos": "D/ST",
-      "proTeamId": 19,
-      "slot": "BN"
-     },
-     {
       "espnId": 4576297,
       "injuryStatus": "NORMAL",
       "name": "AJ Barner",
       "pos": "TE",
       "proTeamId": 26,
       "slot": "TE"
+     },
+     {
+      "espnId": 3912547,
+      "injuryStatus": "NORMAL",
+      "name": "Sam Darnold",
+      "pos": "QB",
+      "proTeamId": 26,
+      "slot": "BN"
+     },
+     {
+      "espnId": -16022,
+      "injuryStatus": "NORMAL",
+      "name": "Cardinals D/ST",
+      "pos": "D/ST",
+      "proTeamId": 22,
+      "slot": "BN"
      }
     ],
     "teamId": 1
@@ -1273,7 +1273,7 @@
       "name": "Kenneth Walker III",
       "pos": "RB",
       "proTeamId": 12,
-      "slot": "IR"
+      "slot": "RB"
      },
      {
       "espnId": 4685702,
@@ -1321,7 +1321,7 @@
       "name": "Jonah Coleman",
       "pos": "RB",
       "proTeamId": 7,
-      "slot": "RB"
+      "slot": "FLEX"
      },
      {
       "espnId": 4427095,
@@ -1337,7 +1337,7 @@
       "name": "KC Concepcion",
       "pos": "WR",
       "proTeamId": 5,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": -16030,
@@ -1447,7 +1447,7 @@
       "name": "Josh Jacobs",
       "pos": "RB",
       "proTeamId": 9,
-      "slot": "IR"
+      "slot": "FLEX"
      },
      {
       "espnId": 4723820,
@@ -1455,7 +1455,7 @@
       "name": "Omar Cooper Jr.",
       "pos": "WR",
       "proTeamId": 20,
-      "slot": "BN"
+      "slot": "IR"
      },
      {
       "espnId": -16034,
@@ -1471,7 +1471,7 @@
       "name": "Emmett Johnson",
       "pos": "RB",
       "proTeamId": 12,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4362619,
@@ -1981,7 +1981,7 @@
       "name": "Colston Loveland",
       "pos": "TE",
       "proTeamId": 3,
-      "slot": "TE"
+      "slot": "IR"
      },
      {
       "espnId": 4431452,
@@ -2013,7 +2013,7 @@
       "name": "Juwan Johnson",
       "pos": "TE",
       "proTeamId": 18,
-      "slot": "IR"
+      "slot": "TE"
      },
      {
       "espnId": 4038815,
@@ -2056,14 +2056,6 @@
       "slot": "WR"
      },
      {
-      "espnId": -16005,
-      "injuryStatus": "NORMAL",
-      "name": "Browns D/ST",
-      "pos": "D/ST",
-      "proTeamId": 5,
-      "slot": "D/ST"
-     },
-     {
       "espnId": 4837248,
       "injuryStatus": "NORMAL",
       "name": "Fernando Mendoza",
@@ -2078,6 +2070,14 @@
       "pos": "WR",
       "proTeamId": 30,
       "slot": "FLEX"
+     },
+     {
+      "espnId": -16021,
+      "injuryStatus": "NORMAL",
+      "name": "Eagles D/ST",
+      "pos": "D/ST",
+      "proTeamId": 21,
+      "slot": "D/ST"
      }
     ],
     "teamId": 10
@@ -2099,7 +2099,7 @@
       "name": "Ashton Jeanty",
       "pos": "RB",
       "proTeamId": 13,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4239996,
@@ -2107,7 +2107,7 @@
       "name": "Travis Etienne Jr.",
       "pos": "RB",
       "proTeamId": 18,
-      "slot": "FLEX"
+      "slot": "RB"
      },
      {
       "espnId": 16800,
@@ -2147,15 +2147,7 @@
       "name": "Keenan Allen",
       "pos": "WR",
       "proTeamId": 25,
-      "slot": "BN"
-     },
-     {
-      "espnId": 4569603,
-      "injuryStatus": "NORMAL",
-      "name": "Malik Washington",
-      "pos": "WR",
-      "proTeamId": 15,
-      "slot": "BN"
+      "slot": "WR"
      },
      {
       "espnId": 4426388,
@@ -2174,20 +2166,12 @@
       "slot": "D/ST"
      },
      {
-      "espnId": 4569682,
-      "injuryStatus": "NORMAL",
-      "name": "Audric Estime",
-      "pos": "RB",
-      "proTeamId": 18,
-      "slot": "BN"
-     },
-     {
       "espnId": 2991662,
       "injuryStatus": "NORMAL",
       "name": "Mack Hollins",
       "pos": "WR",
       "proTeamId": 17,
-      "slot": "WR"
+      "slot": "FLEX"
      },
      {
       "espnId": 4569173,
@@ -2195,7 +2179,7 @@
       "name": "Rhamondre Stevenson",
       "pos": "RB",
       "proTeamId": 17,
-      "slot": "RB"
+      "slot": "FLEX"
      },
      {
       "espnId": 4038441,
@@ -2203,6 +2187,22 @@
       "name": "Justice Hill",
       "pos": "RB",
       "proTeamId": 33,
+      "slot": "BN"
+     },
+     {
+      "espnId": 4432708,
+      "injuryStatus": "NORMAL",
+      "name": "Marvin Harrison Jr.",
+      "pos": "WR",
+      "proTeamId": 34,
+      "slot": "BN"
+     },
+     {
+      "espnId": 5081397,
+      "injuryStatus": "NORMAL",
+      "name": "Dylan Sampson",
+      "pos": "RB",
+      "proTeamId": 5,
       "slot": "BN"
      }
     ],
@@ -2233,7 +2233,7 @@
       "name": "Ladd McConkey",
       "pos": "WR",
       "proTeamId": 24,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4882093,
@@ -2273,7 +2273,7 @@
       "name": "Malachi Fields",
       "pos": "WR",
       "proTeamId": 19,
-      "slot": "BN"
+      "slot": "WR"
      },
      {
       "espnId": 4710855,
@@ -2316,11 +2316,11 @@
       "slot": "BN"
      },
      {
-      "espnId": 3116389,
+      "espnId": 4567156,
       "injuryStatus": "NORMAL",
-      "name": "Samaje Perine",
-      "pos": "RB",
-      "proTeamId": 4,
+      "name": "Treylon Burks",
+      "pos": "WR",
+      "proTeamId": 28,
       "slot": "BN"
      }
     ],
@@ -2352,14 +2352,6 @@
       "pos": "WR",
       "proTeamId": 27,
       "slot": "FLEX"
-     },
-     {
-      "espnId": 4372016,
-      "injuryStatus": "NORMAL",
-      "name": "Jaylen Waddle",
-      "pos": "WR",
-      "proTeamId": 7,
-      "slot": "WR"
      },
      {
       "espnId": 4430027,
@@ -2440,6 +2432,14 @@
       "pos": "D/ST",
       "proTeamId": 3,
       "slot": "BN"
+     },
+     {
+      "espnId": 4431268,
+      "injuryStatus": "NORMAL",
+      "name": "Chimere Dike",
+      "pos": "WR",
+      "proTeamId": 10,
+      "slot": "WR"
      }
     ],
     "teamId": 13
@@ -2469,7 +2469,7 @@
       "name": "Garrett Wilson",
       "pos": "WR",
       "proTeamId": 20,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 5083076,
@@ -2478,14 +2478,6 @@
       "pos": "TE",
       "proTeamId": 5,
       "slot": "TE"
-     },
-     {
-      "espnId": 4035687,
-      "injuryStatus": "NORMAL",
-      "name": "Michael Pittman Jr.",
-      "pos": "WR",
-      "proTeamId": 23,
-      "slot": "IR"
      },
      {
       "espnId": 3046779,
@@ -2549,7 +2541,7 @@
       "name": "RJ Harvey",
       "pos": "RB",
       "proTeamId": 7,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 17427,
@@ -2558,6 +2550,14 @@
       "pos": "K",
       "proTeamId": 3,
       "slot": "K"
+     },
+     {
+      "espnId": 4373626,
+      "injuryStatus": "NORMAL",
+      "name": "Tyler Allgeier",
+      "pos": "RB",
+      "proTeamId": 22,
+      "slot": "BN"
      }
     ],
     "teamId": 14
@@ -2565,6 +2565,6 @@
   ],
   "week": 13
  },
- "fetchedAt": "2026-12-01T12:17:51.000Z",
+ "fetchedAt": "2026-12-02T13:18:09.000Z",
  "source": "espn_rosters"
 }
