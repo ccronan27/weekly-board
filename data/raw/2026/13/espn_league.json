@@ -908,7 +908,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-12-02T13:18:09.000Z",
+  "syncedAt": "2026-12-03T01:58:19.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -927,7 +927,7 @@
       "name": "Brock Bowers",
       "pos": "TE",
       "proTeamId": 13,
-      "slot": "IR"
+      "slot": "BN"
      },
      {
       "espnId": 3953687,
@@ -975,7 +975,7 @@
       "name": "Kirk Cousins",
       "pos": "QB",
       "proTeamId": 16,
-      "slot": "QB"
+      "slot": "BN"
      },
      {
       "espnId": 5081432,
@@ -983,7 +983,7 @@
       "name": "Antonio Williams",
       "pos": "WR",
       "proTeamId": 28,
-      "slot": "BN"
+      "slot": "IR"
      },
      {
       "espnId": 4696981,
@@ -1023,7 +1023,7 @@
       "name": "Sam Darnold",
       "pos": "QB",
       "proTeamId": 26,
-      "slot": "BN"
+      "slot": "QB"
      },
      {
       "espnId": -16022,
@@ -1525,7 +1525,7 @@
       "name": "Rome Odunze",
       "pos": "WR",
       "proTeamId": 3,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4596448,
@@ -1557,7 +1557,7 @@
       "name": "Jalen Coker",
       "pos": "WR",
       "proTeamId": 29,
-      "slot": "BN"
+      "slot": "WR"
      },
      {
       "espnId": 4880281,
@@ -2134,20 +2134,12 @@
       "slot": "TE"
      },
      {
-      "espnId": 4571557,
-      "injuryStatus": "NORMAL",
-      "name": "Spencer Shrader",
-      "pos": "K",
-      "proTeamId": 11,
-      "slot": "K"
-     },
-     {
       "espnId": 15818,
       "injuryStatus": "NORMAL",
       "name": "Keenan Allen",
       "pos": "WR",
       "proTeamId": 25,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4426388,
@@ -2171,7 +2163,7 @@
       "name": "Mack Hollins",
       "pos": "WR",
       "proTeamId": 17,
-      "slot": "FLEX"
+      "slot": "WR"
      },
      {
       "espnId": 4569173,
@@ -2203,7 +2195,15 @@
       "name": "Dylan Sampson",
       "pos": "RB",
       "proTeamId": 5,
-      "slot": "BN"
+      "slot": "FLEX"
+     },
+     {
+      "espnId": 5081335,
+      "injuryStatus": "NORMAL",
+      "name": "Drew Stevens",
+      "pos": "K",
+      "proTeamId": 28,
+      "slot": "K"
      }
     ],
     "teamId": 11
@@ -2541,7 +2541,7 @@
       "name": "RJ Harvey",
       "pos": "RB",
       "proTeamId": 7,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 17427,
@@ -2557,7 +2557,7 @@
       "name": "Tyler Allgeier",
       "pos": "RB",
       "proTeamId": 22,
-      "slot": "BN"
+      "slot": "FLEX"
      }
     ],
     "teamId": 14
@@ -2565,6 +2565,6 @@
   ],
   "week": 13
  },
- "fetchedAt": "2026-12-02T13:18:09Z",
+ "fetchedAt": "2026-12-03T01:58:19Z",
  "source": "espn_league"
 }
