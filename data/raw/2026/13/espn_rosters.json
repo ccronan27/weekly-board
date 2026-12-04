@@ -908,7 +908,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-12-03T01:58:19.000Z",
+  "syncedAt": "2026-12-04T10:12:28.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -943,7 +943,7 @@
       "name": "Jordan Addison",
       "pos": "WR",
       "proTeamId": 16,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": -16023,
@@ -991,7 +991,7 @@
       "name": "Cam Skattebo",
       "pos": "RB",
       "proTeamId": 19,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4426385,
@@ -1053,7 +1053,7 @@
       "name": "Nico Collins",
       "pos": "WR",
       "proTeamId": 34,
-      "slot": "WR"
+      "slot": "FLEX"
      },
      {
       "espnId": 4361370,
@@ -1061,7 +1061,7 @@
       "name": "Chris Olave",
       "pos": "WR",
       "proTeamId": 18,
-      "slot": "FLEX"
+      "slot": "WR"
      },
      {
       "espnId": 4685278,
@@ -1085,7 +1085,7 @@
       "name": "Dalton Kincaid",
       "pos": "TE",
       "proTeamId": 2,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4360689,
@@ -1109,7 +1109,7 @@
       "name": "Brenton Strange",
       "pos": "TE",
       "proTeamId": 30,
-      "slot": "BN"
+      "slot": "TE"
      },
      {
       "espnId": 4371733,
@@ -1117,7 +1117,7 @@
       "name": "Kenny Gainwell",
       "pos": "RB",
       "proTeamId": 27,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": -16002,
@@ -1141,7 +1141,7 @@
       "name": "Pat Freiermuth",
       "pos": "TE",
       "proTeamId": 23,
-      "slot": "TE"
+      "slot": "BN"
      }
     ],
     "teamId": 2
@@ -1423,7 +1423,7 @@
       "name": "Jordan Mason",
       "pos": "RB",
       "proTeamId": 16,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4832800,
@@ -1431,14 +1431,6 @@
       "name": "Denzel Boston",
       "pos": "WR",
       "proTeamId": 5,
-      "slot": "WR"
-     },
-     {
-      "espnId": 4685247,
-      "injuryStatus": "NORMAL",
-      "name": "Braelon Allen",
-      "pos": "RB",
-      "proTeamId": 20,
       "slot": "BN"
      },
      {
@@ -1479,7 +1471,7 @@
       "name": "Chris Rodriguez Jr.",
       "pos": "RB",
       "proTeamId": 30,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4569559,
@@ -1487,6 +1479,14 @@
       "name": "Devaughn Vele",
       "pos": "WR",
       "proTeamId": 18,
+      "slot": "WR"
+     },
+     {
+      "espnId": 4372016,
+      "injuryStatus": "NORMAL",
+      "name": "Jaylen Waddle",
+      "pos": "WR",
+      "proTeamId": 7,
       "slot": "WR"
      }
     ],
@@ -1600,11 +1600,11 @@
       "slot": "D/ST"
      },
      {
-      "espnId": 4603186,
+      "espnId": 16733,
       "injuryStatus": "NORMAL",
-      "name": "Jack Bech",
+      "name": "Odell Beckham Jr.",
       "pos": "WR",
-      "proTeamId": 13,
+      "proTeamId": 16,
       "slot": "BN"
      }
     ],
@@ -1651,7 +1651,7 @@
       "name": "Tony Pollard",
       "pos": "RB",
       "proTeamId": 10,
-      "slot": "FLEX"
+      "slot": "RB"
      },
      {
       "espnId": 3054850,
@@ -1667,7 +1667,7 @@
       "name": "Kyle Monangai",
       "pos": "RB",
       "proTeamId": 3,
-      "slot": "RB"
+      "slot": "FLEX"
      },
      {
       "espnId": 12483,
@@ -1683,7 +1683,7 @@
       "name": "Michael Mayer",
       "pos": "TE",
       "proTeamId": 13,
-      "slot": "TE"
+      "slot": "BN"
      },
      {
       "espnId": 2985659,
@@ -1691,15 +1691,7 @@
       "name": "Wil Lutz",
       "pos": "K",
       "proTeamId": 7,
-      "slot": "BN"
-     },
-     {
-      "espnId": 4608810,
-      "injuryStatus": "NORMAL",
-      "name": "Tez Johnson",
-      "pos": "WR",
-      "proTeamId": 27,
-      "slot": "BN"
+      "slot": "K"
      },
      {
       "espnId": 5083754,
@@ -1715,7 +1707,7 @@
       "name": "Jason Sanders",
       "pos": "K",
       "proTeamId": 20,
-      "slot": "K"
+      "slot": "BN"
      },
      {
       "espnId": -16015,
@@ -1724,6 +1716,14 @@
       "pos": "D/ST",
       "proTeamId": 15,
       "slot": "D/ST"
+     },
+     {
+      "espnId": 4243331,
+      "injuryStatus": "NORMAL",
+      "name": "Cade Otton",
+      "pos": "TE",
+      "proTeamId": 27,
+      "slot": "TE"
      }
     ],
     "teamId": 7
@@ -1745,7 +1745,7 @@
       "name": "Breece Hall",
       "pos": "RB",
       "proTeamId": 20,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4595348,
@@ -1769,7 +1769,7 @@
       "name": "Tyler Warren",
       "pos": "TE",
       "proTeamId": 11,
-      "slot": "TE"
+      "slot": "BN"
      },
      {
       "espnId": 4569987,
@@ -1793,15 +1793,7 @@
       "name": "Deebo Samuel Sr.",
       "pos": "WR",
       "proTeamId": 25,
-      "slot": "BN"
-     },
-     {
-      "espnId": 4426338,
-      "injuryStatus": "NORMAL",
-      "name": "Bo Nix",
-      "pos": "QB",
-      "proTeamId": 7,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4360234,
@@ -1820,19 +1812,27 @@
       "slot": "BN"
      },
      {
-      "espnId": 3122840,
+      "espnId": 4360698,
       "injuryStatus": "NORMAL",
-      "name": "Deshaun Watson",
+      "name": "Joe Milton III",
       "pos": "QB",
-      "proTeamId": 5,
+      "proTeamId": 21,
       "slot": "QB"
      },
      {
-      "espnId": -16024,
+      "espnId": 4367209,
       "injuryStatus": "NORMAL",
-      "name": "Chargers D/ST",
+      "name": "Greg Dulcich",
+      "pos": "TE",
+      "proTeamId": 15,
+      "slot": "TE"
+     },
+     {
+      "espnId": -16008,
+      "injuryStatus": "NORMAL",
+      "name": "Lions D/ST",
       "pos": "D/ST",
-      "proTeamId": 24,
+      "proTeamId": 8,
       "slot": "D/ST"
      }
     ],
@@ -2008,14 +2008,6 @@
       "slot": "FLEX"
      },
      {
-      "espnId": 3929645,
-      "injuryStatus": "NORMAL",
-      "name": "Juwan Johnson",
-      "pos": "TE",
-      "proTeamId": 18,
-      "slot": "TE"
-     },
-     {
       "espnId": 4038815,
       "injuryStatus": "NORMAL",
       "name": "Rico Dowdle",
@@ -2078,6 +2070,14 @@
       "pos": "D/ST",
       "proTeamId": 21,
       "slot": "D/ST"
+     },
+     {
+      "espnId": 3117256,
+      "injuryStatus": "NORMAL",
+      "name": "Dalton Schultz",
+      "pos": "TE",
+      "proTeamId": 34,
+      "slot": "TE"
      }
     ],
     "teamId": 10
@@ -2565,6 +2565,6 @@
   ],
   "week": 13
  },
- "fetchedAt": "2026-12-03T01:58:19.000Z",
+ "fetchedAt": "2026-12-04T10:12:28.000Z",
  "source": "espn_rosters"
 }
