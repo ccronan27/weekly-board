@@ -908,7 +908,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-12-04T10:12:28.000Z",
+  "syncedAt": "2026-12-05T04:11:40.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -1635,7 +1635,7 @@
       "name": "DeVonta Smith",
       "pos": "WR",
       "proTeamId": 21,
-      "slot": "IR"
+      "slot": "WR"
      },
      {
       "espnId": 4685512,
@@ -1692,14 +1692,6 @@
       "pos": "K",
       "proTeamId": 7,
       "slot": "K"
-     },
-     {
-      "espnId": 5083754,
-      "injuryStatus": "NORMAL",
-      "name": "Ryan Flournoy",
-      "pos": "WR",
-      "proTeamId": 6,
-      "slot": "WR"
      },
      {
       "espnId": 3124679,
@@ -1847,7 +1839,7 @@
       "name": "Jonathan Taylor",
       "pos": "RB",
       "proTeamId": 11,
-      "slot": "RB"
+      "slot": "BN"
      },
      {
       "espnId": 4047646,
@@ -1871,7 +1863,7 @@
       "name": "D'Andre Swift",
       "pos": "RB",
       "proTeamId": 3,
-      "slot": "FLEX"
+      "slot": "RB"
      },
      {
       "espnId": 4871023,
@@ -1927,7 +1919,7 @@
       "name": "Kyle Pitts Sr.",
       "pos": "TE",
       "proTeamId": 1,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4686422,
@@ -2249,7 +2241,7 @@
       "name": "David Montgomery",
       "pos": "RB",
       "proTeamId": 34,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 2577417,
@@ -2316,12 +2308,12 @@
       "slot": "BN"
      },
      {
-      "espnId": 4567156,
+      "espnId": 4040761,
       "injuryStatus": "NORMAL",
-      "name": "Treylon Burks",
-      "pos": "WR",
-      "proTeamId": 28,
-      "slot": "BN"
+      "name": "Devin Singletary",
+      "pos": "RB",
+      "proTeamId": 19,
+      "slot": "FLEX"
      }
     ],
     "teamId": 12
@@ -2565,6 +2557,6 @@
   ],
   "week": 13
  },
- "fetchedAt": "2026-12-04T10:12:28Z",
+ "fetchedAt": "2026-12-05T04:11:40Z",
  "source": "espn_league"
 }
