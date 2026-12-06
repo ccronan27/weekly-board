@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-06T22:20:50Z",
+ "generatedAt": "2026-12-06T22:58:14Z",
  "ideas": [
   {
    "get": [
@@ -1149,7 +1149,9 @@
     {
      "age": 25,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 8,
      "id": "11560",
      "name": "Caleb Williams",
@@ -4529,10 +4531,10 @@
      "games": 11,
      "id": "9758",
      "name": "C.J. Stroud",
-     "points": 16.6,
+     "points": 16.5,
      "pos": "QB",
      "ppg": 21.4,
-     "rate": 16.6,
+     "rate": 16.5,
      "rateFrom": "projection",
      "slot": "START",
      "team": "HOU",
@@ -5338,35 +5340,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-06T22:20:49Z",
+   "lastUpdated": "2026-12-06T22:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-06T22:20:50Z",
+   "lastUpdated": "2026-12-06T22:58:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-06T22:20:47Z",
+   "lastUpdated": "2026-12-06T22:58:10Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-06T22:20:48Z",
+   "lastUpdated": "2026-12-06T22:58:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-06T22:20:48Z",
+   "lastUpdated": "2026-12-06T22:58:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
