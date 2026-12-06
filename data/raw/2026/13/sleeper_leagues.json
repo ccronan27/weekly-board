@@ -256,62 +256,62 @@
     "13": [
      {
       "matchupId": 5,
-      "points": 4.5,
+      "points": 30.5,
       "rosterId": 1
      },
      {
       "matchupId": 6,
-      "points": 15.6,
+      "points": 46.7,
       "rosterId": 2
      },
      {
       "matchupId": 3,
-      "points": 17.5,
+      "points": 121.46,
       "rosterId": 3
      },
      {
       "matchupId": 6,
-      "points": 0.0,
+      "points": 33.3,
       "rosterId": 4
      },
      {
       "matchupId": 1,
-      "points": 0.0,
+      "points": 60.22,
       "rosterId": 5
      },
      {
       "matchupId": 1,
-      "points": 12.0,
+      "points": 106.44,
       "rosterId": 6
      },
      {
       "matchupId": 2,
-      "points": 7.2,
+      "points": 120.76,
       "rosterId": 7
      },
      {
       "matchupId": 3,
-      "points": 0.0,
+      "points": 68.9,
       "rosterId": 8
      },
      {
       "matchupId": 4,
-      "points": 6.4,
+      "points": 78.72,
       "rosterId": 9
      },
      {
       "matchupId": 4,
-      "points": 0.0,
+      "points": 47.0,
       "rosterId": 10
      },
      {
       "matchupId": 5,
-      "points": 2.0,
+      "points": 33.1,
       "rosterId": 11
      },
      {
       "matchupId": 2,
-      "points": 0.0,
+      "points": 110.76,
       "rosterId": 12
      }
     ],
@@ -980,8 +980,8 @@
       "13298",
       "13320",
       "13337",
+      "2747",
       "5001",
-      "6083",
       "6783",
       "8146",
       "8676",
@@ -1007,9 +1007,9 @@
       "13298",
       "11603",
       "9501",
-      "8146",
+      "12474",
       "13296",
-      "6083"
+      "2747"
      ],
      "taxi": [],
      "teamName": "The Texans RB Room"
@@ -1058,7 +1058,7 @@
       "2216",
       "9500",
       "4993",
-      "13286",
+      "4039",
       "12489",
       "2505",
       "1433"
@@ -1107,7 +1107,7 @@
       "11560",
       "5967",
       "8151",
-      "6801",
+      "5947",
       "9488",
       "8210",
       "11632",
@@ -1369,9 +1369,9 @@
       "8137",
       "8148",
       "10859",
-      "3634",
+      "1479",
       "12514",
-      "5022",
+      "6130",
       "11539"
      ],
      "taxi": [],
@@ -1467,15 +1467,15 @@
      "reserve": [],
      "rosterId": 10,
      "starters": [
-      "1373",
-      "13345",
-      "4035",
+      "4943",
+      "8138",
+      "5850",
       "2449",
       "12526",
       "8130",
       "4217",
-      "5872",
       "5846",
+      "13345",
       "11786"
      ],
      "taxi": [],
@@ -2026,62 +2026,62 @@
     "13": [
      {
       "matchupId": 2,
-      "points": 2.5,
+      "points": 116.0,
       "rosterId": 1
      },
      {
       "matchupId": 4,
-      "points": 0.0,
+      "points": 66.7,
       "rosterId": 2
      },
      {
       "matchupId": 1,
-      "points": 0.0,
+      "points": 90.02,
       "rosterId": 3
      },
      {
       "matchupId": 6,
-      "points": 0.0,
+      "points": 101.4,
       "rosterId": 4
      },
      {
       "matchupId": 3,
-      "points": 6.3,
+      "points": 93.26,
       "rosterId": 5
      },
      {
       "matchupId": 6,
-      "points": 0.0,
+      "points": 126.92,
       "rosterId": 6
      },
      {
       "matchupId": 1,
-      "points": 6.4,
+      "points": 54.34,
       "rosterId": 7
      },
      {
       "matchupId": 5,
-      "points": 13.0,
+      "points": 76.02,
       "rosterId": 8
      },
      {
       "matchupId": 3,
-      "points": 0.0,
+      "points": 45.04,
       "rosterId": 9
      },
      {
       "matchupId": 4,
-      "points": 0.0,
+      "points": 50.0,
       "rosterId": 10
      },
      {
       "matchupId": 2,
-      "points": 19.0,
+      "points": 93.36,
       "rosterId": 11
      },
      {
       "matchupId": 5,
-      "points": 10.24,
+      "points": 57.34,
       "rosterId": 12
      }
     ],
@@ -2973,13 +2973,13 @@
      "rosterId": 4,
      "starters": [
       "12522",
-      "12481",
+      "13345",
       "7594",
       "9488",
       "12519",
       "10859",
       "11584",
-      "13345",
+      "8112",
       "11539",
       "CIN"
      ],
@@ -3086,6 +3086,7 @@
      "faabUsed": 11,
      "isMine": false,
      "players": [
+      "11834",
       "12517",
       "13833",
       "1466",
@@ -3100,7 +3101,7 @@
       "8144",
       "8228",
       "9753",
-      "JAX"
+      "BUF"
      ],
      "record": {
       "division": 1,
@@ -3110,7 +3111,9 @@
       "ties": 0,
       "wins": 10
      },
-     "reserve": [],
+     "reserve": [
+      "12517"
+     ],
      "rosterId": 7,
      "starters": [
       "6770",
@@ -3122,7 +3125,7 @@
       "8228",
       "4199",
       "13833",
-      "JAX"
+      "BUF"
      ],
      "taxi": [],
      "teamName": "Olav é Trois"
@@ -3131,14 +3134,14 @@
      "faabUsed": 10,
      "isMine": false,
      "players": [
+      "11557",
       "11586",
       "12499",
       "12514",
       "12518",
       "12527",
-      "1373",
       "13968",
-      "1945",
+      "2505",
       "4881",
       "5012",
       "5947",
@@ -3161,12 +3164,12 @@
      ],
      "rosterId": 8,
      "starters": [
-      "1373",
-      "12527",
+      "11557",
+      "8408",
       "11586",
       "5947",
       "12499",
-      "12518",
+      "2505",
       "5967",
       "8122",
       "13968",
@@ -3180,11 +3183,11 @@
      "isMine": false,
      "players": [
       "10218",
+      "11435",
       "11579",
       "11632",
       "11786",
       "12534",
-      "12700",
       "13286",
       "13294",
       "13346",
@@ -3212,7 +3215,7 @@
       "11632",
       "13346",
       "9484",
-      "13286",
+      "11435",
       "13294",
       "11786",
       "MIN"
@@ -3368,6 +3371,6 @@
    "waiverType": 2
   }
  },
- "fetchedAt": "2026-12-05T04:11:37Z",
+ "fetchedAt": "2026-12-06T22:20:47Z",
  "source": "sleeper_leagues"
 }

@@ -908,7 +908,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-12-05T04:11:40.000Z",
+  "syncedAt": "2026-12-06T22:20:50.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -927,7 +927,7 @@
       "name": "Brock Bowers",
       "pos": "TE",
       "proTeamId": 13,
-      "slot": "BN"
+      "slot": "IR"
      },
      {
       "espnId": 3953687,
@@ -943,7 +943,7 @@
       "name": "Jordan Addison",
       "pos": "WR",
       "proTeamId": 16,
-      "slot": "FLEX"
+      "slot": "WR"
      },
      {
       "espnId": -16023,
@@ -959,7 +959,7 @@
       "name": "Jonathon Brooks",
       "pos": "RB",
       "proTeamId": 29,
-      "slot": "IR"
+      "slot": "BN"
      },
      {
       "espnId": 4711533,
@@ -1007,7 +1007,7 @@
       "name": "Caleb Douglas",
       "pos": "WR",
       "proTeamId": 15,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4576297,
@@ -1026,12 +1026,12 @@
       "slot": "QB"
      },
      {
-      "espnId": -16022,
+      "espnId": 4887558,
       "injuryStatus": "NORMAL",
-      "name": "Cardinals D/ST",
-      "pos": "D/ST",
-      "proTeamId": 22,
-      "slot": "BN"
+      "name": "Emanuel Wilson",
+      "pos": "RB",
+      "proTeamId": 26,
+      "slot": "FLEX"
      }
     ],
     "teamId": 1
@@ -1085,7 +1085,7 @@
       "name": "Dalton Kincaid",
       "pos": "TE",
       "proTeamId": 2,
-      "slot": "FLEX"
+      "slot": "TE"
      },
      {
       "espnId": 4360689,
@@ -1109,7 +1109,7 @@
       "name": "Brenton Strange",
       "pos": "TE",
       "proTeamId": 30,
-      "slot": "TE"
+      "slot": "BN"
      },
      {
       "espnId": 4371733,
@@ -1141,7 +1141,7 @@
       "name": "Pat Freiermuth",
       "pos": "TE",
       "proTeamId": 23,
-      "slot": "BN"
+      "slot": "FLEX"
      }
     ],
     "teamId": 2
@@ -1549,7 +1549,7 @@
       "name": "Trevor Lawrence",
       "pos": "QB",
       "proTeamId": 30,
-      "slot": "QB"
+      "slot": "BN"
      },
      {
       "espnId": 4695883,
@@ -1573,7 +1573,7 @@
       "name": "Bryce Young",
       "pos": "QB",
       "proTeamId": 29,
-      "slot": "BN"
+      "slot": "QB"
      },
      {
       "espnId": 3917232,
@@ -1636,14 +1636,6 @@
       "pos": "WR",
       "proTeamId": 21,
       "slot": "WR"
-     },
-     {
-      "espnId": 4685512,
-      "injuryStatus": "NORMAL",
-      "name": "Jadarian Price",
-      "pos": "RB",
-      "proTeamId": 26,
-      "slot": "FLEX"
      },
      {
       "espnId": 3916148,
@@ -1716,6 +1708,14 @@
       "pos": "TE",
       "proTeamId": 27,
       "slot": "TE"
+     },
+     {
+      "espnId": 3068267,
+      "injuryStatus": "NORMAL",
+      "name": "Austin Ekeler",
+      "pos": "RB",
+      "proTeamId": 28,
+      "slot": "FLEX"
      }
     ],
     "teamId": 7
@@ -2557,6 +2557,6 @@
   ],
   "week": 13
  },
- "fetchedAt": "2026-12-05T04:11:40.000Z",
+ "fetchedAt": "2026-12-06T22:20:50.000Z",
  "source": "espn_rosters"
 }
