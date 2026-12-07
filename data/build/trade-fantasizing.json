@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-07T01:08:26Z",
+ "generatedAt": "2026-12-07T04:42:15Z",
  "ideas": [
   {
    "get": [
@@ -229,10 +229,10 @@
      "games": 8,
      "id": "4943",
      "name": "Sam Darnold",
-     "points": 18.1,
+     "points": 18.0,
      "pos": "QB",
      "ppg": 13.4,
-     "rate": 18.1,
+     "rate": 18.0,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "SEA",
@@ -796,10 +796,10 @@
      "games": 11,
      "id": "5846",
      "name": "DK Metcalf",
-     "points": 9.0,
+     "points": 9.1,
      "pos": "WR",
      "ppg": 9.7,
-     "rate": 9.0,
+     "rate": 9.1,
      "rateFrom": "projection",
      "slot": "FLEX",
      "team": "PIT",
@@ -812,7 +812,7 @@
      "games": 11,
      "id": "PIT",
      "name": "Pittsburgh Steelers",
-     "points": 5.6,
+     "points": 5.7,
      "pos": "DEF",
      "ppg": 8.7,
      "rate": 8.7,
@@ -1451,10 +1451,10 @@
      "games": 12,
      "id": "7588",
      "name": "Javonte Williams",
-     "points": 14.5,
+     "points": 14.6,
      "pos": "RB",
      "ppg": 18.7,
-     "rate": 14.5,
+     "rate": 14.6,
      "rateFrom": "projection",
      "slot": "RB",
      "team": "DAL",
@@ -2009,7 +2009,9 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 5,
      "id": "9502",
      "name": "Tank Dell",
@@ -2456,16 +2458,18 @@
     },
     {
      "age": 28,
-     "eligible": true,
-     "flags": [],
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
      "games": 8,
      "id": "7021",
      "name": "Rico Dowdle",
      "points": 8.3,
      "pos": "RB",
      "ppg": 8.0,
-     "rate": 8.3,
-     "rateFrom": "projection",
+     "rate": 8.0,
+     "rateFrom": "season",
      "slot": "BN",
      "team": "PIT",
      "yearsExp": 6
@@ -2842,6 +2846,22 @@
    ],
    "players": [
     {
+     "age": 33,
+     "eligible": true,
+     "flags": [],
+     "games": 12,
+     "id": "3294",
+     "name": "Dak Prescott",
+     "points": 16.6,
+     "pos": "QB",
+     "ppg": 21.9,
+     "rate": 16.6,
+     "rateFrom": "projection",
+     "slot": "QB",
+     "team": "DAL",
+     "yearsExp": 10
+    },
+    {
      "age": 23,
      "eligible": true,
      "flags": [
@@ -2858,22 +2878,6 @@
      "slot": "WR",
      "team": "GB",
      "yearsExp": 1
-    },
-    {
-     "age": 33,
-     "eligible": true,
-     "flags": [],
-     "games": 12,
-     "id": "3294",
-     "name": "Dak Prescott",
-     "points": 16.5,
-     "pos": "QB",
-     "ppg": 21.9,
-     "rate": 16.5,
-     "rateFrom": "projection",
-     "slot": "QB",
-     "team": "DAL",
-     "yearsExp": 10
     },
     {
      "age": 27,
@@ -3102,10 +3106,10 @@
      "games": 11,
      "id": "9758",
      "name": "C.J. Stroud",
-     "points": 15.9,
+     "points": 16.0,
      "pos": "QB",
      "ppg": 20.9,
-     "rate": 15.9,
+     "rate": 16.0,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "HOU",
@@ -3570,28 +3574,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:25Z",
+   "lastUpdated": "2026-12-07T04:42:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:25.000Z",
+   "lastUpdated": "2026-12-07T04:42:15.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:25Z",
+   "lastUpdated": "2026-12-07T04:42:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:23Z",
+   "lastUpdated": "2026-12-07T04:42:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

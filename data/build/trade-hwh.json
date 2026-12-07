@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-07T01:08:26Z",
+ "generatedAt": "2026-12-07T04:42:15Z",
  "ideas": [
   {
    "get": [
@@ -323,10 +323,10 @@
      "games": 11,
      "id": "9758",
      "name": "C.J. Stroud",
-     "points": 16.3,
+     "points": 16.4,
      "pos": "QB",
      "ppg": 21.2,
-     "rate": 16.3,
+     "rate": 16.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "HOU",
@@ -1401,10 +1401,10 @@
      "games": 12,
      "id": "7588",
      "name": "Javonte Williams",
-     "points": 14.5,
+     "points": 14.6,
      "pos": "RB",
      "ppg": 18.7,
-     "rate": 14.5,
+     "rate": 14.6,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DAL",
@@ -1895,10 +1895,10 @@
      "games": 12,
      "id": "6786",
      "name": "CeeDee Lamb",
-     "points": 18.9,
+     "points": 19.0,
      "pos": "WR",
      "ppg": 22.7,
-     "rate": 18.9,
+     "rate": 19.0,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DAL",
@@ -2066,16 +2066,18 @@
     },
     {
      "age": 28,
-     "eligible": true,
-     "flags": [],
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
      "games": 8,
      "id": "7021",
      "name": "Rico Dowdle",
      "points": 8.3,
      "pos": "RB",
      "ppg": 8.0,
-     "rate": 8.3,
-     "rateFrom": "projection",
+     "rate": 8.0,
+     "rateFrom": "season",
      "slot": "BN",
      "team": "PIT",
      "yearsExp": 6
@@ -2814,10 +2816,10 @@
      "games": 11,
      "id": "5846",
      "name": "DK Metcalf",
-     "points": 9.0,
+     "points": 9.1,
      "pos": "WR",
      "ppg": 9.7,
-     "rate": 9.0,
+     "rate": 9.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "PIT",
@@ -3480,35 +3482,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:25Z",
+   "lastUpdated": "2026-12-07T04:42:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:25Z",
+   "lastUpdated": "2026-12-07T04:42:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:23Z",
+   "lastUpdated": "2026-12-07T04:42:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:23Z",
+   "lastUpdated": "2026-12-07T04:42:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-07T01:08:23Z",
+   "lastUpdated": "2026-12-07T04:42:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
