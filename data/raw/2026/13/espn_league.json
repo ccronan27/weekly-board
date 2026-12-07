@@ -908,7 +908,7 @@
     "wins": 5
    }
   ],
-  "syncedAt": "2026-12-06T22:58:13.000Z",
+  "syncedAt": "2026-12-07T01:08:25.000Z",
   "teams": [
    {
     "name": "Exempt List",
@@ -944,14 +944,6 @@
       "pos": "WR",
       "proTeamId": 16,
       "slot": "WR"
-     },
-     {
-      "espnId": -16023,
-      "injuryStatus": "NORMAL",
-      "name": "Steelers D/ST",
-      "pos": "D/ST",
-      "proTeamId": 23,
-      "slot": "D/ST"
      },
      {
       "espnId": 4678008,
@@ -1032,6 +1024,14 @@
       "pos": "RB",
       "proTeamId": 26,
       "slot": "FLEX"
+     },
+     {
+      "espnId": -16026,
+      "injuryStatus": "NORMAL",
+      "name": "Seahawks D/ST",
+      "pos": "D/ST",
+      "proTeamId": 26,
+      "slot": "D/ST"
      }
     ],
     "teamId": 1
@@ -1214,14 +1214,6 @@
       "slot": "TE"
      },
      {
-      "espnId": -16026,
-      "injuryStatus": "NORMAL",
-      "name": "Seahawks D/ST",
-      "pos": "D/ST",
-      "proTeamId": 26,
-      "slot": "BN"
-     },
-     {
       "espnId": 4429059,
       "injuryStatus": "NORMAL",
       "name": "Woody Marks",
@@ -1252,6 +1244,14 @@
       "pos": "D/ST",
       "proTeamId": 29,
       "slot": "D/ST"
+     },
+     {
+      "espnId": -16023,
+      "injuryStatus": "NORMAL",
+      "name": "Steelers D/ST",
+      "pos": "D/ST",
+      "proTeamId": 23,
+      "slot": "BN"
      }
     ],
     "teamId": 3
@@ -2557,6 +2557,6 @@
   ],
   "week": 13
  },
- "fetchedAt": "2026-12-06T22:58:13Z",
+ "fetchedAt": "2026-12-07T01:08:25Z",
  "source": "espn_league"
 }
