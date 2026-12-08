@@ -5,111 +5,111 @@
   "stale": false,
   "staleAfterDays": 4,
   "state": "fresh",
-  "syncedAt": "2026-12-07T04:42:15.000Z",
-  "week": 13,
+  "syncedAt": "2026-12-08T08:38:06.000Z",
+  "week": 14,
   "weekMismatch": false
  },
- "gapFills": 25,
- "generatedAt": "2026-12-07T04:42:15Z",
+ "gapFills": 30,
+ "generatedAt": "2026-12-08T08:38:07Z",
  "idmap": {
-  "matched": 1045,
+  "matched": 1046,
   "unmatchedEspnPlayers": 21
  },
  "leagues": [
   {
    "file": "fantasizing.json",
-   "gain": 0.0,
+   "gain": 13.3,
    "key": "fantasizing",
    "name": "Fantasizing 2026"
   },
   {
    "file": "hwh.json",
-   "gain": 0.0,
+   "gain": 19.8,
    "key": "hwh",
    "name": "HWH: The League"
   },
   {
    "file": "chicago-dynasty.json",
-   "gain": 0.0,
+   "gain": 26.8,
    "key": "chicago-dynasty",
    "name": "Chicago Dynasty"
   }
  ],
  "model": "Equal average of ESPN and Rotowire projections, each re-scored with the league's scoring. Floor and ceiling are one weekly SD below and above.",
- "nextRefresh": "2026-12-07T23:47:00Z",
+ "nextRefresh": "2026-12-09T03:07:00Z",
  "season": 2026,
  "skippedLeagues": [],
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:14Z",
+   "lastUpdated": "2026-12-08T08:38:05Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_league": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:15Z",
+   "lastUpdated": "2026-12-08T08:38:06Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
-  "espn_lineups_w12": {
+  "espn_lineups_w13": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:15Z",
+   "lastUpdated": "2026-12-08T08:38:06Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:15.000Z",
+   "lastUpdated": "2026-12-08T08:38:06.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:14Z",
+   "lastUpdated": "2026-12-08T08:38:05Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_schedule": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:14Z",
+   "lastUpdated": "2026-12-08T08:38:05Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:12Z",
+   "lastUpdated": "2026-12-08T08:38:03Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:12Z",
+   "lastUpdated": "2026-12-08T08:38:03Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:13Z",
+   "lastUpdated": "2026-12-08T08:38:03Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
-  "sleeper_stats_w12": {
+  "sleeper_stats_w13": {
    "error": null,
-   "lastUpdated": "2026-12-07T04:42:13Z",
+   "lastUpdated": "2026-12-08T08:38:03Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   }
  },
- "week": 13
+ "week": 14
 }
