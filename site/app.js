@@ -11,7 +11,7 @@ const FLAG_TEXT = {
   BYE: "Bye week", OUT: "Out", IR: "Injured reserve", DOUBTFUL: "Doubtful", QUESTIONABLE: "Questionable",
   SUSPENDED: "Suspended", INACTIVE: "Inactive",
 };
-// Short codes like ESPN. Amber for game-day doubts, red for anything that keeps a player out.
+// Short codes like ESPN. Orange for game-day doubts, red for anything that keeps a player out.
 const FLAG_BADGE = {
   QUESTIONABLE: { code: "Q", cls: "warn" }, DOUBTFUL: { code: "D", cls: "warn" }, OUT: { code: "O", cls: "out" },
   IR: { code: "IR", cls: "out" }, BYE: { code: "BYE", cls: "out" }, SUSPENDED: { code: "SUS", cls: "out" },
@@ -1675,8 +1675,15 @@ function tabStatusNode(st) {
   n.appendChild(document.createTextNode(st.text));
   return n;
 }
+// Alerts and watches get the Lineup injury box: ink text, bold first sentence, edge color as the signal only.
+// The first sentence ends where the kickoff or the backup line starts.
 function todoNode(it) {
-  return el("div", it.kind === "alert" ? "alert" : it.kind === "watch" ? "warn" : "move", it.text);
+  if (it.kind === "move") return el("div", "move", it.text);
+  const n = el("div", it.kind === "alert" ? "alert injury" : "warn injury");
+  const lead = it.text.split(/ (?=Kickoff |If he sits, )/)[0];
+  n.appendChild(el("span", "lead", lead));
+  n.appendChild(document.createTextNode(it.text.slice(lead.length)));
+  return n;
 }
 
 // The All view. Every to-do grouped by league (league names open that league's Lineup), players starting in
