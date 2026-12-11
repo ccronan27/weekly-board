@@ -212,7 +212,9 @@ def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, pl
     now = odds.seed_order(teams, {n: records[n]["wins"] + 0.5 * records[n]["ties"] for n in teams},
                           {n: records[n]["pointsFor"] for n in teams}, division, n_div or 0)
     clinch = odds.clinch_status(teams, records, schedule, division, n_div, n_playoff)
+    bye = odds.bye_status(teams, records, schedule, division, n_div, byes, playoff=clinch)
     rows = [{"name": n, "isMine": n == team_name, "seed": i + 1, "division": division.get(n), "clinch": clinch[n],
+             "byeStatus": bye[n],
              **{k: records[n].get(k) for k in ("wins", "losses", "ties", "pointsFor", "pointsAgainst")}, **sim[n]}
             for i, n in enumerate(now)]
     mine = [{"week": w, "opp": b if a == team_name else a,
