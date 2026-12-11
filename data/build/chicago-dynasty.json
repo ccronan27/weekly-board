@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T23:06:33Z",
+ "generatedAt": "2026-12-11T23:14:14Z",
  "league": {
   "appName": "Sleeper",
   "appUrl": "https://sleeper.com/leagues/1335703355086893056/team",
@@ -2376,7 +2376,7 @@
      "injuryNotes": null,
      "locked": false,
      "name": "Kyren Williams",
-     "newsUpdated": "2026-12-11T22:30:46Z",
+     "newsUpdated": "2026-12-11T23:00:47Z",
      "points": 9.6,
      "pos": "RB",
      "ppg": 13.5,
@@ -2421,7 +2421,7 @@
      "injuryNotes": null,
      "locked": false,
      "name": "Kyren Williams",
-     "newsUpdated": "2026-12-11T22:30:46Z",
+     "newsUpdated": "2026-12-11T23:00:47Z",
      "points": 9.6,
      "pos": "RB",
      "ppg": 13.5,
@@ -4242,35 +4242,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:32Z",
+   "lastUpdated": "2026-12-11T23:14:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:32Z",
+   "lastUpdated": "2026-12-11T23:14:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:29Z",
+   "lastUpdated": "2026-12-11T23:14:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:30Z",
+   "lastUpdated": "2026-12-11T23:14:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:30Z",
+   "lastUpdated": "2026-12-11T23:14:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -4297,6 +4297,7 @@
    {
     "avgSeed": 1.0,
     "byePct": 100.0,
+    "byeStatus": "clinched",
     "clinch": "clinched",
     "division": null,
     "isMine": false,
@@ -4313,6 +4314,7 @@
    {
     "avgSeed": 2.0,
     "byePct": 100.0,
+    "byeStatus": "clinched",
     "clinch": "clinched",
     "division": null,
     "isMine": false,
@@ -4329,6 +4331,7 @@
    {
     "avgSeed": 3.4,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4345,6 +4348,7 @@
    {
     "avgSeed": 4.3,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4361,6 +4365,7 @@
    {
     "avgSeed": 5.1,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4377,6 +4382,7 @@
    {
     "avgSeed": 5.9,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4393,6 +4399,7 @@
    {
     "avgSeed": 6.9,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4409,6 +4416,7 @@
    {
     "avgSeed": 7.5,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4425,6 +4433,7 @@
    {
     "avgSeed": 9.3,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": null,
     "isMine": false,
@@ -4441,6 +4450,7 @@
    {
     "avgSeed": 9.7,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "eliminated",
     "division": null,
     "isMine": true,
@@ -4457,6 +4467,7 @@
    {
     "avgSeed": 11.1,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "eliminated",
     "division": null,
     "isMine": false,
@@ -4473,6 +4484,7 @@
    {
     "avgSeed": 11.9,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "eliminated",
     "division": null,
     "isMine": false,

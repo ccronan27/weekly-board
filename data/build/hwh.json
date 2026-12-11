@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T23:06:33Z",
+ "generatedAt": "2026-12-11T23:14:14Z",
  "league": {
   "appName": "Sleeper",
   "appUrl": "https://sleeper.com/leagues/1389389185361653760/team",
@@ -3357,35 +3357,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:32Z",
+   "lastUpdated": "2026-12-11T23:14:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:32Z",
+   "lastUpdated": "2026-12-11T23:14:13Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:29Z",
+   "lastUpdated": "2026-12-11T23:14:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:30Z",
+   "lastUpdated": "2026-12-11T23:14:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T23:06:30Z",
+   "lastUpdated": "2026-12-11T23:14:11Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -3412,6 +3412,7 @@
    {
     "avgSeed": 1.9,
     "byePct": 54.74,
+    "byeStatus": null,
     "clinch": "clinched",
     "division": 1,
     "isMine": false,
@@ -3428,6 +3429,7 @@
    {
     "avgSeed": 2.0,
     "byePct": 100.0,
+    "byeStatus": null,
     "clinch": "clinched",
     "division": 2,
     "isMine": false,
@@ -3444,6 +3446,7 @@
    {
     "avgSeed": 2.1,
     "byePct": 45.26,
+    "byeStatus": null,
     "clinch": "clinched",
     "division": 1,
     "isMine": false,
@@ -3460,6 +3463,7 @@
    {
     "avgSeed": 4.0,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "clinched",
     "division": 1,
     "isMine": false,
@@ -3476,6 +3480,7 @@
    {
     "avgSeed": 5.3,
     "byePct": 0.0,
+    "byeStatus": null,
     "clinch": null,
     "division": 2,
     "isMine": true,
@@ -3492,6 +3497,7 @@
    {
     "avgSeed": 6.2,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": 1,
     "isMine": false,
@@ -3508,6 +3514,7 @@
    {
     "avgSeed": 7.4,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": 2,
     "isMine": false,
@@ -3524,6 +3531,7 @@
    {
     "avgSeed": 8.2,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": 2,
     "isMine": false,
@@ -3540,6 +3548,7 @@
    {
     "avgSeed": 8.6,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": null,
     "division": 2,
     "isMine": false,
@@ -3556,6 +3565,7 @@
    {
     "avgSeed": 9.3,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "eliminated",
     "division": 1,
     "isMine": false,
@@ -3572,6 +3582,7 @@
    {
     "avgSeed": 11.2,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "eliminated",
     "division": 1,
     "isMine": false,
@@ -3588,6 +3599,7 @@
    {
     "avgSeed": 11.8,
     "byePct": 0.0,
+    "byeStatus": "eliminated",
     "clinch": "eliminated",
     "division": 2,
     "isMine": false,
