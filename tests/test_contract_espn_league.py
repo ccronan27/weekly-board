@@ -82,3 +82,12 @@ def test_week_without_lineups_fails(week):
     del week["schedule"][0]["home"]["rosterForCurrentScoringPeriod"]
     with pytest.raises(ContractError, match="no lineup"):
         el.normalize_week(week, week["scoringPeriodId"])
+
+
+def test_division_count_is_optional(league):
+    assert el.normalize_league(league)["settings"]["divisions"] is None   # absent: unknown, not zero
+    league["settings"]["scheduleSettings"]["divisions"] = [{"id": 1}, {"id": 2}]
+    assert el.normalize_league(league)["settings"]["divisions"] == 2
+    league["settings"]["scheduleSettings"]["divisions"] = None
+    assert el.normalize_league(league)["settings"]["divisions"] == 0
+    er.validate(el.normalize_league(league))   # the roster file contract still holds with or without it

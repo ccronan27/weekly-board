@@ -104,7 +104,7 @@ console.log(JSON.stringify({
   none: currentGame({myGames: [{week: 12, winPct: 1}]}),
 }));""")
     assert got["opp"] == "B"
-    assert got["line"] == "Playoff odds 81% with a win, 48% with a loss"
+    assert got["line"] == "Playoff odds 80.5% with a win, 47.6% with a loss."
     assert got["swing"] == "This week swings your odds by 33 points."
     assert got["one"] == "This week swings your odds by 1 point."
     assert got["zero"] == "This week does not change your odds."
@@ -124,3 +124,20 @@ def test_standings_points_stay_and_bye_goes_under_400px():
     assert ".standings .pf{display:none}" not in css
     assert "@media (max-width:399px){.standings .bye{display:none}}" in css
     assert 'i === 5 ? " bye"' in APP
+
+
+@needs_node
+def test_clinch_status_reaches_the_standings_copy_and_falls_back():
+    got = _node("""
+const cur = {week: 11, opp: "B", ifWin: 99.8, ifLose: 47.6};
+const mine = {isMine: true, playoffPct: 99.8, clinch: "clinched"};
+const old = {isMine: true, playoffPct: 99.8};
+console.log(JSON.stringify({
+  mine: myClinch({teams: [mine]}), old: myClinch({teams: [old]}), none: myClinch(null),
+  line: oddsLine(cur, "clinched"), outLine: oddsLine(cur, "eliminated"), plain: oddsLine(cur, null),
+  stat: [playoffStat(mine), playoffStat({playoffPct: 99.8, clinch: "eliminated"}), playoffStat(old)],
+}));""")
+    assert got["mine"] == "clinched" and got["old"] is None and got["none"] is None
+    assert got["line"] == "Playoff berth clinched." and got["outLine"] == "Eliminated from playoff contention."
+    assert got["plain"] == "Playoff odds 99.8% with a win, 47.6% with a loss."
+    assert got["stat"] == ["Clinched", "Out", "99.8%"]

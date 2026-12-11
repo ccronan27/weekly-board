@@ -108,6 +108,45 @@ def simulate(teams: list[str], records: dict, schedule: list[tuple[int, str, str
     return out
 
 
+def clinch_status(teams: list[str], records: dict, schedule: list[tuple[int, str, str]], division: dict | None,
+                  n_div: int | None, playoff_teams: int) -> dict:
+    """Certain playoff outcomes, from the arithmetic alone (no simulation). name -> "clinched", "eliminated" or None.
+
+    floor = wins + half ties now. ceil = floor + games left (schedule: the unplayed games, current week included).
+    Clinched: fewer than playoff_teams teams can finish ahead. C counts other teams with ceil >= floor, D is one
+    division winner per division, so C + D is the most that can be seated ahead. Points tiebreaks are ignored.
+    Eliminated: at least playoff_teams teams are sure to finish ahead (floor > ceil), and the team cannot win its
+    division. With divisions, a team of unknown division is never eliminated. Without divisions that check is skipped.
+    n_div None means the divisions are unknown, so every team is None.
+    """
+    if n_div is None:
+        return {n: None for n in teams}
+    left = {n: 0 for n in teams}
+    for _, a, b in schedule:
+        for n in (a, b):
+            if n in left:
+                left[n] += 1
+    floor = {n: records[n]["wins"] + 0.5 * records[n]["ties"] for n in teams}
+    ceil = {n: floor[n] + left[n] for n in teams}
+    division = division or {}
+    out = {}
+    for t in teams:
+        others = [n for n in teams if n != t]
+        could_pass = sum(1 for n in others if ceil[n] >= floor[t])
+        if could_pass + n_div < playoff_teams:
+            out[t] = "clinched"
+            continue
+        sure_ahead = sum(1 for n in others if floor[n] > ceil[t])
+        if n_div == 0:
+            locked_out = True   # no divisions, so there is no division exception
+        elif division.get(t) is None:
+            locked_out = False  # unknown division: the division exception might apply, so never eliminated
+        else:
+            locked_out = any(division.get(n) == division[t] and floor[n] > ceil[t] for n in others)
+        out[t] = "eliminated" if sure_ahead >= playoff_teams and locked_out else None
+    return out
+
+
 def playoff_byes(playoff_teams: int) -> int:
     """First round byes: enough to make the second round a power of two (6 teams -> 2 byes)."""
     if playoff_teams < 2:

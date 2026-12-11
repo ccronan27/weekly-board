@@ -341,19 +341,21 @@ function winClass(x) {
   if (!isNum(x)) return "";
   return x >= 60 ? "good" : x <= 40 ? "bad" : "";
 }
+// Weekly win chance stays a whole percent: "28%", "under 1%", "100%"
+function wholePct(x) { return isNum(x) ? (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") : "n/a"; }
 function pctText(x) {
-  return isNum(x) ? pct(x) : "";   // same wording as Standings: "under 1%", "100%"
+  return isNum(x) ? wholePct(x) : "";
 }
-// "Playoff odds 81% with a win, 48% with a loss". Empty when the build has neither.
-// When both round to the same percent, the win and loss do not matter, so say that instead.
-function oddsText(g) {
-  if (isNum(g.ifWin) && isNum(g.ifLose) && pctText(g.ifWin) === pctText(g.ifLose)) {
-    return "Your playoff odds stay at " + pctText(g.ifWin) + " either way.";
-  }
+// "Playoff odds 80.5% with a win, 47.6% with a loss." Or the berth line when clinch is "clinched" or "eliminated".
+// Empty when the build has neither odds nor a status.
+function oddsText(g, clinch) {
+  if (clinch === "clinched") return "Playoff berth clinched.";
+  if (clinch === "eliminated") return "Eliminated from playoff contention.";
+  if (isNum(g.ifWin) && isNum(g.ifLose) && pct(g.ifWin) === pct(g.ifLose)) return "Your playoff odds are " + pct(g.ifWin) + " either way.";
   const parts = [];
-  if (isNum(g.ifWin)) parts.push(pctText(g.ifWin) + " with a win");
-  if (isNum(g.ifLose)) parts.push(pctText(g.ifLose) + " with a loss");
-  return parts.length ? "Playoff odds " + parts.join(", ") : "";
+  if (isNum(g.ifWin)) parts.push(pct(g.ifWin) + " with a win");
+  if (isNum(g.ifLose)) parts.push(pct(g.ifLose) + " with a loss");
+  return parts.length ? "Playoff odds " + parts.join(", ") + "." : "";
 }
 // Recap as one or two plain sentences. Any part that is null is left out.
 function recapLines(r) {
@@ -557,7 +559,7 @@ function matchupCard(league, g) {
     bar.appendChild(fill);
     card.appendChild(bar);
   }
-  const odds = oddsText(g);
+  const odds = oddsText(g, myClinch(league.standings));
   if (odds) card.appendChild(el("div", "muted", odds));
   const app = appLink(league);
   if (app) card.appendChild(app);
@@ -1003,7 +1005,7 @@ function myStanding(standings) {
 // "100% playoffs", "under 1% playoffs", "38% playoffs"
 function playoffText(x) {
   if (!isNum(x)) return null;
-  return (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") + " playoffs";
+  return pct(x) + " playoffs";
 }
 // "Olav é Trois · seed 3 · 100% playoffs". Just the name when there is no standings row for the team
 function partnerText(standings, name) {
@@ -1311,16 +1313,35 @@ function renderTrade(league, meta, td, state, rerender) {
 }
 
 // ---------------------------------------------------------------- v4 standings and playoff odds
-function pct(x) { return isNum(x) ? (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") : "n/a"; }
+// Playoff and bye odds to 3 significant figures: "40.0%", "5.20%", "99.8%", "0.41%", "under 0.01%"
+function pct(x) {
+  if (!isNum(x)) return "n/a";
+  if (x >= 100) return "100%";
+  if (x <= 0) return "0%";
+  if (x < 1) return x < 0.005 ? "under 0.01%" : String(Number(x.toFixed(2))) + "%";
+  const s = x.toPrecision(3);
+  return Number(s) >= 100 ? "over 99.9%" : s + "%";
+}
+// The user's clinch status from the standings block: "clinched", "eliminated" or null. Old builds have no clinch key.
+function myClinch(standings) {
+  const me = myStanding(standings);
+  return me && me.clinch ? me.clinch : null;
+}
+// Playoff column and summary: the berth status when the build has one, else the odds
+function playoffStat(r) {
+  if (r.clinch === "clinched") return "Clinched";
+  if (r.clinch === "eliminated") return "Out";
+  return pct(r.playoffPct);
+}
 function record(t) { return t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : ""); }
 
 // The current-week game is the one that carries ifWin and ifLose. Null when no game has them.
 function currentGame(st) {
   return st.myGames.filter(function (g) { return isNum(g.ifWin) && isNum(g.ifLose); })[0] || null;
 }
-// "Playoff odds 81% with a win, 48% with a loss"
-function oddsLine(g) {
-  return "Playoff odds " + pct(g.ifWin) + " with a win, " + pct(g.ifLose) + " with a loss";
+// The current week's line in Standings, same wording as the Lineup card
+function oddsLine(g, clinch) {
+  return oddsText(g, clinch);
 }
 // "This week swings your odds by 33 points."
 function swingLine(g) {
@@ -1348,12 +1369,12 @@ function renderStandings(league, meta) {
   const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const hasByes = st.byes > 0;   // a league with no playoff byes shows no Bye number or column
-  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? pct(me.playoffPct) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct) : "n/a"]] : []).forEach(function (x) {
+  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? playoffStat(me) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct) : "n/a"]] : []).forEach(function (x) {
     sm.appendChild(statBox(x[0], x[1]));
   });
   head.appendChild(sm);
   if (me) head.appendChild(el("div", "psub", "Seed " + me.seed + " now. Projected " + me.projWins.toFixed(1) + " wins, average finish seed " + me.avgSeed.toFixed(1) + "."));
-  if (cur) head.appendChild(el("div", "psub", swingLine(cur)));
+  if (cur && !myClinch(st)) head.appendChild(el("div", "psub", swingLine(cur)));   // the berth line already says the odds are settled
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
   methods.push((st.weeksLeft.length
@@ -1373,10 +1394,10 @@ function renderStandings(league, meta) {
     const body = el("div", "pbody");
     body.appendChild(el("div", "pname", "vs " + g.opp));
     body.appendChild(el("div", "psub", "You " + g.myMean.toFixed(1) + " · them " + g.oppMean.toFixed(1) + " expected"));
-    if (g === cur) body.appendChild(el("div", "psub", oddsLine(g)));
+    if (g === cur) body.appendChild(el("div", "psub", oddsLine(g, myClinch(st))));
     pr.appendChild(body);
     const nums = el("div", "pnums");
-    nums.appendChild(el("div", "pts " + (g.winPct >= 60 ? "good" : g.winPct <= 40 ? "bad" : ""), pct(g.winPct)));
+    nums.appendChild(el("div", "pts " + (g.winPct >= 60 ? "good" : g.winPct <= 40 ? "bad" : ""), wholePct(g.winPct)));
     nums.appendChild(el("div", "range", "to win"));
     pr.appendChild(nums);
     row.appendChild(pr);
@@ -1406,7 +1427,7 @@ function renderStandings(league, meta) {
     tr.appendChild(name);
     tr.appendChild(el("td", "num", record(r)));
     tr.appendChild(el("td", "num pf", r.pointsFor.toFixed(1)));
-    tr.appendChild(el("td", "num strong", pct(r.playoffPct)));
+    tr.appendChild(el("td", "num strong", playoffStat(r)));
     if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct)));
     tb.appendChild(tr);
   });

@@ -155,18 +155,23 @@ console.log(JSON.stringify({
   cls: [winClass(60), winClass(59.9), winClass(40), winClass(40.1), winClass(undefined)],
   pct: [pctText(27.7), pctText(80.5), pctText(undefined)],
   odds: oddsText(g), oneSide: oddsText({ifWin: 12.4}), noOdds: oddsText({}),
-  same: oddsText({ifWin: 100, ifLose: 99.8}), sameLow: oddsText({ifWin: 0.2, ifLose: 0.4}), close: oddsText({ifWin: 81.4, ifLose: 80.6}),
+  clinched: oddsText(g, "clinched"), eliminated: oddsText({}, "eliminated"), either: oddsText({ifWin: 99.8, ifLose: 99.8}),
+  noStatus: oddsText(g, null), pcts: [pct(40), pct(5.2), pct(99.8), pct(12.34), pct(0.41), pct(0.001), pct(100), pct(99.96), pct(0), pct(undefined)],
+  same: oddsText({ifWin: 100, ifLose: 99.8}), sameLow: oddsText({ifWin: 0.2, ifLose: 0.2}), close: oddsText({ifWin: 81.4, ifLose: 80.6}),
 }));""")
     assert got["opp"] == "Olav é Trois "
     assert got["none"] is None and got["noStd"] is None
     assert got["cls"] == ["good", "", "bad", "", ""]
     assert got["pct"] == ["28%", "81%", ""]
-    assert got["odds"] == "Playoff odds 81% with a win, 48% with a loss"
-    assert got["oneSide"] == "Playoff odds 12% with a win" and got["noOdds"] == ""
-    # When win and loss round to the same percent, the odds do not depend on the game
-    assert got["same"] == "Your playoff odds stay at 100% either way."
-    assert got["sameLow"] == "Your playoff odds stay at under 1% either way."
-    assert got["close"] == "Your playoff odds stay at 81% either way."   # 81.4 and 80.6 both round to 81
+    assert got["odds"] == "Playoff odds 80.5% with a win, 47.6% with a loss."
+    assert got["oneSide"] == "Playoff odds 12.4% with a win." and got["noOdds"] == ""
+    assert got["clinched"] == "Playoff berth clinched." and got["eliminated"] == "Eliminated from playoff contention."
+    assert got["either"] == "Your playoff odds are 99.8% either way." and got["noStatus"] == got["odds"]
+    assert got["pcts"] == ["40.0%", "5.20%", "99.8%", "12.3%", "0.41%", "under 0.01%", "100%", "over 99.9%", "0%", "n/a"]
+    # When win and loss format to the same pct string, the odds do not depend on the game
+    assert got["same"] == "Playoff odds 100% with a win, 99.8% with a loss."   # 99.8 and 100 differ at 3 figures
+    assert got["sameLow"] == "Your playoff odds are 0.2% either way."
+    assert got["close"] == "Playoff odds 81.4% with a win, 80.6% with a loss."  # both round to 81 but not at 3 figures
 
 
 @needs_node

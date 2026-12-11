@@ -188,7 +188,7 @@ def _league_games(lc, norm, rosters, week, last_week):
                                    "pointsAgainst": r.get("pointsAgainst")} for r in rosters["standings"] if r["teamId"] in name}
     schedule = [(g["week"], name[g["homeTeamId"]], name[g["awayTeamId"]]) for g in rosters["schedule"]
                 if week <= g["week"] <= last_week and g["homeTeamId"] in name and g["awayTeamId"] in name]
-    return records, {}, 0, {}, schedule, rosters["settings"].get("playoffTeams") or 6
+    return records, {}, rosters["settings"].get("divisions"), {}, schedule, rosters["settings"].get("playoffTeams") or 6
 
 
 def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, plays, this_week):
@@ -206,12 +206,13 @@ def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, pl
             means[(w, n)] = this_week(players[n]) if w == week else trades.playoff_total(slots, [w], players[n], plays)[0]
     sd = odds.weekly_sd(history)
     byes = odds.playoff_byes(n_playoff)
-    sim = odds.simulate(teams, records, schedule, means, sd, n_playoff, division, n_div, byes, focus=team_name)
+    sim = odds.simulate(teams, records, schedule, means, sd, n_playoff, division, n_div or 0, byes, focus=team_name)
     mine_sim = sim.get(team_name, {})
     swing = {k: mine_sim.pop(k) for k in ("ifWin", "ifLose") if k in mine_sim}   # kept out of the team rows
     now = odds.seed_order(teams, {n: records[n]["wins"] + 0.5 * records[n]["ties"] for n in teams},
-                          {n: records[n]["pointsFor"] for n in teams}, division, n_div)
-    rows = [{"name": n, "isMine": n == team_name, "seed": i + 1, "division": division.get(n),
+                          {n: records[n]["pointsFor"] for n in teams}, division, n_div or 0)
+    clinch = odds.clinch_status(teams, records, schedule, division, n_div, n_playoff)
+    rows = [{"name": n, "isMine": n == team_name, "seed": i + 1, "division": division.get(n), "clinch": clinch[n],
              **{k: records[n].get(k) for k in ("wins", "losses", "ties", "pointsFor", "pointsAgainst")}, **sim[n]}
             for i, n in enumerate(now)]
     mine = [{"week": w, "opp": b if a == team_name else a,
@@ -220,7 +221,7 @@ def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, pl
              **(swing if w == week else {})}
             for w, a, b in sorted(schedule) if team_name in (a, b)]
     return {"teams": rows, "myGames": mine, "weeksLeft": sorted({g[0] for g in schedule}), "sd": sd, "sims": odds.SIMS,
-            "playoffTeams": n_playoff, "byes": byes, "divisions": n_div}
+            "playoffTeams": n_playoff, "byes": byes, "divisions": n_div or 0}
 
 
 def trade_picks(norm: dict, season: int, rosters_t: list) -> dict:
