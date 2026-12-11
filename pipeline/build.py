@@ -406,30 +406,11 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
             slots = order
             cur = _sleeper_current(order, mine["starters"])
 
-        for p in my_players:   # IR and taxi players cannot start without a roster move. Only real IR gets the flag
-            if p["slot"] in ("IR", "TAXI"):
-                p["eligible"] = False
-                if p["slot"] == "IR" and "IR" not in p["flags"]:
-                    p["flags"].append("IR")
-        by_id = {p["id"]: p for p in my_players}
-        pos_of = {p["id"]: p["pos"] for p in my_players}
-        # locked starters stay where they are, bench players that are locked cannot be moved in
-        fixed = {i: c for i, c in enumerate(cur) if c is not None and by_id[c]["locked"]}
-        for p in my_players:
-            if p["locked"] and p["id"] not in fixed.values():
-                p["eligible"] = False
-        pts = {p["id"]: (p["points"] or 0.0) if p["eligible"] else 0.0 for p in my_players}   # a locked OUT starter scores 0 but keeps the slot
-        chosen = lineup.recommend(slots, [{"id": p["id"], "pos": p["pos"], "points": p["points"] or 0.0, "eligible": p["eligible"]} for p in my_players],
-                                  fixed=fixed)
-        rec_slots = lineup.arrange(slots, chosen, cur, pos_of, fixed=fixed)
-        mv = lineup.moves(slots, cur, rec_slots, pts, pos_of)
+        ev = evaluate_lineup(slots, cur, my_players)   # the same rules run for your team and for this week's opponent
+        by_id, pts, rec_slots, mv, fixed = ev["by_id"], ev["pts"], ev["rec"], ev["moves"], ev["fixed"]
 
         def brief(pid):
-            if pid is None:
-                return None
-            p = by_id[pid]
-            return {k: p[k] for k in ("id", "name", "pos", "team", "points", "espn", "rotowire", "floor", "ceiling", "flags",
-                                      "eligible", "game", "injuryNotes", "locked", "ppg", "games", "newsUpdated", "recent")}
+            return None if pid is None else _brief_of(by_id[pid])
 
         # ---- lineup context: next best per slot, backups for flagged starters, late risk
         cur_ids = [c for c in cur if c]
@@ -450,8 +431,7 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
                               "injuryNotes": p["injuryNotes"], "backup": lineup.backup_for(cands, p["points"]),
                               "lateRisk": lineup.late_risk(kick, cands)})
 
-        cur_total = round(sum(pts.get(c, 0.0) for c in cur if c), 1)
-        rec_total = round(sum(pts.get(r, 0.0) for r in rec_slots if r), 1)
+        cur_total, rec_total = ev["cur_total"], ev["rec_total"]
         if rec_total < cur_total:
             raise BuildError(f"{lc['key']}: recommended {rec_total} below current {cur_total}, optimizer bug")
         for p in my_players:
@@ -462,6 +442,19 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
             app_name, app_url = "ESPN", f"https://fantasy.espn.com/football/team?leagueId={lc['id']}&teamId={cfg['espnTeamId']}"
         else:
             app_name, app_url = "Sleeper", f"https://sleeper.com/leagues/{lc['id']}/team"
+        # ---- this week's opponent, judged by the same rules as your lineup. Read-only on the shared records
+        opp = None
+        opp_name = find_opponent(lc, week, entry[2] if len(entry) > 2 else None, rosters, cfg["espnTeamId"])
+        if opp_name is not None and team_recs.get(opp_name):
+            if lc["platform"] == "espn":
+                opp_cur = _espn_current(slots, team_recs[opp_name])
+            else:
+                opp_starters = next(t["starters"] for t in entry[2]["teams"] if t["teamName"] == opp_name)
+                opp_cur = _sleeper_current(slots, opp_starters)
+            opp = opponent_summary(opp_name, week, slots, opp_cur, team_recs[opp_name])
+            if opp["bestPoints"] < opp["currentPoints"]:
+                print(f"[build] {lc['key']}: opponent {opp_name!r} best lineup {opp['bestPoints']} below current {opp['currentPoints']}",
+                      file=sys.stderr)
         out = {
             "generatedAt": generated, "season": season, "week": week,
             "league": {"key": lc["key"], "name": lg.name, "shortName": lc.get("shortName"), "platform": lg.platform, "teamName": team_name,
@@ -476,6 +469,7 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
                 "alerts": alerts,
                 "watch": watch,
             },
+            "opponent": opp,
             "roster": sorted(my_players, key=lambda p: (-(p["points"] or 0), p["name"])),
             "scoringNotes": lg.notes,
         }
@@ -686,6 +680,91 @@ def _sleeper_current(order: list[str], starters: list[str]) -> list:
     for i, pid in enumerate(starters[:len(order)]):
         cur[i] = None if pid in ("0", 0, None) else pid
     return cur
+
+
+BRIEF_KEYS = ("id", "name", "pos", "team", "points", "espn", "rotowire", "floor", "ceiling", "flags",
+              "eligible", "game", "injuryNotes", "locked", "ppg", "games", "newsUpdated", "recent")
+
+
+def _brief_of(p: dict) -> dict:
+    return {k: p[k] for k in BRIEF_KEYS}
+
+
+def evaluate_lineup(slots: list[str], cur: list, players: list[dict]) -> dict:
+    """The lineup rules for one team. IR and taxi players are ineligible, locked starters keep their slot, locked
+    bench players cannot come in, and an ineligible starter scores 0. Returns the best legal lineup and the moves
+    to reach it. Sets eligible and the IR flag on the dicts it is given, so pass copies for any other team."""
+    for p in players:   # IR and taxi players cannot start without a roster move. Only real IR gets the flag
+        if p["slot"] in ("IR", "TAXI"):
+            p["eligible"] = False
+            if p["slot"] == "IR" and "IR" not in p["flags"]:
+                p["flags"].append("IR")
+    by_id = {p["id"]: p for p in players}
+    pos_of = {p["id"]: p["pos"] for p in players}
+    # locked starters stay where they are, bench players that are locked cannot be moved in
+    fixed = {i: c for i, c in enumerate(cur) if c is not None and by_id[c]["locked"]}
+    for p in players:
+        if p["locked"] and p["id"] not in fixed.values():
+            p["eligible"] = False
+    pts = {p["id"]: (p["points"] or 0.0) if p["eligible"] else 0.0 for p in players}   # a locked OUT starter scores 0 but keeps the slot
+    chosen = lineup.recommend(slots, [{"id": p["id"], "pos": p["pos"], "points": p["points"] or 0.0, "eligible": p["eligible"]} for p in players],
+                              fixed=fixed)
+    rec = lineup.arrange(slots, chosen, cur, pos_of, fixed=fixed)
+    return {"by_id": by_id, "pos_of": pos_of, "fixed": fixed, "pts": pts, "rec": rec,
+            "moves": lineup.moves(slots, cur, rec, pts, pos_of),
+            "cur_total": round(sum(pts.get(c, 0.0) for c in cur if c), 1),
+            "rec_total": round(sum(pts.get(r, 0.0) for r in rec if r), 1)}
+
+
+def opponent_summary(name: str, week: int, slots: list[str], cur: list, players: list[dict]) -> dict:
+    """This week's opponent: their lineup as set, their best legal lineup, and the mistakes in between.
+    Works on copies of the records, so the trade analyzer reads the same data with or without this."""
+    ev = evaluate_lineup(slots, cur, [dict(p, flags=list(p["flags"])) for p in players])
+    by_id, pts, rec = ev["by_id"], ev["pts"], ev["rec"]
+
+    def brief(pid):
+        return None if pid is None else _brief_of(by_id[pid])
+
+    errors = []
+    for i, s in enumerate(slots):
+        c = cur[i]
+        if c is not None and by_id[c]["eligible"]:
+            continue
+        # a locked starter who is out keeps the slot (rec[i] == c), so there is no fix
+        fix = rec[i] if rec[i] is not None and rec[i] != c else None
+        errors.append({"kind": "empty" if c is None else "out", "slot": s, "player": brief(c), "fix": brief(fix),
+                       "gain": round(pts.get(fix, 0.0), 1) if fix is not None else 0.0})
+    starters = {c for c in cur if c}
+    bench = sorted((p for p in by_id.values() if p["id"] not in starters),
+                   key=lambda p: (not p["eligible"], -(p["points"] or 0.0), p["name"]))
+    return {"name": name, "week": week, "currentPoints": ev["cur_total"], "bestPoints": ev["rec_total"],
+            "gain": round(ev["rec_total"] - ev["cur_total"], 1),
+            "slots": [{"slot": slots[i], "current": brief(cur[i]), "recommended": brief(rec[i]), "changed": cur[i] != rec[i]}
+                      for i in range(len(slots))],
+            "moves": [{"in": brief(m["in"]), "out": brief(m["out"]), "slot": m["slot"], "gain": m["gain"]} for m in ev["moves"]],
+            "errors": errors,
+            "bench": [brief(p["id"]) for p in bench]}
+
+
+def find_opponent(lc: dict, week: int, norm: dict | None, rosters: dict | None, espn_team_id) -> str | None:
+    """Team name of this week's opponent, as the standings name it. None when there is no game: a bye, playoffs
+    over, or no schedule data. Sleeper: the other roster with your matchupId. ESPN: the other side of your schedule row."""
+    if lc["platform"] == "sleeper":
+        if not norm:
+            return None
+        mine = next((t for t in norm["teams"] if t["isMine"]), None)
+        rows = (norm.get("matchups") or {}).get(str(week)) or []
+        me = next((r for r in rows if mine is not None and r["rosterId"] == mine["rosterId"]), None)
+        if me is None or me["matchupId"] is None:
+            return None
+        others = [r["rosterId"] for r in rows if r["matchupId"] == me["matchupId"] and r["rosterId"] != me["rosterId"]]
+        names = {t["rosterId"]: t["teamName"] for t in norm["teams"]}
+        return names.get(others[0]) if len(others) == 1 else None
+    names = {t["teamId"]: t["name"] for t in (rosters or {}).get("teams") or []}
+    for g in (rosters or {}).get("schedule") or []:
+        if g["week"] == week and espn_team_id in (g["homeTeamId"], g["awayTeamId"]):
+            return names.get(g["awayTeamId"] if g["homeTeamId"] == espn_team_id else g["homeTeamId"])
+    return None
 
 
 def main(argv=None) -> int:
