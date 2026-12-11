@@ -21,8 +21,23 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-11T19:19:23Z",
+ "generatedAt": "2026-12-11T19:22:00Z",
  "ideas": [
+  {
+   "get": [
+    "12469"
+   ],
+   "give": [
+    "10229"
+   ],
+   "myGain": 3.6,
+   "playoffGain": 3.6,
+   "stretchGain": 0,
+   "team": "2024 Purdue Football",
+   "theirGain": 3.0,
+   "thisWeek": 1.2,
+   "youthFlag": false
+  },
   {
    "get": [
     "12527"
@@ -34,23 +49,8 @@
    "playoffGain": 2.4,
    "stretchGain": 0,
    "team": "2024 Purdue Football",
-   "theirGain": 2.4,
+   "theirGain": 4.2,
    "thisWeek": 0.8,
-   "youthFlag": false
-  },
-  {
-   "get": [
-    "7611"
-   ],
-   "give": [
-    "8167"
-   ],
-   "myGain": 2.1,
-   "playoffGain": 2.1,
-   "stretchGain": 0,
-   "team": "2024 Purdue Football",
-   "theirGain": 2.7,
-   "thisWeek": 0.7,
    "youthFlag": false
   }
  ],
@@ -585,7 +585,7 @@
      "games": 12,
      "id": "BUF",
      "name": "Buffalo Bills",
-     "points": 5.7,
+     "points": 5.6,
      "pos": "DEF",
      "ppg": 6.0,
      "rate": 6.0,
@@ -648,10 +648,10 @@
      "games": 3,
      "id": "12524",
      "name": "Shedeur Sanders",
-     "points": 14.6,
+     "points": 14.7,
      "pos": "QB",
      "ppg": 14.9,
-     "rate": 14.6,
+     "rate": 14.7,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "CLE",
@@ -810,7 +810,7 @@
      "games": 12,
      "id": "CAR",
      "name": "Carolina Panthers",
-     "points": 6.3,
+     "points": 6.4,
      "pos": "DEF",
      "ppg": 3.5,
      "rate": 3.5,
@@ -936,7 +936,7 @@
      "games": 11,
      "id": "12512",
      "name": "Quinshon Judkins",
-     "points": 14.5,
+     "points": null,
      "pos": "RB",
      "ppg": 11.6,
      "rate": 11.6,
@@ -954,10 +954,10 @@
      "games": 12,
      "id": "13298",
      "name": "KC Concepcion Jr.",
-     "points": 11.3,
+     "points": 11.5,
      "pos": "WR",
      "ppg": 10.7,
-     "rate": 11.3,
+     "rate": 11.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "CLE",
@@ -1068,7 +1068,7 @@
    "name": "3rd and Likely",
    "needs": [
     "RB",
-    "WR"
+    "QB"
    ],
    "players": [
     {
@@ -1162,10 +1162,10 @@
      "games": 11,
      "id": "13346",
      "name": "Denzel Boston",
-     "points": 10.5,
+     "points": 10.6,
      "pos": "WR",
      "ppg": 9.8,
-     "rate": 10.5,
+     "rate": 10.6,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "CLE",
@@ -1566,8 +1566,7 @@
    "isMine": false,
    "name": "QWOP",
    "needs": [
-    "TE",
-    "WR"
+    "TE"
    ],
    "players": [
     {
@@ -2010,6 +2009,7 @@
    "isMine": false,
    "name": "I Aint Brown",
    "needs": [
+    "WR",
     "RB"
    ],
    "players": [
@@ -2160,6 +2160,24 @@
      "yearsExp": null
     },
     {
+     "age": 31,
+     "eligible": true,
+     "flags": [
+      "DOUBTFUL"
+     ],
+     "games": 9,
+     "id": "5022",
+     "name": "Dallas Goedert",
+     "points": null,
+     "pos": "TE",
+     "ppg": 9.0,
+     "rate": 9.0,
+     "rateFrom": "season",
+     "slot": "BN",
+     "team": "PHI",
+     "yearsExp": 8
+    },
+    {
      "age": 26,
      "eligible": true,
      "flags": [],
@@ -2174,24 +2192,6 @@
      "slot": "FLEX",
      "team": "HOU",
      "yearsExp": 3
-    },
-    {
-     "age": 31,
-     "eligible": true,
-     "flags": [
-      "DOUBTFUL"
-     ],
-     "games": 9,
-     "id": "5022",
-     "name": "Dallas Goedert",
-     "points": 7.7,
-     "pos": "TE",
-     "ppg": 9.0,
-     "rate": 7.7,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "PHI",
-     "yearsExp": 8
     },
     {
      "age": 26,
@@ -2595,6 +2595,22 @@
      "yearsExp": 4
     },
     {
+     "age": 22,
+     "eligible": true,
+     "flags": [],
+     "games": 6,
+     "id": "12469",
+     "name": "Dylan Sampson",
+     "points": 12.8,
+     "pos": "RB",
+     "ppg": 9.2,
+     "rate": 12.8,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "CLE",
+     "yearsExp": 1
+    },
+    {
      "age": 27,
      "eligible": true,
      "flags": [],
@@ -2609,22 +2625,6 @@
      "slot": "FLEX",
      "team": "NO",
      "yearsExp": 5
-    },
-    {
-     "age": 22,
-     "eligible": true,
-     "flags": [],
-     "games": 6,
-     "id": "12469",
-     "name": "Dylan Sampson",
-     "points": 10.6,
-     "pos": "RB",
-     "ppg": 9.2,
-     "rate": 10.6,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "CLE",
-     "yearsExp": 1
     },
     {
      "age": 27,
@@ -2956,7 +2956,7 @@
      "games": 12,
      "id": "BAL",
      "name": "Baltimore Ravens",
-     "points": 5.8,
+     "points": 5.7,
      "pos": "DEF",
      "ppg": 3.9,
      "rate": 3.9,
@@ -3355,10 +3355,10 @@
      "games": 12,
      "id": "12506",
      "name": "Harold Fannin Jr.",
-     "points": 10.5,
+     "points": 10.7,
      "pos": "TE",
      "ppg": 11.7,
-     "rate": 10.5,
+     "rate": 10.7,
      "rateFrom": "projection",
      "slot": "TE",
      "team": "CLE",
@@ -3498,28 +3498,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:22Z",
+   "lastUpdated": "2026-12-11T19:21:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:23.000Z",
+   "lastUpdated": "2026-12-11T19:21:59.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:22Z",
+   "lastUpdated": "2026-12-11T19:21:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:20Z",
+   "lastUpdated": "2026-12-11T19:21:57Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

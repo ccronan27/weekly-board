@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T19:19:23Z",
+ "generatedAt": "2026-12-11T19:22:00Z",
  "league": {
   "appName": "Sleeper",
   "appUrl": "https://sleeper.com/leagues/1335703355086893056/team",
@@ -1519,7 +1519,7 @@
    {
     "ceiling": 13.3,
     "eligible": false,
-    "espn": 7.7,
+    "espn": 7.8,
     "flags": [],
     "floor": 0.0,
     "game": {
@@ -1649,11 +1649,11 @@
      "floor": 1.0,
      "game": {
       "home": false,
-      "implied": 15.5,
+      "implied": 15.0,
       "kickoff": "2026-12-13T21:25Z",
       "opp": "SEA",
-      "oppImplied": 24.0,
-      "spread": 8.5,
+      "oppImplied": 24.5,
+      "spread": 9.5,
       "total": 39.5
      },
      "games": 12,
@@ -1936,11 +1936,11 @@
      "floor": 1.0,
      "game": {
       "home": false,
-      "implied": 15.5,
+      "implied": 15.0,
       "kickoff": "2026-12-13T21:25Z",
       "opp": "SEA",
-      "oppImplied": 24.0,
-      "spread": 8.5,
+      "oppImplied": 24.5,
+      "spread": 9.5,
       "total": 39.5
      },
      "games": 12,
@@ -2842,11 +2842,11 @@
      "floor": 1.0,
      "game": {
       "home": false,
-      "implied": 15.5,
+      "implied": 15.0,
       "kickoff": "2026-12-13T21:25Z",
       "opp": "SEA",
-      "oppImplied": 24.0,
-      "spread": 8.5,
+      "oppImplied": 24.5,
+      "spread": 9.5,
       "total": 39.5
      },
      "games": 12,
@@ -3918,11 +3918,11 @@
    "floor": 0.6,
    "game": {
     "home": true,
-    "implied": 24.0,
+    "implied": 24.5,
     "kickoff": "2026-12-13T21:25Z",
     "opp": "NYG",
-    "oppImplied": 15.5,
-    "spread": -8.5,
+    "oppImplied": 15.0,
+    "spread": -9.5,
     "total": 39.5
    },
    "games": 12,
@@ -4100,11 +4100,11 @@
    "floor": null,
    "game": {
     "home": true,
-    "implied": 24.0,
+    "implied": 24.5,
     "kickoff": "2026-12-13T21:25Z",
     "opp": "NYG",
-    "oppImplied": 15.5,
-    "spread": -8.5,
+    "oppImplied": 15.0,
+    "spread": -9.5,
     "total": 39.5
    },
    "games": 7,
@@ -4250,35 +4250,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:22Z",
+   "lastUpdated": "2026-12-11T19:21:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:22Z",
+   "lastUpdated": "2026-12-11T19:21:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:20Z",
+   "lastUpdated": "2026-12-11T19:21:57Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:20Z",
+   "lastUpdated": "2026-12-11T19:21:57Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T19:19:20Z",
+   "lastUpdated": "2026-12-11T19:21:57Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -4351,17 +4351,17 @@
     "wins": 8
    },
    {
-    "avgSeed": 4.4,
+    "avgSeed": 4.3,
     "byePct": 0.0,
     "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 6,
     "name": "All Gas No Brakes",
-    "playoffPct": 92.39,
+    "playoffPct": 93.0,
     "pointsAgainst": 1405.74,
     "pointsFor": 1692.48,
-    "projWins": 7.7,
+    "projWins": 7.8,
     "seed": 4,
     "ties": 0,
     "wins": 7
@@ -4374,7 +4374,7 @@
     "isMine": false,
     "losses": 6,
     "name": "Team 12 (no name set)",
-    "playoffPct": 93.04,
+    "playoffPct": 93.53,
     "pointsAgainst": 1611.22,
     "pointsFor": 1614.36,
     "projWins": 7.5,
@@ -4390,7 +4390,7 @@
     "isMine": false,
     "losses": 6,
     "name": "Ladd’s McConcubines",
-    "playoffPct": 74.92,
+    "playoffPct": 75.29,
     "pointsAgainst": 1485.16,
     "pointsFor": 1477.54,
     "projWins": 7.5,
@@ -4399,17 +4399,17 @@
     "wins": 7
    },
    {
-    "avgSeed": 6.8,
+    "avgSeed": 6.9,
     "byePct": 0.0,
     "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 6,
     "name": "Team 5 (no name set)",
-    "playoffPct": 28.92,
+    "playoffPct": 26.89,
     "pointsAgainst": 1447.14,
     "pointsFor": 1445.68,
-    "projWins": 7.3,
+    "projWins": 7.2,
     "seed": 7,
     "ties": 0,
     "wins": 7
@@ -4422,10 +4422,10 @@
     "isMine": false,
     "losses": 7,
     "name": "When in Rome",
-    "playoffPct": 10.73,
+    "playoffPct": 11.29,
     "pointsAgainst": 1449.94,
     "pointsFor": 1450.38,
-    "projWins": 6.6,
+    "projWins": 6.7,
     "seed": 8,
     "ties": 0,
     "wins": 6
@@ -4473,7 +4473,7 @@
     "playoffPct": 0.0,
     "pointsAgainst": 1540.36,
     "pointsFor": 1300.82,
-    "projWins": 2.4,
+    "projWins": 2.3,
     "seed": 11,
     "ties": 0,
     "wins": 2
@@ -4501,7 +4501,7 @@
  },
  "trade": {
   "file": "trade-chicago-dynasty.json",
-  "ideas": 2
+  "ideas": 3
  },
  "waivers": {
   "byPosition": {
@@ -4769,6 +4769,51 @@
    ],
    "RB": [
     {
+     "ceiling": 10.4,
+     "eligible": true,
+     "espn": 8.2,
+     "flags": [],
+     "floor": 6.0,
+     "game": {
+      "home": true,
+      "implied": 19.2,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "ATL",
+      "oppImplied": 16.2,
+      "spread": -3.0,
+      "total": 35.5
+     },
+     "games": 6,
+     "id": "12472",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Raheim Sanders",
+     "newsUpdated": "2026-12-11T19:05:45Z",
+     "points": 8.2,
+     "pos": "RB",
+     "ppg": 3.1,
+     "recent": [
+      {
+       "pts": 7.1,
+       "week": 3
+      },
+      {
+       "pts": 2.6,
+       "week": 4
+      },
+      {
+       "pts": 1.8,
+       "week": 5
+      },
+      {
+       "pts": 1.3,
+       "week": 13
+      }
+     ],
+     "rotowire": 8.3,
+     "team": "CLE"
+    },
+    {
      "ceiling": 12.9,
      "eligible": true,
      "espn": 6.7,
@@ -4856,51 +4901,6 @@
       }
      ],
      "rotowire": 5.7,
-     "team": "JAX"
-    },
-    {
-     "ceiling": 8.6,
-     "eligible": true,
-     "espn": 8.0,
-     "flags": [],
-     "floor": 2.6,
-     "game": {
-      "home": true,
-      "implied": 22.5,
-      "kickoff": "2026-12-15T01:15Z",
-      "opp": "PIT",
-      "oppImplied": 16.0,
-      "spread": -6.5,
-      "total": 38.5
-     },
-     "games": 7,
-     "id": "2359",
-     "injuryNotes": null,
-     "locked": false,
-     "name": "Ameer Abdullah",
-     "newsUpdated": "2026-12-11T16:35:25Z",
-     "points": 5.6,
-     "pos": "RB",
-     "ppg": 3.6,
-     "recent": [
-      {
-       "pts": 1.3,
-       "week": 8
-      },
-      {
-       "pts": 3.0,
-       "week": 9
-      },
-      {
-       "pts": 7.5,
-       "week": 12
-      },
-      {
-       "pts": 7.9,
-       "week": 13
-      }
-     ],
-     "rotowire": 3.2,
      "team": "JAX"
     }
    ],
@@ -5135,11 +5135,11 @@
      "team": "WAS"
     },
     {
-     "ceiling": 11.7,
+     "ceiling": 11.6,
      "eligible": true,
      "espn": 7.4,
      "flags": [],
-     "floor": 0.4,
+     "floor": 0.3,
      "game": {
       "home": true,
       "implied": 22.8,
@@ -5395,6 +5395,81 @@
        "week": 17
       }
      ]
+    },
+    {
+     "bid": 1,
+     "gain": 0.3,
+     "player": {
+      "ceiling": 10.4,
+      "eligible": true,
+      "espn": 8.2,
+      "flags": [],
+      "floor": 6.0,
+      "game": {
+       "home": true,
+       "implied": 19.2,
+       "kickoff": "2026-12-13T18:00Z",
+       "opp": "ATL",
+       "oppImplied": 16.2,
+       "spread": -3.0,
+       "total": 35.5
+      },
+      "games": 6,
+      "id": "12472",
+      "injuryNotes": null,
+      "locked": false,
+      "name": "Raheim Sanders",
+      "newsUpdated": "2026-12-11T19:05:45Z",
+      "points": 8.2,
+      "pos": "RB",
+      "ppg": 3.1,
+      "recent": [
+       {
+        "pts": 7.1,
+        "week": 3
+       },
+       {
+        "pts": 2.6,
+        "week": 4
+       },
+       {
+        "pts": 1.8,
+        "week": 5
+       },
+       {
+        "pts": 1.3,
+        "week": 13
+       }
+      ],
+      "rotowire": 8.3,
+      "team": "CLE"
+     },
+     "rate": 8.2,
+     "rateFrom": "projection",
+     "rosGain": 0.3,
+     "weeks": [
+      {
+       "gain": 0.1,
+       "home": false,
+       "opp": "NYG",
+       "rank": 19,
+       "week": 15
+      },
+      {
+       "gain": 0.1,
+       "home": false,
+       "opp": "BAL",
+       "rank": 20,
+       "week": 16
+      },
+      {
+       "gain": 0.1,
+       "home": true,
+       "opp": "IND",
+       "rank": 10,
+       "week": 17
+      }
+     ]
     }
    ],
    "teams": 32,
@@ -5601,6 +5676,102 @@
     },
     "rosGain": 0.6,
     "slot": "K"
+   },
+   {
+    "bid": 1,
+    "gain": 0.1,
+    "player": {
+     "ceiling": 10.4,
+     "eligible": true,
+     "espn": 8.2,
+     "flags": [],
+     "floor": 6.0,
+     "game": {
+      "home": true,
+      "implied": 19.2,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "ATL",
+      "oppImplied": 16.2,
+      "spread": -3.0,
+      "total": 35.5
+     },
+     "games": 6,
+     "id": "12472",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Raheim Sanders",
+     "newsUpdated": "2026-12-11T19:05:45Z",
+     "points": 8.2,
+     "pos": "RB",
+     "ppg": 3.1,
+     "recent": [
+      {
+       "pts": 7.1,
+       "week": 3
+      },
+      {
+       "pts": 2.6,
+       "week": 4
+      },
+      {
+       "pts": 1.8,
+       "week": 5
+      },
+      {
+       "pts": 1.3,
+       "week": 13
+      }
+     ],
+     "rotowire": 8.3,
+     "team": "CLE"
+    },
+    "replaces": {
+     "ceiling": 14.2,
+     "eligible": true,
+     "espn": 8.5,
+     "flags": [],
+     "floor": 1.9,
+     "game": {
+      "home": true,
+      "implied": 19.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "DEN",
+      "oppImplied": 22.8,
+      "spread": 3.0,
+      "total": 42.5
+     },
+     "games": 12,
+     "id": "11576",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Braelon Allen",
+     "newsUpdated": "2026-12-09T02:55:38Z",
+     "points": 8.1,
+     "pos": "RB",
+     "ppg": 9.8,
+     "recent": [
+      {
+       "pts": 4.4,
+       "week": 9
+      },
+      {
+       "pts": 5.1,
+       "week": 10
+      },
+      {
+       "pts": 8.9,
+       "week": 11
+      },
+      {
+       "pts": 7.9,
+       "week": 12
+      }
+     ],
+     "rotowire": 7.7,
+     "team": "NYJ"
+    },
+    "rosGain": 0.3,
+    "slot": "FLEX"
    }
   ]
  },
