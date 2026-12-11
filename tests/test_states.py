@@ -290,6 +290,8 @@ console.log(JSON.stringify({
   nextDay: headerLine(14, "2026-12-11T10:07:00Z", "2026-12-13T16:47:00Z"),   // Sun 10:47 AM refresh keeps its day
   noNext: headerLine(14, "2026-12-11T10:07:00Z", undefined),
 }));""")
+    assert "4:07\u00a0AM" in got["sameDay"] and "5:07\u00a0PM" in got["sameDay"]   # times never break before AM/PM
+    got = {k: v.replace("\u00a0", " ") for k, v in got.items()}
     assert got["sameDay"] == "Week 14. Built Fri 4:07 AM. Next refresh 5:07 PM.", got["sameDay"]
     assert got["nextDay"] == "Week 14. Built Fri 4:07 AM. Next refresh Sun 10:47 AM.", got["nextDay"]
     assert got["noNext"] == "Week 14. Built Fri 4:07 AM.", got["noNext"]
