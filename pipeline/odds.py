@@ -97,12 +97,13 @@ def simulate(teams: list[str], records: dict, schedule: list[tuple[int, str, str
                     focus_made[s] = True
             if pos < byes:
                 bye[i] += 1
-    out = {n: {"playoffPct": round(100 * made[idx[n]] / sims, 1), "byePct": round(100 * bye[idx[n]] / sims, 1),
+    # Two decimals, the resolution of 10000 sims, so the site can show 99.97 as "over 99.9%" and not as 100
+    out = {n: {"playoffPct": round(100 * made[idx[n]] / sims, 2), "byePct": round(100 * bye[idx[n]] / sims, 2),
                "projWins": round(float(wins[:, idx[n]].mean()), 1), "avgSeed": round(float(seed_sum[idx[n]] / sims), 1)}
            for n in teams}
     if focus in out and focus_won is not None:
         def pct(mask):
-            return round(100 * float(focus_made[mask].mean()), 1) if mask.any() else None
+            return round(100 * float(focus_made[mask].mean()), 2) if mask.any() else None
         out[focus]["ifWin"] = pct(focus_won)
         out[focus]["ifLose"] = pct(~focus_won)
     return out

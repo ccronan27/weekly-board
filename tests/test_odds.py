@@ -171,3 +171,11 @@ def test_unknown_division_count_gives_none_for_every_team():
     schedule = [(13, "A", "D"), (13, "B", "C")]
     got = odds.clinch_status(teams, records, schedule, None, None, 2)
     assert got == {"A": None, "B": None, "C": None, "D": None}
+
+
+def test_odds_keep_two_decimals_so_near_certain_is_not_rounded_to_100():
+    # A loses only when B wins the head to head (then B wins the tiebreak on points). That is about 2 in 10000 sims.
+    records = {"A": rec(6, 4, 1000), "B": rec(5, 5, 1000)}
+    r = odds.simulate(["A", "B"], records, [(11, "A", "B")], {(11, "A"): 215, (11, "B"): 100}, 25, 1, focus="A")
+    assert 99.95 <= r["A"]["playoffPct"] < 100 and 0 < r["B"]["playoffPct"] <= 0.05
+    assert r["A"]["playoffPct"] + r["B"]["playoffPct"] == pytest.approx(100.0)
