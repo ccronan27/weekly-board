@@ -2,9 +2,8 @@
 
 // Reads only data/build/. Every string from the data goes in with textContent, never as HTML.
 const TZ = "America/Chicago";
-const WHEN = new Intl.DateTimeFormat("en-US", {
-  timeZone: TZ, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
-});
+const CLOCK = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+const CENTRAL_DAY = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "numeric", day: "numeric" });
 const SHORT_WHEN = new Intl.DateTimeFormat("en-US", {
   timeZone: TZ, weekday: "short", hour: "numeric", minute: "2-digit",
 });
@@ -31,17 +30,14 @@ function el(tag, cls, text) {
   if (text !== undefined && text !== null) n.textContent = text;
   return n;
 }
-// Full stamp with date and zone, for the header
-function when(iso) {
-  const d = iso ? new Date(iso) : null;
-  return d && !isNaN(d) ? WHEN.format(d) : "never";
-}
 // Short stamp for rows and the sources table: "Sun 3:05 PM". Central, no date, no zone.
 function shortWhen(iso) {
   const d = iso ? new Date(iso) : null;
   return d && !isNaN(d) ? SHORT_WHEN.format(d).replace(/ /g, " ") : "";
 }
 function stamp(iso) { return shortWhen(iso) || "never"; }
+// Clock only, "4:07 AM", for a time on the same Central day as the one it is compared with
+function clockOnly(iso) { return CLOCK.format(new Date(iso)).replace(/\u202f/g, " "); }
 function isNum(x) { return typeof x === "number" && !isNaN(x); }
 function num(x) { return isNum(x) ? x.toFixed(1) : "n/a"; }
 function signed(x) { return (x > 0 ? "+" : "") + x.toFixed(1); }
@@ -1717,10 +1713,19 @@ function shouldReload(loadedIso, freshIso) {
   if (isNaN(Date.parse(freshIso))) return false;
   return Date.parse(loadedIso) !== Date.parse(freshIso);
 }
-// Header line, or "" when the build has no nextRefresh (older builds, and the ESPN league until the field ships)
-function nextRefreshText(iso) {
+// "Next refresh 5:07 PM" on the same Central day as the build, "Next refresh Sun 10:47 AM" otherwise.
+// "" when the build has no nextRefresh (older builds, and the ESPN league until the field ships).
+function nextRefreshText(iso, buildIso) {
   const t = shortWhen(iso);
-  return t ? "Next refresh " + t : "";
+  if (!t) return "";
+  const d = new Date(iso), b = new Date(buildIso);
+  const sameDay = !isNaN(b) && CENTRAL_DAY.format(d) === CENTRAL_DAY.format(b);
+  return "Next refresh " + (sameDay ? clockOnly(iso) : t);
+}
+// The one header line: "Week 14. Built Fri 4:07 AM. Next refresh 5:07 PM."
+function headerLine(week, generatedIso, nextIso) {
+  const next = nextRefreshText(nextIso, generatedIso);
+  return "Week " + week + ". Built " + stamp(generatedIso) + "." + (next ? " " + next + "." : "");
 }
 // The sticky bar's height, so the builder scrolls to a spot below it (style.css, #builder)
 function setBarHeight() {
@@ -1738,11 +1743,7 @@ async function main() {
     return;
   }
   if (!leagues.length) { fail("The board has no leagues. Nothing to show."); return; }
-  document.getElementById("stamp").textContent = "Week " + meta.week + ", built " + when(meta.generatedAt);
-  const nextLine = nextRefreshText(meta.nextRefresh);
-  const nextEl = document.getElementById("next");
-  nextEl.textContent = nextLine;
-  nextEl.hidden = !nextLine;
+  document.getElementById("stamp").textContent = headerLine(meta.week, meta.generatedAt, meta.nextRefresh);
 
   const tabs = document.getElementById("tabs");
   const viewbar = document.getElementById("viewbar");
@@ -1823,8 +1824,11 @@ async function main() {
     b.id = "tab-" + l.league.key;
     b.setAttribute("role", "tab");
     b.setAttribute("aria-controls", "panel");
-    b.appendChild(el("span", "tname", l.league.name));
-    b.appendChild(tabStatusNode(tabStatus(l)));
+    const status = tabStatus(l);
+    b.title = l.league.name;
+    b.setAttribute("aria-label", l.league.name + ". " + status.text);   // the full name, since the tab shows the short one
+    b.appendChild(el("span", "tname", l.league.shortName || l.league.name));
+    b.appendChild(tabStatusNode(status));
     b.addEventListener("click", function () { show(leagues.indexOf(l), leagueView); });
     tabs.appendChild(b);
   });

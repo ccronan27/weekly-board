@@ -282,6 +282,20 @@ console.log(JSON.stringify({
     assert re.fullmatch(r"Next refresh Sun 10:47\s[AP]M", got["some"]), got["some"]
 
 
+@needs_node
+def test_header_line_drops_the_day_only_when_the_next_refresh_is_on_the_build_day():
+    got = _node("""
+console.log(JSON.stringify({
+  sameDay: headerLine(14, "2026-12-11T10:07:00Z", "2026-12-11T23:07:00Z"),   // Fri 4:07 AM build, 5:07 PM refresh (Central, CST)
+  nextDay: headerLine(14, "2026-12-11T10:07:00Z", "2026-12-13T16:47:00Z"),   // Sun 10:47 AM refresh keeps its day
+  noNext: headerLine(14, "2026-12-11T10:07:00Z", undefined),
+}));""")
+    assert got["sameDay"] == "Week 14. Built Fri 4:07 AM. Next refresh 5:07 PM.", got["sameDay"]
+    assert got["nextDay"] == "Week 14. Built Fri 4:07 AM. Next refresh Sun 10:47 AM.", got["nextDay"]
+    assert got["noNext"] == "Week 14. Built Fri 4:07 AM.", got["noNext"]
+    assert "\u2014" not in json.dumps(got) and ";" not in "".join(got.values())   # UI copy: no em dashes, no semicolons
+
+
 # ---------------------------------------------------------------- S5: All tab, league tab status, to-dos, exposure
 
 S5_LEAGUES_JS = """

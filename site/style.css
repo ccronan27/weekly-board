@@ -37,7 +37,9 @@ main,.foot{max-width:760px;margin:0 auto;padding:0 16px}
 
 /* ---------------------------------------------------------------- Band: title, stamps, league tabs
    The band runs edge to edge. Its content lines up with main through --gutter. */
-.top{background:var(--band);color:var(--band-text);padding:16px var(--gutter) 6px}
+.top{background:var(--band);color:var(--band-text);padding:calc(16px + env(safe-area-inset-top)) var(--gutter) 6px}
+/* Home-screen web app under the status bar: the band also fills the clock strip, so scrolled content never shows through */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--band);z-index:10}
 .top p{margin:2px 0 0}
 .top .muted{color:var(--band-muted);font-size:.84rem}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -178,7 +180,8 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 .prow[role=button]:focus-visible{outline-offset:2px}
 .caret{display:inline-block;margin-left:6px}
 .caret::before{content:"\25BE";font-size:.75rem;font-weight:400;color:var(--muted)}
-.prow[aria-expanded=true] .caret{transform:rotate(180deg)}
+.caret::before{display:inline-block;transition:transform .18s ease}
+.prow[aria-expanded=true] .caret::before{transform:rotate(180deg)}
 .pdetail{margin:2px 0 8px 56px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:.82rem;line-height:1.35}
 .dline{padding:6px 0;border-top:1px solid var(--line)}
 .dline:first-child{border-top:0}
@@ -197,6 +200,11 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
   .pick:hover{background:var(--bg)}
   .prow[role=button]:not(.rec):hover{background:var(--bg)}
 }
+/* Phones get no hover, so tapped rows and tabs answer with an active state instead */
+.prow[role=button],.tab,.view,.pick,.posbtn,.idea,.jump{-webkit-tap-highlight-color:transparent}
+.prow[role=button]:active,.pick:active{background:var(--bg)}
+.tab:not([aria-selected=true]):active{background:var(--band-muted);color:var(--band)}
+.view:active{color:var(--text)}
 
 /* ---------------------------------------------------------------- Trades */
 .idea{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:2px 0;cursor:pointer}
@@ -240,6 +248,11 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 .standings .strong{font-weight:700}
 .standings tr.mine td{background:var(--goodbg);font-weight:600}
 .standings tr.cutline+tr td{border-top:2px solid var(--text)}
+/* Hairlines: 1px is two device pixels thick on 3x screens. Lower specificity than the cutline rule above, so the 2px cutline stays */
+@media (-webkit-min-device-pixel-ratio:3){
+  .slot,.standings td,.pickups td,.sources td,.pick,.dline,.upside .opt,.todo-league{border-top-width:.5px}
+  #viewbar{border-bottom-width:.5px}
+}
 @media (max-width:639px){.standings{font-size:.82rem}.standings td,.standings th{padding-left:4px;padding-right:4px}}
 @media (max-width:399px){.standings .bye{display:none}}
 .sg-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -272,7 +285,7 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 .todo-set{color:var(--muted);font-size:.9rem}
 .fresh-name{display:block;font-weight:700;margin-bottom:2px}
 
-.foot{margin-top:28px;padding-bottom:28px}
+.foot{margin-top:28px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .foot p{margin:0;padding-top:14px;border-top:1px solid var(--line);line-height:1.5}
 
 /* ---------------------------------------------------------------- Layout
@@ -303,7 +316,7 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
    never slides under it. #builder scroll margin is set from --bar-h, which app.js writes. */
 .bar{padding:0}
 @media (max-width:999px){
-  .bar{position:sticky;top:0;z-index:5;background:var(--bg)}
+  .bar{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg)}
   #builder{scroll-margin-top:calc(var(--bar-h,0px) + 16px)}
 }
 
@@ -311,4 +324,4 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 @media (max-width:420px){.views{width:100%}.view{flex:1 1 auto;min-width:0;padding:8px 2px 9px;font-size:1rem}.view:first-child{padding-left:2px}}
 /* League tab names break between words, not inside one, on small phones */
 @media (max-width:400px){.tname{font-size:.98rem;overflow-wrap:normal;word-break:normal;hyphens:auto}.tab{padding:7px 2px 6px}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.caret::before{transition:none}}

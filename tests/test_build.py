@@ -25,6 +25,16 @@ def built(tmp_path_factory):
 
 
 @needs_raw
+def test_short_league_names_flow_through(built):
+    import yaml
+    from pipeline.common import ROOT
+    out, res = built
+    want = {lg["key"]: lg.get("shortName") for lg in yaml.safe_load((ROOT / "config" / "leagues.yaml").read_text(encoding="utf-8"))["leagues"]}
+    assert want == {"fantasizing": "Fantasizing", "hwh": "HWH", "chicago-dynasty": "Dynasty"}
+    for k in res["leagues"]:
+        assert json.loads((out / f"{k}.json").read_text())["league"]["shortName"] == want[k], k
+
+
 def test_three_leagues_with_stamps(built):
     out, res = built
     assert set(res["leagues"]) == {"fantasizing", "hwh", "chicago-dynasty"}
