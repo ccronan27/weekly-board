@@ -332,7 +332,7 @@ div.warn.injury{color:var(--text);border-left-color:var(--warn)}
 .bar{padding:0}
 @media (max-width:999px){
   .bar{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg)}
-  #builder{scroll-margin-top:calc(var(--bar-h,0px) + 16px)}
+  #builder{scroll-margin-top:calc(env(safe-area-inset-top) + var(--bar-h,0px) + 16px)}   /* the bar sits below the status bar */
 }
 
 /* Five view buttons fit a 360px phone */

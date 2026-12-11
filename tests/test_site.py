@@ -145,6 +145,8 @@ def test_next_refresh_shares_the_header_line_and_the_bar_sticks_on_phones():
     assert 'id="viewbar"' in html and 'class="bar"' in html
     css = (SITE / "style.css").read_text(encoding="utf-8")
     assert "@media (max-width:999px){\n  .bar{position:sticky;top:env(safe-area-inset-top)" in css
+    # The builder scrolls to just below the bar, and the bar starts below the status bar
+    assert "#builder{scroll-margin-top:calc(env(safe-area-inset-top) + var(--bar-h,0px) + 16px)}" in css
     assert "nextRefresh" in (SITE / "app.js").read_text(encoding="utf-8")
 
 
