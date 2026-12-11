@@ -172,3 +172,12 @@ console.log(JSON.stringify({
     assert got["partner"] == ["X · seed 1 · 100% playoffs", "Y · seed 2 · over 99.9% playoffs"]
     assert got["bye"] == ["0%", ">99.9%", "40.0%"]
     assert got["settled"] == ["100%", "0%", "100%", "0%"]
+
+
+@needs_node
+def test_bye_cells_settle_on_the_proven_bye_status():
+    got = _node("""
+const rows = [{byePct: 100, byeStatus: "clinched"}, {byePct: 0, byeStatus: "eliminated"}, {byePct: 0, clinch: "eliminated"},
+              {byePct: 100, byeStatus: null}, {byePct: 0, byeStatus: null}, {byePct: 0}];
+console.log(JSON.stringify(rows.map(function (r) { return pct(r.byePct, byeSettled(r), true); })));""")
+    assert got == ["100%", "0%", "0%", ">99.9%", "<0.01%", "<0.01%"]

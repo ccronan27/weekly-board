@@ -252,3 +252,4 @@ def test_espn_division_count_without_members_flags_only_sound_clinches(tmp_path)
     assert st["divisions"] == 0
     assert [t["name"] for t in st["teams"]] == [t["name"] for t in st0["teams"]]
     assert all(t["clinch"] in (None, "clinched") for t in st["teams"])
+    assert all(t["byeStatus"] is None for t in st["teams"])   # no members and no playoff elimination, so no bye claim

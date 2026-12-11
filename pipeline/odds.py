@@ -170,10 +170,11 @@ def bye_status(teams: list[str], records: dict, schedule: list[tuple[int, str, s
     - No divisions: A >= byes, where A counts the other teams with floor > ceil[T]. Each of them finishes with more
       wins than T, so each is ahead of T in seed order. T is at seed A + 1 or lower, past the byes.
     - Divisions, T's division known: T cannot win its division when a mate has floor > ceil[T]. Then T is not a division
-      winner, so every division winner (n_div of them, one per division) is seeded ahead of it. T has no bye when
-      byes <= n_div. A also works in this branch: every team counted in A has more wins than T, and T is not a winner,
-      so all of them are ahead of T in seed order, and A >= byes rules out a bye. The n_div winners assume every
-      division has at least one team.
+      winner, so every division winner is seeded ahead of it. T has no bye when byes <= the number of winners. That
+      number is the smaller of n_div (the league's count) and the divisions the data shows a member for (seed_order,
+      which the odds use, only seats winners of those), so it holds both in the league and in the simulation when some
+      memberships are missing. A also works in this branch: every team counted in A has more wins than T, and T is not
+      a winner, so all of them are ahead of T in seed order, and A >= byes rules out a bye.
     - T's division unknown (None or missing): no division rule. Never eliminated by this rule.
 
     Clinched:
@@ -195,6 +196,7 @@ def bye_status(teams: list[str], records: dict, schedule: list[tuple[int, str, s
     division = division or {}
     member = {n: division.get(n) for n in teams}
     all_known = n_div > 0 and all(member[n] is not None for n in teams)
+    winners = min(n_div, len({d for d in member.values() if d is not None}))   # division winners sure to be seated first
     out = {}
     for t in teams:
         others = [n for n in teams if n != t]
@@ -210,7 +212,7 @@ def bye_status(teams: list[str], records: dict, schedule: list[tuple[int, str, s
                 status = "clinched"
         elif member[t] is not None:
             mate_ahead = any(member[n] == member[t] and floor[n] > ceil[t] for n in others)
-            if mate_ahead and (byes <= n_div or ahead >= byes):
+            if mate_ahead and (byes <= winners or ahead >= byes):
                 status = "eliminated"
             elif all_known and not any(member[n] == member[t] and ceil[n] >= floor[t] for n in others):
                 rivals = {member[n] for n in others if member[n] != member[t] and ceil[n] >= floor[t]}

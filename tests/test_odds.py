@@ -350,3 +350,15 @@ def test_bye_playoff_clinch_check_is_a_sanity_guard_for_no_division_clinch():
     records = {"A": rec(6, 0, 0), "B": rec(5, 1, 0), "C": rec(4, 2, 0), "D": rec(1, 5, 0)}
     got = odds.bye_status(teams, records, [], None, 0, 2, playoff={"A": "clinched", "B": None, "C": None, "D": "eliminated"})
     assert got["B"] is None and got["A"] == "clinched"
+
+
+def test_bye_division_elimination_counts_only_winners_the_data_can_seat():
+    # n_div 3 but only division 2 has known members, so seed_order (and the sims) seat one winner first. T3 cannot
+    # win division 2 (T1 is ahead), but with one winner seated it can still be seed 3 of 3 byes, so it is not out.
+    teams = ["T0", "T1", "T2", "T3", "T4"]
+    records = {"T0": rec(6, 0, 0), "T1": rec(5, 0, 0), "T2": rec(2, 0, 0), "T3": rec(3, 0, 0), "T4": rec(3, 0, 0)}
+    div = {"T1": 2, "T2": 2, "T3": 2, "T4": None}
+    assert odds.bye_status(teams, records, [], div, 3, 3)["T3"] is None
+    # with all three divisions shown, the three winners are seated ahead of T3, so it is out
+    div.update({"T0": 1, "T4": 3})
+    assert odds.bye_status(teams, records, [], div, 3, 3)["T3"] == "eliminated"
