@@ -62,7 +62,7 @@ Each league file carries `seasonPhase`, decided by `season_phase()` in `pipeline
 
 What is on screen is `route = { league, view }` inside `main()` in `site/app.js`. Only `show()` changes it.
 
-- Views come from one registry, `VIEWS`. Each entry says whether a league's build carries it: Lineup always, Waivers when `waivers` is set, Trade when `trade` is set, Standings whenever the key exists (null shows an explanation, used when the ESPN roster file has no standings), Shotguns when `shotguns` is set (leagues with `shotguns: true` in config).
+- Views come from one registry, `VIEWS`. Each entry says whether a league's build carries it: Lineup always, Matchup when `opponent` is set, Waivers when `waivers` is set, Trade when `trade` is set, Standings whenever the key exists (null shows an explanation, used when the ESPN roster file has no standings), Shotguns when `shotguns` is set (leagues with `shotguns: true` in config).
 - `resolveView()` sends any view a league does not carry to Lineup. `viewSwitch()` shows exactly the registry's views, and only when there is more than one.
 - The URL hash mirrors the route: `#league` for Lineup, `#league/view` otherwise (`hashFor`, `routeFromHash`). `#all` is the All route. An unknown league opens the first one. An unknown view opens Lineup. `show()` writes the hash with `replaceState`, so the back button leaves the page instead of stepping through views.
 - Switching league keeps the current view when the new league has it.

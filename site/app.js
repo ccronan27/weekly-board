@@ -1525,11 +1525,118 @@ function renderShotguns(league, meta) {
   return withHow(columns([secSum, secTable, sourcesSection(league, meta)], [secLast, secOlder]), methods);
 }
 
+// ---------------------------------------------------------------- Matchup: the opponent's side this week
+// Pure helpers first. tests/test_site_matchup.py runs them through node.
+// A gain at or over BETTER_GAIN is worth a line under Better options. Under SET_GAIN they have nothing to fix.
+const BETTER_GAIN = 2;
+const SET_GAIN = 0.05;
+// Why a starter cannot play, in the words the Lineup view uses. Anything else reads as ineligible.
+function missWord(p) {
+  if (hasFlag(p, "OUT")) return "out";
+  if (hasFlag(p, "BYE")) return "on bye";
+  if (hasFlag(p, "IR")) return "on IR";
+  return "ineligible";
+}
+// "Their lineup is set right." or "They are leaving 4.8 points on the bench."
+function opponentGainText(opp) {
+  if (!isNum(opp.gain) || opp.gain < SET_GAIN) return "Their lineup is set right.";
+  return "They are leaving " + opp.gain.toFixed(1) + " points on the bench.";
+}
+// The bold line for one mistake
+function opponentMistake(e) {
+  if (e.kind === "empty") return "Their " + e.slot + " slot is empty.";
+  if (!e.player) return "Their " + e.slot + " starter cannot play.";
+  return "Starting " + e.player.name + ", who is " + missWord(e.player) + ".";
+}
+// The fix line under a mistake
+function opponentFix(e) {
+  if (!e.fix) return "No eligible fix left.";
+  return "Best fix: start " + e.fix.name + (isNum(e.gain) ? ", " + signed(e.gain) : "");
+}
+// Moves worth a line: at least BETTER_GAIN, and not in a slot that already has a mistake
+function opponentBetter(opp) {
+  const hit = new Set((opp.errors || []).map(function (e) { return e.slot; }));
+  return (opp.moves || []).filter(function (m) { return isNum(m.gain) && m.gain >= BETTER_GAIN && !hit.has(m.slot); });
+}
+// The note under a changed slot: "Better: Sam Bell, 12.0"
+function opponentBetterText(s) { return "Better: " + s.recommended.name + ", " + num(s.recommended.points); }
+
+// One slot of their lineup. A changed slot gets the better option as its opts.close line, like a close call on Lineup.
+function oppSlot(s) {
+  const wrap = el("div", "slot" + (s.changed ? " changed" : ""));
+  wrap.appendChild(playerRow(s.current, { chip: s.slot, detail: true, close: s.changed && s.recommended ? opponentBetterText(s) : "" }));
+  return wrap;
+}
+// Their bench: playable first, the rest folded away, as on the Lineup view
+function oppBenchCard(bench) {
+  const bc = el("div", "card list");
+  const split = benchSplit(bench);
+  split.playable.forEach(function (p) { bc.appendChild(benchRow(p)); });
+  if (split.out.length) {
+    const fold = el("details", "fold outs");
+    fold.appendChild(el("summary", null, "Show " + split.out.length + " out, on bye or on IR"));
+    split.out.forEach(function (p) { fold.appendChild(benchRow(p)); });
+    bc.appendChild(fold);
+  }
+  if (!bench.length) bc.appendChild(el("div", "slot muted", "Nobody on the bench."));
+  return bc;
+}
+
+// Their side of this week's game: the score they set, the best they could have set, their mistakes, their lineup and bench.
+// Reads league.opponent only. The view does not exist when that is null (VIEWS).
+function renderMatchup(league, meta) {
+  const opp = league.opponent;
+  const secSum = el("section", "s-sum");
+  const secMistakes = el("section", "s-moves");
+  const secLineup = el("section", "s-lineup");
+  const secBench = el("section", "s-bench");
+
+  const card = el("div", "card");
+  card.appendChild(el("div", "muted", "Week " + opp.week + " vs " + (opp.name || "their team")));
+  const sum = el("div", "summary");
+  sum.append(statBox("As set", num(opp.currentPoints)), statBox("Best possible", num(opp.bestPoints)));
+  card.appendChild(sum);
+  card.appendChild(el("div", "opp-say", opponentGainText(opp)));
+  card.appendChild(el("div", "muted", "They can still change it until each game kicks off."));
+  secSum.appendChild(card);
+
+  const errors = opp.errors || [];
+  const better = opponentBetter(opp);
+  secMistakes.appendChild(el("h2", null, "Their mistakes"));
+  errors.forEach(function (e) {
+    const box = el("div", "alert injury");
+    box.appendChild(el("div", "lead", opponentMistake(e)));
+    box.appendChild(el("div", "line", opponentFix(e)));
+    secMistakes.appendChild(box);
+  });
+  if (better.length) {
+    const bet = el("div", "card");
+    bet.appendChild(el("div", "label", "Better options"));
+    better.forEach(function (m) { bet.appendChild(el("div", "move", moveLine(m))); });
+    secMistakes.appendChild(bet);
+  }
+  if (!errors.length && !better.length) secMistakes.appendChild(el("div", "card muted", "No clear mistakes."));
+
+  secLineup.appendChild(el("h2", null, "Their lineup"));
+  const slots = el("div", "card list");
+  (opp.slots || []).forEach(function (s) { slots.appendChild(oppSlot(s)); });
+  secLineup.appendChild(slots);
+
+  secBench.appendChild(el("h2", null, "Their bench"));
+  secBench.appendChild(oppBenchCard(opp.bench || []));
+
+  return withHow(columns([secSum, secMistakes], [secLineup, secBench]), [
+    "Their lineup is the one the league shows. The best possible is the best legal lineup from the same roster and projections, the way your own Lineup view works.",
+    "Mistakes are clear ones only: a starter who is out, on bye or on IR, or a slot with nobody in it. Better options are moves worth at least 2.0 points.",
+  ]);
+}
+
 // ---------------------------------------------------------------- views and routing (docs/STATES.md)
 // Every view a league can open, in button order. The test says whether this build carries it.
 // Standings is listed whenever the key exists, even when null, so the ESPN league can say why it is empty.
 const VIEWS = [
   ["lineup", "Lineup", function () { return true; }],
+  ["matchup", "Matchup", function (league) { return !!league.opponent; }],
   ["waivers", "Waivers", function (league) { return !!league.waivers; }],
   ["trade", "Trade", function (league) { return !!league.trade; }],
   ["standings", "Standings", function (league) { return "standings" in league; }],
@@ -1870,6 +1977,7 @@ async function main() {
       : view === "standings" ? renderStandings(lg, meta)
       : view === "shotguns" ? renderShotguns(lg, meta)
       : view === "trade" ? tradeBody(i, lg)
+      : view === "matchup" ? renderMatchup(lg, meta)
       : renderLeague(lg, meta);
     const keepY = view === "trade" ? window.scrollY : 0;
     viewbar.replaceChildren();
