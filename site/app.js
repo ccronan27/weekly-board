@@ -38,7 +38,7 @@ function shortWhen(iso) {
 }
 function stamp(iso) { return shortWhen(iso) || "never"; }
 // Clock only, "4:07 AM", for a time on the same Central day as the one it is compared with
-function clockOnly(iso) { return CLOCK.format(new Date(iso)).replace(/\u202f/g, " "); }
+function clockOnly(iso) { return CLOCK.format(new Date(iso)).replace(/[ \u202f]/g, "\u00a0"); }
 function isNum(x) { return typeof x === "number" && !isNaN(x); }
 function num(x) { return isNum(x) ? x.toFixed(1) : "n/a"; }
 function signed(x) { return (x > 0 ? "+" : "") + x.toFixed(1); }

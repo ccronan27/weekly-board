@@ -209,7 +209,7 @@ console.log(JSON.stringify({
     assert got["even"] == "Even"
     assert got["evenRound"] == "Up 0.1" and got["tiny"] == "Up 0.2"   # the scores read 120.2 and 120.1, so the gap is 0.1
     assert got["none"] == ""
-    assert got["one"].startswith("The source updated Fri ") and got["one"].endswith(".")
+    assert got["one"].startswith("The source updated Fri\u00a0") and got["one"].endswith(".")
     assert got["same"] == got["one"].replace("The source", "All 5 sources")
     # Within an hour: the earliest time. More than an hour apart: a range.
     assert got["near"] == got["same"]
