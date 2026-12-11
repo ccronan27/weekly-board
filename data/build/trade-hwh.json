@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-11T17:40:22Z",
+ "generatedAt": "2026-12-11T18:35:23Z",
  "ideas": [
   {
    "get": [
@@ -392,7 +392,7 @@
      "age": 31,
      "eligible": true,
      "flags": [
-      "QUESTIONABLE"
+      "DOUBTFUL"
      ],
      "games": 9,
      "id": "5022",
@@ -500,6 +500,24 @@
      "yearsExp": 0
     },
     {
+     "age": 23,
+     "eligible": true,
+     "flags": [
+      "QUESTIONABLE"
+     ],
+     "games": 11,
+     "id": "12512",
+     "name": "Quinshon Judkins",
+     "points": 14.5,
+     "pos": "RB",
+     "ppg": 11.6,
+     "rate": 14.5,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "CLE",
+     "yearsExp": 1
+    },
+    {
      "age": 26,
      "eligible": true,
      "flags": [],
@@ -514,24 +532,6 @@
      "slot": "START",
      "team": "NYJ",
      "yearsExp": 4
-    },
-    {
-     "age": 23,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 11,
-     "id": "12512",
-     "name": "Quinshon Judkins",
-     "points": 12.9,
-     "pos": "RB",
-     "ppg": 11.6,
-     "rate": 12.9,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "CLE",
-     "yearsExp": 1
     },
     {
      "age": 29,
@@ -3385,35 +3385,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T17:40:20Z",
+   "lastUpdated": "2026-12-11T18:35:22Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T17:40:21Z",
+   "lastUpdated": "2026-12-11T18:35:23Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T17:40:18Z",
+   "lastUpdated": "2026-12-11T18:35:20Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T17:40:18Z",
+   "lastUpdated": "2026-12-11T18:35:21Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T17:40:18Z",
+   "lastUpdated": "2026-12-11T18:35:21Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
