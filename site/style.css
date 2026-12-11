@@ -61,11 +61,11 @@ h1{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1;let
 .tstat.muted{color:var(--band-muted);font-weight:600}
 .tstat.warn{color:var(--band-warn)}
 .tstat.out{color:var(--band-bad)}
-.tstat.good,#tab-all .tstat.warn{background:var(--flag);color:var(--flag-ink);border-radius:4px;padding:1px 6px}
+.tstat.good{background:var(--flag);color:var(--flag-ink);border-radius:4px;padding:1px 6px}
 .tab[aria-selected=true] .tstat.muted{color:var(--muted)}
 .tab[aria-selected=true] .tstat.warn{color:var(--warn)}
 .tab[aria-selected=true] .tstat.out{color:var(--bad)}
-.tab[aria-selected=true] .tstat.good,#tab-all[aria-selected=true] .tstat.warn{color:var(--flag-ink)}
+.tab[aria-selected=true] .tstat.good{color:var(--flag-ink)}
 
 /* View switch: plain words on the page, the open view underlined in ink. The app link sits beside it. */
 #viewbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;background:var(--bg);padding:6px var(--gutter) 0;border-bottom:1px solid var(--line)}

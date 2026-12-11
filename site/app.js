@@ -1585,6 +1585,17 @@ function opponentBetter(opp) {
 }
 // The note under a changed slot: "Better: Sam Bell, 12.0"
 function opponentBetterText(s) { return "Better: " + s.recommended.name + ", " + num(s.recommended.points); }
+// One better option, in the third person: "They could start Justin Herbert over Matthew Stafford at QB, +2.2".
+// A move that shifts other starters first reads like the fix line: "They could move X to RB and start Y, +7.1".
+function opponentMoveLine(m) {
+  if (m.shift && m.shift.length) {
+    const moves = m.shift.map(function (x) { return "move " + x.player.name + " to " + x.slot; });
+    return "They could " + moves.concat(["start " + m.in.name]).join(" and ") + ", " + signed(m.gain);
+  }
+  if (m.in && m.out) return "They could start " + m.in.name + " over " + m.out.name + " at " + m.slot + ", " + signed(m.gain);
+  if (m.in) return "They could start " + m.in.name + " at " + m.slot + ", " + signed(m.gain);
+  return "They could remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);
+}
 
 // One slot of their lineup. A changed slot gets the better option as its opts.close line, like a close call on Lineup.
 function oppSlot(s) {
@@ -1613,6 +1624,7 @@ function renderMatchup(league, meta) {
   const opp = league.opponent;
   const secSum = el("section", "s-sum");
   const secMistakes = el("section", "s-moves");
+  const secBetter = el("section", "s-moves");
   const secLineup = el("section", "s-lineup");
   const secBench = el("section", "s-bench");
 
@@ -1622,25 +1634,31 @@ function renderMatchup(league, meta) {
   sum.append(statBox("As set", num(opp.currentPoints)), statBox("Best possible", num(opp.bestPoints)));
   card.appendChild(sum);
   card.appendChild(el("div", "opp-say", opponentGainText(opp)));
+  const errors = opp.errors || [];
+  const better = opponentBetter(opp);
+  if (!errors.length && !better.length) card.appendChild(el("div", "muted", "No clear mistakes."));
   card.appendChild(el("div", "muted", "They can still change it until each game kicks off."));
   secSum.appendChild(card);
 
-  const errors = opp.errors || [];
-  const better = opponentBetter(opp);
-  secMistakes.appendChild(el("h2", null, "Their mistakes"));
-  errors.forEach(function (e) {
-    const box = el("div", "alert injury");
-    box.appendChild(el("div", "lead", opponentMistake(e)));
-    box.appendChild(el("div", "line", opponentFix(e)));
-    secMistakes.appendChild(box);
-  });
-  if (better.length) {
-    const bet = el("div", "card");
-    bet.appendChild(el("div", "label", "Better options"));
-    better.forEach(function (m) { bet.appendChild(el("div", "move", moveLine(m))); });
-    secMistakes.appendChild(bet);
+  // Clear errors only. The section exists only when there is one, so the heading never sits over an empty list.
+  const side = [secSum];
+  if (errors.length) {
+    secMistakes.appendChild(el("h2", null, "Their mistakes"));
+    errors.forEach(function (e) {
+      const box = el("div", "alert injury");
+      box.appendChild(el("div", "lead", opponentMistake(e)));
+      box.appendChild(el("div", "line", opponentFix(e)));
+      secMistakes.appendChild(box);
+    });
+    side.push(secMistakes);
   }
-  if (!errors.length && !better.length) secMistakes.appendChild(el("div", "card muted", "No clear mistakes."));
+  if (better.length) {
+    secBetter.appendChild(el("h2", null, "Better options for them"));
+    const bet = el("div", "card");
+    better.forEach(function (m) { bet.appendChild(el("div", "move", opponentMoveLine(m))); });
+    secBetter.appendChild(bet);
+    side.push(secBetter);
+  }
 
   secLineup.appendChild(el("h2", null, "Their lineup"));
   const slots = el("div", "card list");
@@ -1650,7 +1668,7 @@ function renderMatchup(league, meta) {
   secBench.appendChild(el("h2", null, "Their bench"));
   secBench.appendChild(oppBenchCard(opp.bench || []));
 
-  return withHow(columns([secSum, secMistakes], [secLineup, secBench]), [
+  return withHow(columns(side, [secLineup, secBench]), [
     "Their lineup is the one the league shows. The best possible is the best legal lineup from the same roster and projections, the way your own Lineup view works.",
     "Mistakes are clear ones only: a starter who is out, on bye or on IR, or a slot with nobody in it. Better options are moves worth at least 2.0 points.",
   ]);
@@ -1741,10 +1759,17 @@ function tabStatus(league) {
   if ((lu.watch || []).length) return { text: lu.watch.length + " Q", cls: "warn" };
   return { text: "✓ Set", cls: "muted" };
 }
-// The All tab: the total count of to-dos across leagues, or Set
+// The All tab: tabStatus's order across leagues, with totals. Any alert is Out (red dot), then moves (flag pill),
+// then watches (orange), else Set. A league with a gain but no move rows counts as one move.
 function allStatus(leagues) {
-  const n = leagues.reduce(function (a, lg) { return a + leagueTodos(lg).length; }, 0);
-  return n ? { text: n + " to do", cls: "warn" } : { text: "✓ Set", cls: "muted" };
+  const total = function (f) { return leagues.reduce(function (a, lg) { return a + f(lg.lineup); }, 0); };
+  const alerts = total(function (lu) { return (lu.alerts || []).length; });
+  if (alerts) return { text: alerts + " out", cls: "out" };
+  const moves = total(function (lu) { return (lu.moves || []).length || (lu.gain > 0 ? 1 : 0); });
+  if (moves) return { text: moves + " to do", cls: "good" };
+  const watches = total(function (lu) { return (lu.watch || []).length; });
+  if (watches) return { text: watches + " Q", cls: "warn" };
+  return { text: "✓ Set", cls: "muted" };
 }
 // Players recommended to start in 2 or more leagues. Matched by name and position, since ESPN and Sleeper ids differ.
 // Most leagues first, then the earliest kickoff, then name.

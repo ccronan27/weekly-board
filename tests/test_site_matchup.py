@@ -31,6 +31,7 @@ globalThis.document = {
 };
 function texts(n) { return [n.textContent].concat(n.children.map(texts)).flat().filter(Boolean); }
 function classes(n) { return [n.className].concat(n.children.map(classes)).flat(); }
+function heads(n) { return [n.tag === "h2" ? n.textContent : null].concat(n.children.map(heads)).flat().filter(Boolean); }
 """
 
 
@@ -153,7 +154,7 @@ def test_better_options_need_two_points_and_skip_slots_with_a_mistake():
     got = _node(OPP + """
 console.log(JSON.stringify({
   better: opponentBetter(opp).map(m => m.slot + ":" + m.gain),
-  lines: opponentBetter(opp).map(moveLine),
+  lines: opponentBetter(opp).map(opponentMoveLine),
   fixLine: opponentFix(opp.errors[0]),
   noFix: opponentFix(opp.errors[1]),
   emptyTitle: opponentMistake(opp.errors[1]),
@@ -161,7 +162,7 @@ console.log(JSON.stringify({
 }));""")
     # The TE move is 1.2, under the cutoff. The RB move is 5 but RB already has a mistake.
     assert got["better"] == ["WR:3.9"]
-    assert got["lines"] == ["Start Ladd McConkey over Tre Tucker at WR. +3.9"]
+    assert got["lines"] == ["They could start Ladd McConkey over Tre Tucker at WR, +3.9"]
     assert got["fixLine"] == "Best fix: start Sam Bell, +12.0"
     assert got["noFix"] == "No eligible fix left."
     assert got["emptyTitle"] == "Their FLEX slot is empty."
@@ -174,14 +175,15 @@ def test_render_matchup_copy_mistakes_and_lineup():
 const out = renderMatchup({league: {key: "x", name: "X"}, week: 14, opponent: opp}, {});
 const t = texts(out);
 const c = classes(out).join(" ");
-console.log(JSON.stringify({text: t, classes: c}));""")
+console.log(JSON.stringify({text: t, classes: c, heads: heads(out)}));""")
     t = got["text"]
+    assert got["heads"] == ["Their mistakes", "Better options for them", "Their lineup", "Their bench"]
     for line in [
         "Week 14 vs Green room special", "As set", "128.4", "Best possible", "133.2",
         "They are leaving 4.8 points on the bench.", "They can still change it until each game kicks off.",
         "Their mistakes", "Starting Jordan Hart, who is out.", "Best fix: start Sam Bell, +12.0",
-        "Their FLEX slot is empty.", "No eligible fix left.", "Better options",
-        "Start Ladd McConkey over Tre Tucker at WR. +3.9", "Their lineup", "Better: Sam Bell, 12.0",
+        "Their FLEX slot is empty.", "No eligible fix left.", "Better options for them",
+        "They could start Ladd McConkey over Tre Tucker at WR, +3.9", "Their lineup", "Better: Sam Bell, 12.0",
         "Empty slot", "Their bench", "Bench One", "Show 1 out, on bye or on IR",
     ]:
         assert line in t, line
@@ -198,12 +200,57 @@ def test_clean_matchup_says_so_and_a_set_lineup_reads_set():
     got = _node("""
 const opp = {name: "Green room special", week: 14, currentPoints: 140, bestPoints: 140, gain: 0,
   slots: [], errors: [], moves: [{in: {name: "A"}, out: {name: "B"}, slot: "WR", gain: 1.5}], bench: []};
-const t = texts(renderMatchup({league: {key: "x"}, opponent: opp}, {}));
-console.log(JSON.stringify(t));""")
-    assert "No clear mistakes." in got
-    assert "Their lineup is set right." in got
-    assert "Nobody on the bench." in got
-    assert not any(x.startswith("Start A over B") for x in got)
+const out = renderMatchup({league: {key: "x"}, opponent: opp}, {});
+console.log(JSON.stringify({text: texts(out), heads: heads(out)}));""")
+    t = got["text"]
+    assert "No clear mistakes." in t
+    assert "Their lineup is set right." in t
+    assert "Nobody on the bench." in t
+    assert not any(x.startswith("They could start A over B") for x in t)
+    # neither: no mistakes or better options heading, and the line sits in the summary after the gain sentence
+    assert got["heads"] == ["Their lineup", "Their bench"]
+    assert t.index("Their lineup is set right.") < t.index("No clear mistakes.") < t.index("They can still change it until each game kicks off.")
+
+
+@needs_node
+def test_matchup_errors_only_has_mistakes_and_no_better_heading():
+    got = _node(OPP + """
+const e = Object.assign({}, opp, {better: []});
+const out = renderMatchup({league: {key: "x"}, opponent: e}, {});
+console.log(JSON.stringify({text: texts(out), heads: heads(out)}));""")
+    assert got["heads"] == ["Their mistakes", "Their lineup", "Their bench"]
+    assert "Starting Jordan Hart, who is out." in got["text"]
+    assert "Better options for them" not in got["text"]
+    assert not any(x.startswith("They could") for x in got["text"])
+    assert "No clear mistakes." not in got["text"]
+
+
+@needs_node
+def test_matchup_better_only_has_its_own_heading_and_third_person_lines():
+    got = _node(OPP + """
+const b = Object.assign({}, opp, {errors: [], better: [
+  {in: {name: "Justin Herbert"}, out: {name: "Matthew Stafford"}, slot: "QB", gain: 2.2},
+  {in: {name: "Sam Bell"}, out: null, slot: "FLEX", gain: 3.0},
+  {in: {name: "Tee Higgins"}, out: null, slot: "WR", gain: 4.0,
+   shift: [{player: {name: "Rhamondre Stevenson"}, slot: "RB"}]},
+]});
+const out = renderMatchup({league: {key: "x"}, opponent: b}, {});
+console.log(JSON.stringify({text: texts(out), heads: heads(out)}));""")
+    assert got["heads"] == ["Better options for them", "Their lineup", "Their bench"]
+    t = got["text"]
+    assert "They could start Justin Herbert over Matthew Stafford at QB, +2.2" in t
+    assert "They could start Sam Bell at FLEX, +3.0" in t
+    assert "They could move Rhamondre Stevenson to RB and start Tee Higgins, +4.0" in t
+    assert "Their mistakes" not in t and "No clear mistakes." not in t
+    assert "Better options" not in t, "the small label is gone, the heading says it"
+    assert not any(x.startswith("Start ") for x in t)
+
+
+@needs_node
+def test_matchup_removal_line_in_third_person():
+    got = _node(OPP + """
+console.log(JSON.stringify(opponentMoveLine({in: null, out: {name: "Zeke Vale"}, slot: "RB", gain: 2.5})));""")
+    assert got == "They could remove Zeke Vale from RB. No eligible replacement. +2.5"
 
 
 def test_matchup_copy_has_no_em_dashes_or_semicolons():
