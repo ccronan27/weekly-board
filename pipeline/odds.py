@@ -115,7 +115,9 @@ def clinch_status(teams: list[str], records: dict, schedule: list[tuple[int, str
 
     floor = wins + half ties now. ceil = floor + games left (schedule: the unplayed games, current week included).
     Clinched: fewer than playoff_teams teams can finish ahead. C counts other teams with ceil >= floor, D is one
-    division winner per division, so C + D is the most that can be seated ahead. Points tiebreaks are ignored.
+    division winner per division, so C + D is the most that can be seated ahead. When T's division is known, the
+    winner of T's division (if it is not T) already finishes at or above T, so it is in C; that division takes no
+    extra seat and the count is C + (D - 1). Points tiebreaks are ignored.
     Eliminated: at least playoff_teams teams are sure to finish ahead (floor > ceil), and the team cannot win its
     division. With divisions, a team of unknown division is never eliminated. Without divisions that check is skipped.
     n_div None means the divisions are unknown, so every team is None.
@@ -134,7 +136,10 @@ def clinch_status(teams: list[str], records: dict, schedule: list[tuple[int, str
     for t in teams:
         others = [n for n in teams if n != t]
         could_pass = sum(1 for n in others if ceil[n] >= floor[t])
-        if could_pass + n_div < playoff_teams:
+        seats = n_div
+        if n_div and division.get(t) is not None:
+            seats = n_div - 1   # T's own division winner, if not T, is already counted in could_pass
+        if could_pass + seats < playoff_teams:
             out[t] = "clinched"
             continue
         sure_ahead = sum(1 for n in others if floor[n] > ceil[t])

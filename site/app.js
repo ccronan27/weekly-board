@@ -1002,16 +1002,16 @@ function myStanding(standings) {
   if (!standings || !standings.teams) return null;
   return standings.teams.filter(function (t) { return t.isMine; })[0] || null;
 }
-// "100% playoffs", "under 1% playoffs", "38% playoffs"
-function playoffText(x) {
+// "100% playoffs", "under 1% playoffs", "38% playoffs". 100 and 0 are settled only with the berth status
+function playoffText(x, clinch) {
   if (!isNum(x)) return null;
-  return pct(x) + " playoffs";
+  return pct(x, playoffSettled(x, clinch)) + " playoffs";
 }
 // "Olav é Trois · seed 3 · 100% playoffs". Just the name when there is no standings row for the team
 function partnerText(standings, name) {
   const t = standingFor(standings, name);
   if (!t) return name;
-  return [name, isNum(t.seed) ? "seed " + t.seed : null, playoffText(t.playoffPct)].filter(Boolean).join(" · ");
+  return [name, isNum(t.seed) ? "seed " + t.seed : null, playoffText(t.playoffPct, t.clinch)].filter(Boolean).join(" · ");
 }
 // A rival is top 4 or ahead of you in the standings, and gains more from the trade than you do
 function helpsRival(partnerSeed, mySeed, myGain, theirGain) {
@@ -1313,25 +1313,31 @@ function renderTrade(league, meta, td, state, rerender) {
 }
 
 // ---------------------------------------------------------------- v4 standings and playoff odds
-// Playoff and bye odds to 3 significant figures: "40.0%", "5.20%", "99.8%", "0.41%", "under 0.01%"
-function pct(x) {
+// Playoff and bye odds to 3 significant figures: "40.0%", "5.20%", "99.8%", "0.41%", "under 0.01%".
+// 100 and 0 show as "100%" and "0%" only when settled (a certain outcome). Otherwise "over 99.9%" and "under 0.01%".
+// compact is for narrow table cells: ">99.9%" and "<0.01%".
+function pct(x, settled, compact) {
   if (!isNum(x)) return "n/a";
-  if (x >= 100) return "100%";
-  if (x <= 0) return "0%";
-  if (x < 1) return x < 0.005 ? "under 0.01%" : String(Number(x.toFixed(2))) + "%";
+  if (x >= 100) return settled ? "100%" : compact ? ">99.9%" : "over 99.9%";
+  if (x <= 0) return settled ? "0%" : compact ? "<0.01%" : "under 0.01%";
+  if (x < 1) return x < 0.005 ? (compact ? "<0.01%" : "under 0.01%") : String(Number(x.toFixed(2))) + "%";
   const s = x.toPrecision(3);
-  return Number(s) >= 100 ? "over 99.9%" : s + "%";
+  return Number(s) >= 100 ? (compact ? ">99.9%" : "over 99.9%") : s + "%";
 }
 // The user's clinch status from the standings block: "clinched", "eliminated" or null. Old builds have no clinch key.
 function myClinch(standings) {
   const me = myStanding(standings);
   return me && me.clinch ? me.clinch : null;
 }
-// Playoff column and summary: the berth status when the build has one, else the odds
-function playoffStat(r) {
+// 100% is settled only when clinched, 0% only when eliminated. Old builds have no clinch key, so nothing is settled.
+function playoffSettled(x, clinch) {
+  return (x >= 100 && clinch === "clinched") || (x <= 0 && clinch === "eliminated");
+}
+// Playoff column and summary: the berth status when the build has one, else the odds. compact is for the table
+function playoffStat(r, compact) {
   if (r.clinch === "clinched") return "Clinched";
   if (r.clinch === "eliminated") return "Out";
-  return pct(r.playoffPct);
+  return pct(r.playoffPct, false, compact);
 }
 function record(t) { return t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : ""); }
 
@@ -1343,11 +1349,13 @@ function currentGame(st) {
 function oddsLine(g, clinch) {
   return oddsText(g, clinch);
 }
-// "This week swings your odds by 33 points."
+// "This week moves your odds by 18.4 points." Same significant figures as pct, no % sign. The odds are stored
+// to 2 decimals, so a gap under 0.005 means they are equal.
 function swingLine(g) {
-  const n = Math.round(g.ifWin - g.ifLose);
-  if (n === 0) return "This week does not change your odds.";
-  return "This week swings your odds by " + n + (n === 1 ? " point." : " points.");
+  const d = Math.abs(g.ifWin - g.ifLose);
+  if (d < 0.005) return "This week does not change your odds.";
+  const v = d < 1 ? Number(d.toFixed(2)) : Number(d.toPrecision(3));
+  return "This week moves your odds by " + v + (v === 1 ? " point." : " points.");
 }
 
 function renderStandings(league, meta) {
@@ -1369,7 +1377,7 @@ function renderStandings(league, meta) {
   const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const hasByes = st.byes > 0;   // a league with no playoff byes shows no Bye number or column
-  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? playoffStat(me) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct) : "n/a"]] : []).forEach(function (x) {
+  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? playoffStat(me) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct, me.clinch === "eliminated") : "n/a"]] : []).forEach(function (x) {
     sm.appendChild(statBox(x[0], x[1]));
   });
   head.appendChild(sm);
@@ -1427,8 +1435,8 @@ function renderStandings(league, meta) {
     tr.appendChild(name);
     tr.appendChild(el("td", "num", record(r)));
     tr.appendChild(el("td", "num pf", r.pointsFor.toFixed(1)));
-    tr.appendChild(el("td", "num strong", playoffStat(r)));
-    if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct)));
+    tr.appendChild(el("td", "num strong", playoffStat(r, true)));
+    if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct, r.clinch === "eliminated", true)));
     tb.appendChild(tr);
   });
   t.appendChild(tb);
