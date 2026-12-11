@@ -1,11 +1,12 @@
 {
- "generatedAt": "2026-12-11T10:07:22Z",
+ "generatedAt": "2026-12-11T17:21:38Z",
  "league": {
   "appName": "ESPN",
   "appUrl": "https://fantasy.espn.com/football/team?leagueId=125685129&teamId=14",
   "key": "fantasizing",
   "name": "Fantasizing 2026",
   "platform": "espn",
+  "shortName": "Fantasizing",
   "teamName": "Slimelord’s Nickolodean"
  },
  "lineup": {
@@ -18,18 +19,18 @@
    {
     "changed": false,
     "current": {
-     "ceiling": 27.0,
+     "ceiling": 26.9,
      "eligible": true,
      "espn": 20.7,
      "flags": [],
      "floor": 13.0,
      "game": {
       "home": true,
-      "implied": 31.5,
+      "implied": 31.8,
       "kickoff": "2026-12-13T18:00Z",
       "opp": "TEN",
-      "oppImplied": 22.0,
-      "spread": -9.5,
+      "oppImplied": 21.8,
+      "spread": -10.0,
       "total": 53.5
      },
      "games": 12,
@@ -59,23 +60,23 @@
        "week": 13
       }
      ],
-     "rotowire": 19.3,
+     "rotowire": 19.2,
      "team": "DET"
     },
     "nextBest": null,
     "recommended": {
-     "ceiling": 27.0,
+     "ceiling": 26.9,
      "eligible": true,
      "espn": 20.7,
      "flags": [],
      "floor": 13.0,
      "game": {
       "home": true,
-      "implied": 31.5,
+      "implied": 31.8,
       "kickoff": "2026-12-13T18:00Z",
       "opp": "TEN",
-      "oppImplied": 22.0,
-      "spread": -9.5,
+      "oppImplied": 21.8,
+      "spread": -10.0,
       "total": 53.5
      },
      "games": 12,
@@ -105,7 +106,7 @@
        "week": 13
       }
      ],
-     "rotowire": 19.3,
+     "rotowire": 19.2,
      "team": "DET"
     },
     "slot": "QB"
@@ -160,7 +161,7 @@
     "nextBest": {
      "id": "12489",
      "name": "RJ Harvey",
-     "points": 10.0,
+     "points": 9.9,
      "pos": "RB"
     },
     "recommended": {
@@ -568,7 +569,7 @@
     "nextBest": {
      "id": "12489",
      "name": "RJ Harvey",
-     "points": 10.0,
+     "points": 9.9,
      "pos": "RB"
     },
     "recommended": {
@@ -640,7 +641,7 @@
      "injuryNotes": null,
      "locked": true,
      "name": "Aaron Jones Sr.",
-     "newsUpdated": "2026-12-11T04:45:21Z",
+     "newsUpdated": "2026-12-11T14:25:24Z",
      "points": 10.7,
      "pos": "RB",
      "ppg": 11.5,
@@ -668,7 +669,7 @@
     "nextBest": {
      "id": "12489",
      "name": "RJ Harvey",
-     "points": 10.0,
+     "points": 9.9,
      "pos": "RB"
     },
     "recommended": {
@@ -691,7 +692,7 @@
      "injuryNotes": null,
      "locked": true,
      "name": "Aaron Jones Sr.",
-     "newsUpdated": "2026-12-11T04:45:21Z",
+     "newsUpdated": "2026-12-11T14:25:24Z",
      "points": 10.7,
      "pos": "RB",
      "ppg": 11.5,
@@ -955,18 +956,18 @@
  },
  "roster": [
   {
-   "ceiling": 27.0,
+   "ceiling": 26.9,
    "eligible": true,
    "espn": 20.7,
    "flags": [],
    "floor": 13.0,
    "game": {
     "home": true,
-    "implied": 31.5,
+    "implied": 31.8,
     "kickoff": "2026-12-13T18:00Z",
     "opp": "TEN",
-    "oppImplied": 22.0,
-    "spread": -9.5,
+    "oppImplied": 21.8,
+    "spread": -10.0,
     "total": 53.5
    },
    "games": 12,
@@ -996,7 +997,7 @@
      "week": 13
     }
    ],
-   "rotowire": 19.3,
+   "rotowire": 19.2,
    "sd": 6.96,
    "slot": "QB",
    "sources": [
@@ -1236,7 +1237,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Aaron Jones Sr.",
-   "newsUpdated": "2026-12-11T04:45:21Z",
+   "newsUpdated": "2026-12-11T14:25:24Z",
    "points": 10.7,
    "pos": "RB",
    "ppg": 11.5,
@@ -1323,7 +1324,7 @@
    "team": "CLE"
   },
   {
-   "ceiling": 16.3,
+   "ceiling": 16.2,
    "eligible": true,
    "espn": 11.0,
    "flags": [],
@@ -1343,7 +1344,7 @@
    "locked": false,
    "name": "RJ Harvey",
    "newsUpdated": "2026-12-08T13:15:35Z",
-   "points": 10.0,
+   "points": 9.9,
    "pos": "RB",
    "ppg": 12.1,
    "recent": [
@@ -1364,7 +1365,7 @@
      "week": 13
     }
    ],
-   "rotowire": 8.9,
+   "rotowire": 8.7,
    "sd": 6.32,
    "slot": "BN",
    "sources": [
@@ -1481,11 +1482,11 @@
   {
    "ceiling": 15.4,
    "eligible": false,
-   "espn": 9.2,
+   "espn": 9.3,
    "flags": [
     "IR"
    ],
-   "floor": 0.0,
+   "floor": 0.1,
    "game": {
     "home": true,
     "implied": 17.5,
@@ -1500,7 +1501,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Romeo Doubs",
-   "newsUpdated": "2026-12-11T05:05:21Z",
+   "newsUpdated": "2026-12-11T15:15:26Z",
    "points": 7.7,
    "pos": "WR",
    "ppg": 10.3,
@@ -3511,28 +3512,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T10:07:21Z",
+   "lastUpdated": "2026-12-11T17:21:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-11T10:07:22.000Z",
+   "lastUpdated": "2026-12-11T17:21:38.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T10:07:21Z",
+   "lastUpdated": "2026-12-11T17:21:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T10:07:19Z",
+   "lastUpdated": "2026-12-11T17:21:36Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -3543,7 +3544,7 @@
   "divisions": 0,
   "myGames": [
    {
-    "ifLose": 10.5,
+    "ifLose": 10.4,
     "ifWin": 100.0,
     "myMean": 116.0,
     "opp": "QWOP",
@@ -3668,7 +3669,7 @@
     "isMine": false,
     "losses": 7,
     "name": "JSN Lover",
-    "playoffPct": 52.4,
+    "playoffPct": 52.6,
     "pointsAgainst": 1493.48,
     "pointsFor": 1473.3800000000003,
     "projWins": 6.5,
@@ -4060,7 +4061,7 @@
      "injuryNotes": null,
      "locked": false,
      "name": "Bo Nix",
-     "newsUpdated": "2026-12-08T13:10:34Z",
+     "newsUpdated": "2026-12-11T16:25:25Z",
      "points": 15.9,
      "pos": "QB",
      "ppg": 13.8,
@@ -4168,7 +4169,7 @@
        "week": 12
       }
      ],
-     "rotowire": 13.8,
+     "rotowire": 13.7,
      "team": "IND"
     }
    ],
@@ -4238,8 +4239,8 @@
      "injuryNotes": null,
      "locked": false,
      "name": "Samaje Perine",
-     "newsUpdated": "2026-12-07T14:45:49Z",
-     "points": 8.0,
+     "newsUpdated": "2026-12-11T17:05:25Z",
+     "points": 7.9,
      "pos": "RB",
      "ppg": 7.1,
      "recent": [
@@ -4457,11 +4458,11 @@
      "floor": 4.2,
      "game": {
       "home": false,
-      "implied": 22.0,
+      "implied": 21.8,
       "kickoff": "2026-12-13T18:00Z",
       "opp": "DET",
-      "oppImplied": 31.5,
-      "spread": 9.5,
+      "oppImplied": 31.8,
+      "spread": 10.0,
       "total": 53.5
      },
      "games": 12,
@@ -4633,7 +4634,7 @@
   },
   "dynasty": false,
   "faab": null,
-  "freeAgents": 300,
+  "freeAgents": 299,
   "longTerm": {
    "playoffWeeks": [
     15,
