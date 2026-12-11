@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T18:37:04Z",
+ "generatedAt": "2026-12-11T18:41:01Z",
  "league": "chicago-dynasty",
  "players": [
   {
@@ -2592,60 +2592,6 @@
   {
    "ceiling": 19.5,
    "eligible": true,
-   "espn": 13.6,
-   "flags": [
-    "QUESTIONABLE"
-   ],
-   "floor": 7.8,
-   "game": {
-    "home": true,
-    "implied": 19.2,
-    "kickoff": "2026-12-13T18:00Z",
-    "opp": "ATL",
-    "oppImplied": 16.2,
-    "spread": -3.0,
-    "total": 35.5
-   },
-   "games": 11,
-   "id": "12512",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Quinshon Judkins",
-   "newsUpdated": "2026-12-11T17:10:25Z",
-   "points": 13.6,
-   "pos": "RB",
-   "ppg": 10.2,
-   "recent": [
-    {
-     "pts": 5.0,
-     "week": 9
-    },
-    {
-     "pts": 14.6,
-     "week": 10
-    },
-    {
-     "pts": 7.6,
-     "week": 12
-    },
-    {
-     "pts": 9.4,
-     "week": 13
-    }
-   ],
-   "rostered": true,
-   "rotowire": null,
-   "sd": 5.88,
-   "sources": [
-    "espn"
-   ],
-   "status": "QUESTIONABLE",
-   "team": "CLE",
-   "teamName": "When in Rome"
-  },
-  {
-   "ceiling": 19.5,
-   "eligible": true,
    "espn": 13.4,
    "flags": [],
    "floor": 7.5,
@@ -3231,6 +3177,61 @@
    "status": null,
    "team": "HOU",
    "teamName": "Team 5 (no name set)"
+  },
+  {
+   "ceiling": 17.9,
+   "eligible": false,
+   "espn": 13.6,
+   "flags": [
+    "OUT"
+   ],
+   "floor": 6.2,
+   "game": {
+    "home": true,
+    "implied": 19.2,
+    "kickoff": "2026-12-13T18:00Z",
+    "opp": "ATL",
+    "oppImplied": 16.2,
+    "spread": -3.0,
+    "total": 35.5
+   },
+   "games": 11,
+   "id": "12512",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Quinshon Judkins",
+   "newsUpdated": "2026-12-11T18:30:46Z",
+   "points": 12.1,
+   "pos": "RB",
+   "ppg": 10.2,
+   "recent": [
+    {
+     "pts": 5.0,
+     "week": 9
+    },
+    {
+     "pts": 14.6,
+     "week": 10
+    },
+    {
+     "pts": 7.6,
+     "week": 12
+    },
+    {
+     "pts": 9.4,
+     "week": 13
+    }
+   ],
+   "rostered": true,
+   "rotowire": 10.5,
+   "sd": 5.88,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": "OUT",
+   "team": "CLE",
+   "teamName": "When in Rome"
   },
   {
    "ceiling": 18.6,
@@ -4096,7 +4097,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Malik Nabers",
-   "newsUpdated": "2026-12-11T17:50:27Z",
+   "newsUpdated": "2026-12-11T18:30:45Z",
    "points": 10.7,
    "pos": "WR",
    "ppg": 11.4,
@@ -7650,7 +7651,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Darren Waller",
-   "newsUpdated": "2026-12-11T18:00:26Z",
+   "newsUpdated": "2026-12-11T18:30:46Z",
    "points": 7.7,
    "pos": "TE",
    "ppg": 9.5,
@@ -8503,7 +8504,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Kyle Pitts Sr.",
-   "newsUpdated": "2026-12-11T18:20:46Z",
+   "newsUpdated": "2026-12-11T18:30:45Z",
    "points": 7.4,
    "pos": "TE",
    "ppg": 8.2,
@@ -12956,7 +12957,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Rashod Bateman",
-   "newsUpdated": "2026-12-10T18:55:40Z",
+   "newsUpdated": "2026-12-11T18:25:45Z",
    "points": 4.8,
    "pos": "WR",
    "ppg": 7.3,
@@ -15188,7 +15189,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Kayshon Boutte",
-   "newsUpdated": "2026-12-11T17:15:25Z",
+   "newsUpdated": "2026-12-11T18:30:46Z",
    "points": 3.0,
    "pos": "WR",
    "ppg": 7.3,
@@ -15532,7 +15533,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Brandon Aiyuk",
-   "newsUpdated": "2026-12-09T18:50:21Z",
+   "newsUpdated": "2026-12-11T18:30:46Z",
    "points": 2.8,
    "pos": "WR",
    "ppg": null,
@@ -23977,35 +23978,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:03Z",
+   "lastUpdated": "2026-12-11T18:41:00Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:03Z",
+   "lastUpdated": "2026-12-11T18:41:01Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:58Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

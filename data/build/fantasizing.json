@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T18:37:04Z",
+ "generatedAt": "2026-12-11T18:41:01Z",
  "league": {
   "appName": "ESPN",
   "appUrl": "https://fantasy.espn.com/football/team?leagueId=125685129&teamId=14",
@@ -946,6 +946,1049 @@
     "slot": "TE"
    }
   ]
+ },
+ "opponent": {
+  "bench": [
+   {
+    "ceiling": 21.0,
+    "eligible": true,
+    "espn": 12.7,
+    "flags": [],
+    "floor": 4.8,
+    "game": {
+     "home": false,
+     "implied": 20.5,
+     "kickoff": "2026-12-13T21:25Z",
+     "opp": "SF",
+     "oppImplied": 26.0,
+     "spread": 5.5,
+     "total": 46.5
+    },
+    "games": 12,
+    "id": "421",
+    "injuryNotes": null,
+    "locked": false,
+    "name": "Matthew Stafford",
+    "newsUpdated": "2026-12-11T00:20:20Z",
+    "points": 12.9,
+    "pos": "QB",
+    "ppg": 14.7,
+    "recent": [
+     {
+      "pts": 11.2,
+      "week": 9
+     },
+     {
+      "pts": 19.8,
+      "week": 10
+     },
+     {
+      "pts": 3.6,
+      "week": 12
+     },
+     {
+      "pts": 10.2,
+      "week": 13
+     }
+    ],
+    "rotowire": 13.1,
+    "team": "LAR"
+   },
+   {
+    "ceiling": 11.8,
+    "eligible": true,
+    "espn": 8.6,
+    "flags": [],
+    "floor": 3.9,
+    "game": {
+     "home": false,
+     "implied": 22.8,
+     "kickoff": "2026-12-13T18:00Z",
+     "opp": "NYJ",
+     "oppImplied": 19.8,
+     "spread": -3.0,
+     "total": 42.5
+    },
+    "games": 12,
+    "id": "3678",
+    "injuryNotes": null,
+    "locked": false,
+    "name": "Wil Lutz",
+    "newsUpdated": "2026-12-08T13:20:34Z",
+    "points": 7.8,
+    "pos": "K",
+    "ppg": 8.0,
+    "recent": [
+     {
+      "pts": 9.0,
+      "week": 9
+     },
+     {
+      "pts": 8.0,
+      "week": 11
+     },
+     {
+      "pts": 3.0,
+      "week": 12
+     },
+     {
+      "pts": 14.0,
+      "week": 13
+     }
+    ],
+    "rotowire": 7.1,
+    "team": "DEN"
+   },
+   {
+    "ceiling": 12.3,
+    "eligible": true,
+    "espn": 6.2,
+    "flags": [],
+    "floor": 0.4,
+    "game": {
+     "home": true,
+     "implied": 23.2,
+     "kickoff": "2026-12-13T21:05Z",
+     "opp": "LAC",
+     "oppImplied": 20.2,
+     "spread": -3.0,
+     "total": 43.5
+    },
+    "games": 12,
+    "id": "9482",
+    "injuryNotes": null,
+    "locked": false,
+    "name": "Michael Mayer",
+    "newsUpdated": "2026-12-10T14:30:38Z",
+    "points": 6.4,
+    "pos": "TE",
+    "ppg": 8.8,
+    "recent": [
+     {
+      "pts": 4.7,
+      "week": 9
+     },
+     {
+      "pts": 3.8,
+      "week": 10
+     },
+     {
+      "pts": 1.4,
+      "week": 11
+     },
+     {
+      "pts": 18.3,
+      "week": 12
+     }
+    ],
+    "rotowire": 6.6,
+    "team": "LV"
+   },
+   {
+    "ceiling": 10.1,
+    "eligible": true,
+    "espn": 2.9,
+    "flags": [],
+    "floor": 0.0,
+    "game": {
+     "home": false,
+     "implied": 20.0,
+     "kickoff": "2026-12-13T18:00Z",
+     "opp": "CAR",
+     "oppImplied": 25.5,
+     "spread": 5.5,
+     "total": 45.5
+    },
+    "games": 11,
+    "id": "4035",
+    "injuryNotes": null,
+    "locked": false,
+    "name": "Alvin Kamara",
+    "newsUpdated": "2026-12-10T21:55:19Z",
+    "points": 3.3,
+    "pos": "RB",
+    "ppg": 9.2,
+    "recent": [
+     {
+      "pts": 16.4,
+      "week": 10
+     },
+     {
+      "pts": 7.2,
+      "week": 11
+     },
+     {
+      "pts": 2.3,
+      "week": 12
+     },
+     {
+      "pts": 1.5,
+      "week": 13
+     }
+    ],
+    "rotowire": 3.7,
+    "team": "NO"
+   }
+  ],
+  "bestPoints": 111.9,
+  "currentPoints": 111.9,
+  "errors": [],
+  "gain": 0.0,
+  "moves": [],
+  "name": "QWOP",
+  "slots": [
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 29.8,
+     "eligible": true,
+     "espn": 19.3,
+     "flags": [],
+     "floor": 8.9,
+     "game": {
+      "home": false,
+      "implied": 26.5,
+      "kickoff": "2026-12-14T01:20Z",
+      "opp": "GB",
+      "oppImplied": 24.0,
+      "spread": -2.5,
+      "total": 50.5
+     },
+     "games": 12,
+     "id": "4984",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Josh Allen",
+     "newsUpdated": "2026-12-10T03:05:25Z",
+     "points": 19.4,
+     "pos": "QB",
+     "ppg": 21.7,
+     "recent": [
+      {
+       "pts": 22.3,
+       "week": 10
+      },
+      {
+       "pts": 12.2,
+       "week": 11
+      },
+      {
+       "pts": 3.5,
+       "week": 12
+      },
+      {
+       "pts": 21.7,
+       "week": 13
+      }
+     ],
+     "rotowire": 19.5,
+     "team": "BUF"
+    },
+    "recommended": {
+     "ceiling": 29.8,
+     "eligible": true,
+     "espn": 19.3,
+     "flags": [],
+     "floor": 8.9,
+     "game": {
+      "home": false,
+      "implied": 26.5,
+      "kickoff": "2026-12-14T01:20Z",
+      "opp": "GB",
+      "oppImplied": 24.0,
+      "spread": -2.5,
+      "total": 50.5
+     },
+     "games": 12,
+     "id": "4984",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Josh Allen",
+     "newsUpdated": "2026-12-10T03:05:25Z",
+     "points": 19.4,
+     "pos": "QB",
+     "ppg": 21.7,
+     "recent": [
+      {
+       "pts": 22.3,
+       "week": 10
+      },
+      {
+       "pts": 12.2,
+       "week": 11
+      },
+      {
+       "pts": 3.5,
+       "week": 12
+      },
+      {
+       "pts": 21.7,
+       "week": 13
+      }
+     ],
+     "rotowire": 19.5,
+     "team": "BUF"
+    },
+    "slot": "QB"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 26.6,
+     "eligible": true,
+     "espn": 17.0,
+     "flags": [],
+     "floor": 6.8,
+     "game": {
+      "home": false,
+      "implied": 21.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "DET",
+      "oppImplied": 31.8,
+      "spread": 10.0,
+      "total": 53.5
+     },
+     "games": 12,
+     "id": "5967",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Tony Pollard",
+     "newsUpdated": "2026-12-09T15:50:43Z",
+     "points": 16.7,
+     "pos": "RB",
+     "ppg": 14.8,
+     "recent": [
+      {
+       "pts": 23.9,
+       "week": 10
+      },
+      {
+       "pts": 11.0,
+       "week": 11
+      },
+      {
+       "pts": 14.2,
+       "week": 12
+      },
+      {
+       "pts": 11.7,
+       "week": 13
+      }
+     ],
+     "rotowire": 16.4,
+     "team": "TEN"
+    },
+    "recommended": {
+     "ceiling": 26.6,
+     "eligible": true,
+     "espn": 17.0,
+     "flags": [],
+     "floor": 6.8,
+     "game": {
+      "home": false,
+      "implied": 21.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "DET",
+      "oppImplied": 31.8,
+      "spread": 10.0,
+      "total": 53.5
+     },
+     "games": 12,
+     "id": "5967",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Tony Pollard",
+     "newsUpdated": "2026-12-09T15:50:43Z",
+     "points": 16.7,
+     "pos": "RB",
+     "ppg": 14.8,
+     "recent": [
+      {
+       "pts": 23.9,
+       "week": 10
+      },
+      {
+       "pts": 11.0,
+       "week": 11
+      },
+      {
+       "pts": 14.2,
+       "week": 12
+      },
+      {
+       "pts": 11.7,
+       "week": 13
+      }
+     ],
+     "rotowire": 16.4,
+     "team": "TEN"
+    },
+    "slot": "RB"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 28.2,
+     "eligible": true,
+     "espn": 20.3,
+     "flags": [],
+     "floor": 12.8,
+     "game": {
+      "home": true,
+      "implied": 31.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "TEN",
+      "oppImplied": 21.8,
+      "spread": -10.0,
+      "total": 53.5
+     },
+     "games": 12,
+     "id": "7547",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Amon-Ra St. Brown",
+     "newsUpdated": "2026-12-06T23:40:43Z",
+     "points": 20.5,
+     "pos": "WR",
+     "ppg": 19.3,
+     "recent": [
+      {
+       "pts": 25.8,
+       "week": 10
+      },
+      {
+       "pts": 14.7,
+       "week": 11
+      },
+      {
+       "pts": 21.6,
+       "week": 12
+      },
+      {
+       "pts": 12.1,
+       "week": 13
+      }
+     ],
+     "rotowire": 20.7,
+     "team": "DET"
+    },
+    "recommended": {
+     "ceiling": 28.2,
+     "eligible": true,
+     "espn": 20.3,
+     "flags": [],
+     "floor": 12.8,
+     "game": {
+      "home": true,
+      "implied": 31.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "TEN",
+      "oppImplied": 21.8,
+      "spread": -10.0,
+      "total": 53.5
+     },
+     "games": 12,
+     "id": "7547",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Amon-Ra St. Brown",
+     "newsUpdated": "2026-12-06T23:40:43Z",
+     "points": 20.5,
+     "pos": "WR",
+     "ppg": 19.3,
+     "recent": [
+      {
+       "pts": 25.8,
+       "week": 10
+      },
+      {
+       "pts": 14.7,
+       "week": 11
+      },
+      {
+       "pts": 21.6,
+       "week": 12
+      },
+      {
+       "pts": 12.1,
+       "week": 13
+      }
+     ],
+     "rotowire": 20.7,
+     "team": "DET"
+    },
+    "slot": "WR"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 28.7,
+     "eligible": true,
+     "espn": 17.9,
+     "flags": [
+      "QUESTIONABLE"
+     ],
+     "floor": 4.0,
+     "game": {
+      "home": true,
+      "implied": 22.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "IND",
+      "oppImplied": 19.8,
+      "spread": -3.0,
+      "total": 42.5
+     },
+     "games": 7,
+     "id": "7525",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "DeVonta Smith",
+     "newsUpdated": "2026-12-11T00:00:20Z",
+     "points": 16.4,
+     "pos": "WR",
+     "ppg": 19.6,
+     "recent": [
+      {
+       "pts": 20.5,
+       "week": 6
+      },
+      {
+       "pts": 9.1,
+       "week": 11
+      },
+      {
+       "pts": 43.0,
+       "week": 12
+      },
+      {
+       "pts": 16.0,
+       "week": 13
+      }
+     ],
+     "rotowire": 14.9,
+     "team": "PHI"
+    },
+    "recommended": {
+     "ceiling": 28.7,
+     "eligible": true,
+     "espn": 17.9,
+     "flags": [
+      "QUESTIONABLE"
+     ],
+     "floor": 4.0,
+     "game": {
+      "home": true,
+      "implied": 22.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "IND",
+      "oppImplied": 19.8,
+      "spread": -3.0,
+      "total": 42.5
+     },
+     "games": 7,
+     "id": "7525",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "DeVonta Smith",
+     "newsUpdated": "2026-12-11T00:00:20Z",
+     "points": 16.4,
+     "pos": "WR",
+     "ppg": 19.6,
+     "recent": [
+      {
+       "pts": 20.5,
+       "week": 6
+      },
+      {
+       "pts": 9.1,
+       "week": 11
+      },
+      {
+       "pts": 43.0,
+       "week": 12
+      },
+      {
+       "pts": 16.0,
+       "week": 13
+      }
+     ],
+     "rotowire": 14.9,
+     "team": "PHI"
+    },
+    "slot": "WR"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 10.4,
+     "eligible": true,
+     "espn": 7.7,
+     "flags": [],
+     "floor": 4.0,
+     "game": {
+      "home": false,
+      "implied": 20.5,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "BAL",
+      "oppImplied": 23.0,
+      "spread": 2.5,
+      "total": 43.5
+     },
+     "games": 10,
+     "id": "8111",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Cade Otton",
+     "newsUpdated": "2026-12-10T21:35:19Z",
+     "points": 7.2,
+     "pos": "TE",
+     "ppg": 6.7,
+     "recent": [
+      {
+       "pts": 6.5,
+       "week": 9
+      },
+      {
+       "pts": 1.8,
+       "week": 11
+      },
+      {
+       "pts": 11.0,
+       "week": 12
+      },
+      {
+       "pts": 9.8,
+       "week": 13
+      }
+     ],
+     "rotowire": 6.8,
+     "team": "TB"
+    },
+    "recommended": {
+     "ceiling": 10.4,
+     "eligible": true,
+     "espn": 7.7,
+     "flags": [],
+     "floor": 4.0,
+     "game": {
+      "home": false,
+      "implied": 20.5,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "BAL",
+      "oppImplied": 23.0,
+      "spread": 2.5,
+      "total": 43.5
+     },
+     "games": 10,
+     "id": "8111",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Cade Otton",
+     "newsUpdated": "2026-12-10T21:35:19Z",
+     "points": 7.2,
+     "pos": "TE",
+     "ppg": 6.7,
+     "recent": [
+      {
+       "pts": 6.5,
+       "week": 9
+      },
+      {
+       "pts": 1.8,
+       "week": 11
+      },
+      {
+       "pts": 11.0,
+       "week": 12
+      },
+      {
+       "pts": 9.8,
+       "week": 13
+      }
+     ],
+     "rotowire": 6.8,
+     "team": "TB"
+    },
+    "slot": "TE"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 20.3,
+     "eligible": true,
+     "espn": 9.9,
+     "flags": [],
+     "floor": 0.9,
+     "game": {
+      "home": false,
+      "implied": 28.0,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "MIA",
+      "oppImplied": 12.5,
+      "spread": -15.5,
+      "total": 40.5
+     },
+     "games": 7,
+     "id": "12534",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Kyle Monangai",
+     "newsUpdated": "2026-12-09T15:45:43Z",
+     "points": 10.6,
+     "pos": "RB",
+     "ppg": 12.1,
+     "recent": [
+      {
+       "pts": 28.0,
+       "week": 4
+      },
+      {
+       "pts": 1.8,
+       "week": 11
+      },
+      {
+       "pts": 15.9,
+       "week": 12
+      },
+      {
+       "pts": 7.8,
+       "week": 13
+      }
+     ],
+     "rotowire": 11.3,
+     "team": "CHI"
+    },
+    "recommended": {
+     "ceiling": 20.3,
+     "eligible": true,
+     "espn": 9.9,
+     "flags": [],
+     "floor": 0.9,
+     "game": {
+      "home": false,
+      "implied": 28.0,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "MIA",
+      "oppImplied": 12.5,
+      "spread": -15.5,
+      "total": 40.5
+     },
+     "games": 7,
+     "id": "12534",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Kyle Monangai",
+     "newsUpdated": "2026-12-09T15:45:43Z",
+     "points": 10.6,
+     "pos": "RB",
+     "ppg": 12.1,
+     "recent": [
+      {
+       "pts": 28.0,
+       "week": 4
+      },
+      {
+       "pts": 1.8,
+       "week": 11
+      },
+      {
+       "pts": 15.9,
+       "week": 12
+      },
+      {
+       "pts": 7.8,
+       "week": 13
+      }
+     ],
+     "rotowire": 11.3,
+     "team": "CHI"
+    },
+    "slot": "FLEX"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 8.7,
+     "eligible": true,
+     "espn": 7.5,
+     "flags": [],
+     "floor": 4.7,
+     "game": {
+      "home": true,
+      "implied": 21.2,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "HOU",
+      "oppImplied": 24.2,
+      "spread": 3.0,
+      "total": 45.5
+     },
+     "games": 9,
+     "id": "4663",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Austin Ekeler",
+     "newsUpdated": "2026-12-07T10:25:49Z",
+     "points": 6.7,
+     "pos": "RB",
+     "ppg": 5.3,
+     "recent": [
+      {
+       "pts": 9.2,
+       "week": 10
+      },
+      {
+       "pts": 6.4,
+       "week": 11
+      },
+      {
+       "pts": 5.9,
+       "week": 12
+      },
+      {
+       "pts": 5.2,
+       "week": 13
+      }
+     ],
+     "rotowire": 5.8,
+     "team": "WAS"
+    },
+    "recommended": {
+     "ceiling": 8.7,
+     "eligible": true,
+     "espn": 7.5,
+     "flags": [],
+     "floor": 4.7,
+     "game": {
+      "home": true,
+      "implied": 21.2,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "HOU",
+      "oppImplied": 24.2,
+      "spread": 3.0,
+      "total": 45.5
+     },
+     "games": 9,
+     "id": "4663",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Austin Ekeler",
+     "newsUpdated": "2026-12-07T10:25:49Z",
+     "points": 6.7,
+     "pos": "RB",
+     "ppg": 5.3,
+     "recent": [
+      {
+       "pts": 9.2,
+       "week": 10
+      },
+      {
+       "pts": 6.4,
+       "week": 11
+      },
+      {
+       "pts": 5.9,
+       "week": 12
+      },
+      {
+       "pts": 5.2,
+       "week": 13
+      }
+     ],
+     "rotowire": 5.8,
+     "team": "WAS"
+    },
+    "slot": "FLEX"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 13.3,
+     "eligible": true,
+     "espn": 10.7,
+     "flags": [],
+     "floor": 4.3,
+     "game": {
+      "home": true,
+      "implied": 19.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "DEN",
+      "oppImplied": 22.8,
+      "spread": 3.0,
+      "total": 42.5
+     },
+     "games": 12,
+     "id": "5119",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Jason Sanders",
+     "newsUpdated": "2026-12-01T01:55:47Z",
+     "points": 8.8,
+     "pos": "K",
+     "ppg": 10.2,
+     "recent": [
+      {
+       "pts": 15.0,
+       "week": 9
+      },
+      {
+       "pts": 14.0,
+       "week": 10
+      },
+      {
+       "pts": 11.0,
+       "week": 11
+      },
+      {
+       "pts": 11.0,
+       "week": 12
+      }
+     ],
+     "rotowire": 6.9,
+     "team": "NYJ"
+    },
+    "recommended": {
+     "ceiling": 13.3,
+     "eligible": true,
+     "espn": 10.7,
+     "flags": [],
+     "floor": 4.3,
+     "game": {
+      "home": true,
+      "implied": 19.8,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "DEN",
+      "oppImplied": 22.8,
+      "spread": 3.0,
+      "total": 42.5
+     },
+     "games": 12,
+     "id": "5119",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Jason Sanders",
+     "newsUpdated": "2026-12-01T01:55:47Z",
+     "points": 8.8,
+     "pos": "K",
+     "ppg": 10.2,
+     "recent": [
+      {
+       "pts": 15.0,
+       "week": 9
+      },
+      {
+       "pts": 14.0,
+       "week": 10
+      },
+      {
+       "pts": 11.0,
+       "week": 11
+      },
+      {
+       "pts": 11.0,
+       "week": 12
+      }
+     ],
+     "rotowire": 6.9,
+     "team": "NYJ"
+    },
+    "slot": "K"
+   },
+   {
+    "changed": false,
+    "current": {
+     "ceiling": 11.1,
+     "eligible": true,
+     "espn": 6.2,
+     "flags": [],
+     "floor": 0.1,
+     "game": {
+      "home": true,
+      "implied": 23.2,
+      "kickoff": "2026-12-13T21:05Z",
+      "opp": "LAC",
+      "oppImplied": 20.2,
+      "spread": -3.0,
+      "total": 43.5
+     },
+     "games": 11,
+     "id": "LV",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Las Vegas Raiders",
+     "newsUpdated": null,
+     "points": 5.6,
+     "pos": "DEF",
+     "ppg": 4.6,
+     "recent": [
+      {
+       "pts": -1.0,
+       "week": 9
+      },
+      {
+       "pts": 6.0,
+       "week": 10
+      },
+      {
+       "pts": 1.0,
+       "week": 11
+      },
+      {
+       "pts": 6.0,
+       "week": 12
+      }
+     ],
+     "rotowire": 5.1,
+     "team": "LV"
+    },
+    "recommended": {
+     "ceiling": 11.1,
+     "eligible": true,
+     "espn": 6.2,
+     "flags": [],
+     "floor": 0.1,
+     "game": {
+      "home": true,
+      "implied": 23.2,
+      "kickoff": "2026-12-13T21:05Z",
+      "opp": "LAC",
+      "oppImplied": 20.2,
+      "spread": -3.0,
+      "total": 43.5
+     },
+     "games": 11,
+     "id": "LV",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Las Vegas Raiders",
+     "newsUpdated": null,
+     "points": 5.6,
+     "pos": "DEF",
+     "ppg": 4.6,
+     "recent": [
+      {
+       "pts": -1.0,
+       "week": 9
+      },
+      {
+       "pts": 6.0,
+       "week": 10
+      },
+      {
+       "pts": 1.0,
+       "week": 11
+      },
+      {
+       "pts": 6.0,
+       "week": 12
+      }
+     ],
+     "rotowire": 5.1,
+     "team": "LV"
+    },
+    "slot": "DEF"
+   }
+  ],
+  "week": 14
  },
  "recap": {
   "actual": 134.3,
@@ -3512,28 +4555,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:03Z",
+   "lastUpdated": "2026-12-11T18:41:00Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:04.000Z",
+   "lastUpdated": "2026-12-11T18:41:01.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:03Z",
+   "lastUpdated": "2026-12-11T18:41:01Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -3541,7 +4584,7 @@
  },
  "standings": {
   "byes": 0,
-  "divisions": 0,
+  "divisions": 1,
   "myGames": [
    {
     "ifLose": 10.4,
@@ -3560,6 +4603,7 @@
    {
     "avgSeed": 1.3,
     "byePct": 0.0,
+    "clinch": "clinched",
     "division": null,
     "isMine": false,
     "losses": 4,
@@ -3575,6 +4619,7 @@
    {
     "avgSeed": 2.3,
     "byePct": 0.0,
+    "clinch": "clinched",
     "division": null,
     "isMine": false,
     "losses": 5,
@@ -3590,6 +4635,7 @@
    {
     "avgSeed": 3.6,
     "byePct": 0.0,
+    "clinch": "clinched",
     "division": null,
     "isMine": false,
     "losses": 5,
@@ -3605,6 +4651,7 @@
    {
     "avgSeed": 3.7,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 6,
@@ -3620,6 +4667,7 @@
    {
     "avgSeed": 4.9,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 6,
@@ -3635,6 +4683,7 @@
    {
     "avgSeed": 6.5,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 6,
@@ -3650,6 +4699,7 @@
    {
     "avgSeed": 7.7,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": true,
     "losses": 7,
@@ -3665,6 +4715,7 @@
    {
     "avgSeed": 8.3,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 7,
@@ -3680,6 +4731,7 @@
    {
     "avgSeed": 8.6,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 7,
@@ -3695,6 +4747,7 @@
    {
     "avgSeed": 9.7,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 7,
@@ -3710,6 +4763,7 @@
    {
     "avgSeed": 10.2,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 7,
@@ -3725,6 +4779,7 @@
    {
     "avgSeed": 11.9,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 8,
@@ -3740,6 +4795,7 @@
    {
     "avgSeed": 12.9,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 8,
@@ -3755,6 +4811,7 @@
    {
     "avgSeed": 13.4,
     "byePct": 0.0,
+    "clinch": null,
     "division": null,
     "isMine": false,
     "losses": 8,
