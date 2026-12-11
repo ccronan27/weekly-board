@@ -138,9 +138,10 @@ def test_add_to_home_screen_files():
         assert needle in html, needle
 
 
-def test_next_refresh_line_starts_hidden_and_the_bar_sticks_on_phones():
+def test_next_refresh_shares_the_header_line_and_the_bar_sticks_on_phones():
     html = (SITE / "index.html").read_text(encoding="utf-8")
-    assert '<p id="next" class="muted" hidden></p>' in html
+    assert 'id="next"' not in html   # the next refresh is part of the one header line in #stamp (headerLine in app.js)
+    assert 'getElementById("stamp").textContent = headerLine(' in (SITE / "app.js").read_text(encoding="utf-8")
     assert 'id="viewbar"' in html and 'class="bar"' in html
     css = (SITE / "style.css").read_text(encoding="utf-8")
     assert "@media (max-width:999px){\n  .bar{position:sticky;top:env(safe-area-inset-top)" in css
