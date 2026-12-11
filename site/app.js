@@ -37,9 +37,10 @@ function when(iso) {
   return d && !isNaN(d) ? WHEN.format(d) : "never";
 }
 // Short stamp for rows and the sources table: "Sun 3:05 PM". Central, no date, no zone.
+// Spaces become no-break spaces so a stamp never splits across lines ("Sun 12:00" / "PM").
 function shortWhen(iso) {
   const d = iso ? new Date(iso) : null;
-  return d && !isNaN(d) ? SHORT_WHEN.format(d).replace(/ /g, " ") : "";
+  return d && !isNaN(d) ? SHORT_WHEN.format(d).replace(/[ \u202f]/g, "\u00a0") : "";
 }
 function stamp(iso) { return shortWhen(iso) || "never"; }
 function isNum(x) { return typeof x === "number" && !isNaN(x); }
@@ -104,6 +105,7 @@ function badgeNodes(p) {
 // One compact row: slot chip, name with badges, a small matchup line, then the projection.
 // opts.chip is the chip label. opts.rowCls is "cur" or "rec" in a changed slot. opts.struck dims the current player.
 // opts.gain (rec rows only) adds the arrow and point gain.
+// opts.close is the close-call line, shown under the name inside the body column.
 // opts.detail (Lineup view only) adds the floor to ceiling bar, the too-few-games note and a row you tap to open details.
 // Without opts.detail the row is the same one Waivers and Trade have always had.
 function playerRow(p, opts) {
@@ -118,8 +120,15 @@ function playerRow(p, opts) {
   const eligible = isEligible(p);
   const top = el("div", "pname");
   top.appendChild(el("span", "name" + (opts.struck ? " struck" : ""), p.name));
-  badgeNodes(p).forEach(function (n) { top.appendChild(n); });
-  if (opts.detail) top.appendChild(el("span", "caret"));
+  // A word joiner before each badge and the caret keeps them on the line with the last word
+  badgeNodes(p).forEach(function (n) {
+    top.appendChild(document.createTextNode("⁠"));
+    top.appendChild(n);
+  });
+  if (opts.detail) {
+    top.appendChild(document.createTextNode("⁠"));
+    top.appendChild(el("span", "caret"));
+  }
   body.appendChild(top);
 
   let subText = (p.pos || "") + " " + (p.team || "FA") + " · " + gameText(p);
@@ -132,6 +141,7 @@ function playerRow(p, opts) {
     body.appendChild(el("div", "note", p.injuryNotes));
   }
   if (opts.extra) body.appendChild(el("div", "extra" + (opts.extraMuted ? " muted-extra" : ""), opts.extra));
+  if (opts.close) body.appendChild(el("div", "close", opts.close));
 
   const nums = el("div", "pnums");
   const src = sourceText(p);
@@ -168,14 +178,12 @@ function slotGroup(s) {
     wrap.appendChild(playerRow(s.current, { chip: s.slot, rowCls: "cur", struck: true, detail: true }));
     if (s.recommended) {
       const rec = s.recommended;
-      // A locked player is never styled as a recommended move
-      wrap.appendChild(playerRow(rec, { chip: s.slot, rowCls: rec.locked ? "" : "rec", gain: rec.locked ? undefined : gainOf(s), detail: true }));
+      // A locked player is never styled as a recommended move. The close call belongs to the recommended row.
+      wrap.appendChild(playerRow(rec, { chip: s.slot, rowCls: rec.locked ? "" : "rec", gain: rec.locked ? undefined : gainOf(s), detail: true, close: closeCallText(s) }));
     }
   } else {
-    wrap.appendChild(playerRow(s.current || s.recommended, { chip: s.slot, detail: true }));
+    wrap.appendChild(playerRow(s.current || s.recommended, { chip: s.slot, detail: true, close: closeCallText(s) }));
   }
-  const cc = closeCallText(s);
-  if (cc) wrap.appendChild(el("div", "close", cc));
   return wrap;
 }
 

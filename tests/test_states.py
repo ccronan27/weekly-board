@@ -279,7 +279,7 @@ console.log(JSON.stringify({
     assert got["due"] == [False, True], "meta.json is refetched at most once a minute"
     assert got["reload"] == [False, True, False, True], "a changed generatedAt reloads, a missing one never does"
     assert got["none"] == ""
-    assert re.fullmatch(r"Next refresh Sun 10:47\s[AP]M", got["some"]), got["some"]
+    assert re.fullmatch(r"Next refresh Sun\s10:47\s[AP]M", got["some"]), got["some"]
 
 
 # ---------------------------------------------------------------- S5: All tab, league tab status, to-dos, exposure
@@ -325,8 +325,8 @@ console.log(JSON.stringify({
   alpha: leagueTodos(ALPHA), beta: leagueTodos(BETA), gamma: leagueTodos(GAMMA), delta: leagueTodos(DELTA),
 }));""")
     assert got["alpha"] == [{"kind": "move", "text": "Start Ann Cole over Bo Dean at FLEX. +1.6"}]
-    assert got["beta"][0] == {"kind": "watch", "text": "Ladd McConkey (FLEX) is questionable. Kickoff Sun 3:05 PM. If he sits, start Tre Tucker."}
-    assert got["beta"][1] == {"kind": "watch", "text": "Matt Gay (K) is questionable. Kickoff Sun 12:00 PM."}, "no backup, no swap line"
+    assert got["beta"][0] == {"kind": "watch", "text": "Ladd McConkey (FLEX) is questionable. Kickoff Sun\u00a03:05\u00a0PM. If he sits, start Tre Tucker."}
+    assert got["beta"][1] == {"kind": "watch", "text": "Matt Gay (K) is questionable. Kickoff Sun\u00a012:00\u00a0PM."}, "no backup, no swap line"
     assert got["gamma"] == [{"kind": "alert", "text": "Jordan Hart is starting at RB and is out, injured reserve. If he sits, start Sam Bell."}]
     assert got["delta"] == []
 
