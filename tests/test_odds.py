@@ -126,22 +126,43 @@ def test_ties_count_half_a_win():
 
 
 def test_divisions_add_a_seat_to_the_clinch_check():
-    # Without divisions A is clinched with 2 spots. With 2 divisions a division winner can sit above A, so it is not.
+    # Without divisions A is clinched with 2 spots. With 2 divisions and unknown membership, a division winner
+    # could sit above A, so the count keeps the extra seat and A is not clinched. A is 5-0, so with known
+    # membership only the other division adds a seat (0 + 1 < 2) and A is clinched.
     teams = ["A", "B", "C", "D"]
     records = {"A": rec(5, 0, 900), "B": rec(4, 1, 800), "C": rec(3, 2, 700), "D": rec(0, 5, 500)}
     assert odds.clinch_status(teams, records, [], None, 0, 2)["A"] == "clinched"
     div = {"A": 1, "B": 1, "C": 2, "D": 2}
-    assert odds.clinch_status(teams, records, [], div, 2, 2)["A"] is None
+    assert odds.clinch_status(teams, records, [], div, 2, 2)["A"] == "clinched"
+    assert odds.clinch_status(teams, records, [], {"B": 1, "C": 2, "D": 2}, 2, 2)["A"] is None
+
+
+def test_known_division_clinch_does_not_count_its_own_division_twice():
+    # 3 spots, 2 divisions. Only C can finish ahead of A (5-0 ties it, and B is stuck at 4). Any winner of A's
+    # division is A or B, so it is already counted or is A, and only the other division adds a seat: 1 + (2 - 1) < 3.
+    teams = ["A", "B", "C", "D"]
+    records = {"A": rec(5, 0, 900), "B": rec(4, 1, 800), "C": rec(5, 0, 700), "D": rec(2, 3, 500)}
+    div = {"A": 1, "B": 1, "C": 2, "D": 2}
+    assert odds.clinch_status(teams, records, [], div, 2, 3)["A"] == "clinched"
+
+
+def test_unknown_division_keeps_the_extra_seat_so_same_case_is_not_clinched():
+    teams = ["A", "B", "C", "D"]
+    records = {"A": rec(5, 0, 900), "B": rec(4, 1, 800), "C": rec(5, 0, 700), "D": rec(2, 3, 500)}
+    assert odds.clinch_status(teams, records, [], {}, 2, 3)["A"] is None          # membership unknown: C + D = 3
+    assert odds.clinch_status(teams, records, [], {"B": 1, "C": 2, "D": 2}, 2, 3)["A"] is None   # A's division missing
+    assert odds.clinch_status(teams, records, [], None, 2, 3)["A"] is None
 
 
 def test_divisions_clinch_and_division_elimination():
-    # 3 playoff spots, 2 divisions. A is clinched (0 + 2 < 3). D has 3 teams sure ahead, and C in its own
-    # division is ahead of it, so D can't win the division and is eliminated.
+    # 3 playoff spots, 2 divisions. A is clinched: nobody can pass it, so 0 + 1 < 3. B has only A able to pass it,
+    # so 1 + 1 < 3 and B is clinched. C has A and B able to pass it, and its own division takes a seat, so it is
+    # not clinched. D has 3 teams sure ahead, and C in its own division is ahead of it, so D is eliminated.
     teams = ["A", "B", "C", "D"]
     records = {"A": rec(5, 0, 900), "B": rec(4, 1, 800), "C": rec(3, 2, 700), "D": rec(0, 5, 500)}
     div = {"A": 1, "B": 1, "C": 2, "D": 2}
     got = odds.clinch_status(teams, records, [], div, 2, 3)
-    assert got == {"A": "clinched", "B": None, "C": None, "D": "eliminated"}
+    assert got == {"A": "clinched", "B": "clinched", "C": None, "D": "eliminated"}
 
 
 def test_division_winner_exception_blocks_elimination():
@@ -162,7 +183,7 @@ def test_unknown_divisions_never_eliminate():
     assert got["D"] is None
     got = odds.clinch_status(teams, records, [], {"A": 1, "B": 1, "C": 2}, 2, 2)   # D's division is missing
     assert got["D"] is None
-    assert got["A"] is None   # two division winners could still sit above A, so the count does not clinch it
+    assert got["A"] == "clinched"   # A is 9-0 and its own division is known: 0 + (2 - 1) < 2
 
 
 def test_unknown_division_count_gives_none_for_every_team():

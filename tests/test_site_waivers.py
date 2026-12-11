@@ -101,13 +101,19 @@ console.log(JSON.stringify({
   swing: swingLine(cur),
   one: swingLine({ifWin: 50.4, ifLose: 49.6}),
   zero: swingLine({ifWin: 50.2, ifLose: 49.9}),
+  exact: swingLine({ifWin: 50, ifLose: 49}),
+  hundred: swingLine({ifWin: 100, ifLose: 99.8}),
+  equal: swingLine({ifWin: 99.8, ifLose: 99.8}),
   none: currentGame({myGames: [{week: 12, winPct: 1}]}),
 }));""")
     assert got["opp"] == "B"
     assert got["line"] == "Playoff odds 80.5% with a win, 47.6% with a loss."
-    assert got["swing"] == "This week swings your odds by 33 points."
-    assert got["one"] == "This week swings your odds by 1 point."
-    assert got["zero"] == "This week does not change your odds."
+    assert got["swing"] == "This week moves your odds by 32.9 points."
+    assert got["one"] == "This week moves your odds by 0.8 points."
+    assert got["zero"] == "This week moves your odds by 0.3 points."
+    assert got["exact"] == "This week moves your odds by 1 point."
+    assert got["hundred"] == "This week moves your odds by 0.2 points."   # 100 vs 99.8 must not say "does not change"
+    assert got["equal"] == "This week does not change your odds."
     assert got["none"] is None
 
 
@@ -141,3 +147,28 @@ console.log(JSON.stringify({
     assert got["line"] == "Playoff berth clinched." and got["outLine"] == "Eliminated from playoff contention."
     assert got["plain"] == "Playoff odds 99.8% with a win, 47.6% with a loss."
     assert got["stat"] == ["Clinched", "Out", "99.8%"]
+
+
+
+@needs_node
+def test_hundred_and_zero_show_only_when_settled():
+    got = _node("""
+const mine = {isMine: true, playoffPct: 100, byePct: 40, clinch: "clinched"};
+const out = {playoffPct: 0, byePct: 0, clinch: "eliminated"};
+const open = {playoffPct: 100, byePct: 100};
+const low = {playoffPct: 0.001, byePct: 0.001};
+console.log(JSON.stringify({
+  stat: [playoffStat(mine), playoffStat(out), playoffStat(open), playoffStat(open, true)],
+  table: [playoffStat(low, true), playoffStat({playoffPct: 99.96}, true), playoffStat(low)],
+  playoffs: [playoffText(100, "clinched"), playoffText(100, "eliminated"), playoffText(100), playoffText(0, "eliminated"), playoffText(0, "clinched")],
+  partner: [partnerText({teams: [{name: "X", seed: 1, playoffPct: 100, clinch: "clinched"}]}, "X"),
+            partnerText({teams: [{name: "Y", seed: 2, playoffPct: 100}]}, "Y")],
+  bye: [pct(out.byePct, out.clinch === "eliminated"), pct(open.byePct, open.clinch === "eliminated", true), pct(mine.byePct, mine.clinch === "eliminated")],
+  settled: [pct(100, true), pct(0, true), pct(100, true, true), pct(0, true, true)],
+}));""")
+    assert got["stat"] == ["Clinched", "Out", "over 99.9%", ">99.9%"]
+    assert got["table"] == ["<0.01%", ">99.9%", "under 0.01%"]
+    assert got["playoffs"] == ["100% playoffs", "over 99.9% playoffs", "over 99.9% playoffs", "0% playoffs", "under 0.01% playoffs"]
+    assert got["partner"] == ["X · seed 1 · 100% playoffs", "Y · seed 2 · over 99.9% playoffs"]
+    assert got["bye"] == ["0%", ">99.9%", "40.0%"]
+    assert got["settled"] == ["100%", "0%", "100%", "0%"]

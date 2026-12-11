@@ -167,9 +167,10 @@ console.log(JSON.stringify({
     assert got["oneSide"] == "Playoff odds 12.4% with a win." and got["noOdds"] == ""
     assert got["clinched"] == "Playoff berth clinched." and got["eliminated"] == "Eliminated from playoff contention."
     assert got["either"] == "Your playoff odds are 99.8% either way." and got["noStatus"] == got["odds"]
-    assert got["pcts"] == ["40.0%", "5.20%", "99.8%", "12.3%", "0.41%", "under 0.01%", "100%", "over 99.9%", "0%", "n/a"]
+    # 100 and 0 are not settled here, so they read "over 99.9%" and "under 0.01%"
+    assert got["pcts"] == ["40.0%", "5.20%", "99.8%", "12.3%", "0.41%", "under 0.01%", "over 99.9%", "over 99.9%", "under 0.01%", "n/a"]
     # When win and loss format to the same pct string, the odds do not depend on the game
-    assert got["same"] == "Playoff odds 100% with a win, 99.8% with a loss."   # 99.8 and 100 differ at 3 figures
+    assert got["same"] == "Playoff odds over 99.9% with a win, 99.8% with a loss."   # 99.8 and 100 differ at 3 figures
     assert got["sameLow"] == "Your playoff odds are 0.2% either way."
     assert got["close"] == "Playoff odds 81.4% with a win, 80.6% with a loss."  # both round to 81 but not at 3 figures
 
