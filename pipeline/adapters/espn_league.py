@@ -107,6 +107,8 @@ def normalize_league(d: dict) -> dict:
             "dstScoringByStatId": {str(i["statId"]): (i.get("pointsOverrides") or {}).get(DST_SLOT, i["points"]) for i in items},
             "playoffWeekStart": int(s["scheduleSettings"]["matchupPeriodCount"]) + 1,
             "playoffTeams": int(s["scheduleSettings"]["playoffTeamCount"]),
+            # optional: None when ESPN does not say, so the board never assumes there are no divisions
+            "divisions": len(s["scheduleSettings"]["divisions"] or []) if "divisions" in s["scheduleSettings"] else None,
         },
         "teams": [{
             "teamId": t["id"],

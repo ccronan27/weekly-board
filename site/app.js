@@ -339,15 +339,21 @@ function winClass(x) {
   if (!isNum(x)) return "";
   return x >= 60 ? "good" : x <= 40 ? "bad" : "";
 }
+// Weekly win chance stays a whole percent: "28%", "under 1%", "100%"
+function wholePct(x) { return isNum(x) ? (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") : "n/a"; }
 function pctText(x) {
-  return isNum(x) ? pct(x) : "";   // same wording as Standings: "under 1%", "100%"
+  return isNum(x) ? wholePct(x) : "";
 }
-// "Playoff odds 81% with a win, 48% with a loss". Empty when the build has neither.
-function oddsText(g) {
+// "Playoff odds 80.5% with a win, 47.6% with a loss." Or the berth line when clinch is "clinched" or "eliminated".
+// Empty when the build has neither odds nor a status.
+function oddsText(g, clinch) {
+  if (clinch === "clinched") return "Playoff berth clinched.";
+  if (clinch === "eliminated") return "Eliminated from playoff contention.";
+  if (isNum(g.ifWin) && isNum(g.ifLose) && pct(g.ifWin) === pct(g.ifLose)) return "Your playoff odds are " + pct(g.ifWin) + " either way.";
   const parts = [];
-  if (isNum(g.ifWin)) parts.push(pctText(g.ifWin) + " with a win");
-  if (isNum(g.ifLose)) parts.push(pctText(g.ifLose) + " with a loss");
-  return parts.length ? "Playoff odds " + parts.join(", ") : "";
+  if (isNum(g.ifWin)) parts.push(pct(g.ifWin) + " with a win");
+  if (isNum(g.ifLose)) parts.push(pct(g.ifLose) + " with a loss");
+  return parts.length ? "Playoff odds " + parts.join(", ") + "." : "";
 }
 // Recap lines. Any part that is null is left out.
 function recapLines(r) {
@@ -493,7 +499,7 @@ function matchupCard(league, g) {
     bar.appendChild(fill);
     card.appendChild(bar);
   }
-  const odds = oddsText(g);
+  const odds = oddsText(g, myClinch(league.standings));
   if (odds) card.appendChild(el("div", "muted", odds));
   return card;
 }
@@ -1243,16 +1249,35 @@ function renderTrade(league, meta, td, state, rerender) {
 }
 
 // ---------------------------------------------------------------- v4 standings and playoff odds
-function pct(x) { return isNum(x) ? (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") : "n/a"; }
+// Playoff and bye odds to 3 significant figures: "40.0%", "5.20%", "99.8%", "0.41%", "under 0.01%"
+function pct(x) {
+  if (!isNum(x)) return "n/a";
+  if (x >= 100) return "100%";
+  if (x <= 0) return "0%";
+  if (x < 1) return x < 0.005 ? "under 0.01%" : String(Number(x.toFixed(2))) + "%";
+  const s = x.toPrecision(3);
+  return Number(s) >= 100 ? "over 99.9%" : s + "%";
+}
+// The user's clinch status from the standings block: "clinched", "eliminated" or null. Old builds have no clinch key.
+function myClinch(standings) {
+  const me = myStanding(standings);
+  return me && me.clinch ? me.clinch : null;
+}
+// Playoff column and summary: the berth status when the build has one, else the odds
+function playoffStat(r) {
+  if (r.clinch === "clinched") return "Clinched";
+  if (r.clinch === "eliminated") return "Out";
+  return pct(r.playoffPct);
+}
 function record(t) { return t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : ""); }
 
 // The current-week game is the one that carries ifWin and ifLose. Null when no game has them.
 function currentGame(st) {
   return st.myGames.filter(function (g) { return isNum(g.ifWin) && isNum(g.ifLose); })[0] || null;
 }
-// "Playoff odds 81% with a win, 48% with a loss"
-function oddsLine(g) {
-  return "Playoff odds " + pct(g.ifWin) + " with a win, " + pct(g.ifLose) + " with a loss";
+// The current week's line in Standings, same wording as the Lineup card
+function oddsLine(g, clinch) {
+  return oddsText(g, clinch);
 }
 // "This week swings your odds by 33 points."
 function swingLine(g) {
