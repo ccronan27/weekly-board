@@ -921,7 +921,7 @@
    "wins": 6
   }
  ],
- "syncedAt": "2026-12-09T16:20:52.000Z",
+ "syncedAt": "2026-12-11T10:07:22.000Z",
  "teams": [
   {
    "name": "JSN Lover",
@@ -956,7 +956,7 @@
      "name": "Ollie Gordon II",
      "pos": "RB",
      "proTeamId": 15,
-     "slot": "FLEX"
+     "slot": "BN"
     },
     {
      "espnId": 14880,
@@ -1007,14 +1007,6 @@
      "slot": "BN"
     },
     {
-     "espnId": 3912547,
-     "injuryStatus": "NORMAL",
-     "name": "Sam Darnold",
-     "pos": "QB",
-     "proTeamId": 26,
-     "slot": "BN"
-    },
-    {
      "espnId": 2473037,
      "injuryStatus": "NORMAL",
      "name": "Jason Myers",
@@ -1037,6 +1029,14 @@
      "pos": "RB",
      "proTeamId": 8,
      "slot": "BN"
+    },
+    {
+     "espnId": 4685247,
+     "injuryStatus": "NORMAL",
+     "name": "Braelon Allen",
+     "pos": "RB",
+     "proTeamId": 20,
+     "slot": "FLEX"
     }
    ],
    "teamId": 1
@@ -1152,7 +1152,7 @@
      "name": "CeeDee Lamb",
      "pos": "WR",
      "proTeamId": 6,
-     "slot": "WR"
+     "slot": "BN"
     },
     {
      "espnId": 3929630,
@@ -1168,7 +1168,7 @@
      "name": "Kyren Williams",
      "pos": "RB",
      "proTeamId": 14,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 3916387,
@@ -1184,7 +1184,7 @@
      "name": "Courtland Sutton",
      "pos": "WR",
      "proTeamId": 7,
-     "slot": "FLEX"
+     "slot": "BN"
     },
     {
      "espnId": 4047650,
@@ -1219,22 +1219,6 @@
      "slot": "BN"
     },
     {
-     "espnId": 3055899,
-     "injuryStatus": "NORMAL",
-     "name": "Harrison Butker",
-     "pos": "K",
-     "proTeamId": 12,
-     "slot": "K"
-    },
-    {
-     "espnId": 4433970,
-     "injuryStatus": "NORMAL",
-     "name": "J.J. McCarthy",
-     "pos": "QB",
-     "proTeamId": 19,
-     "slot": "QB"
-    },
-    {
      "espnId": -16029,
      "injuryStatus": "NORMAL",
      "name": "Panthers D/ST",
@@ -1249,6 +1233,22 @@
      "pos": "D/ST",
      "proTeamId": 26,
      "slot": "BN"
+    },
+    {
+     "espnId": 4432762,
+     "injuryStatus": "NORMAL",
+     "name": "Shedeur Sanders",
+     "pos": "QB",
+     "proTeamId": 5,
+     "slot": "QB"
+    },
+    {
+     "espnId": 4715355,
+     "injuryStatus": "NORMAL",
+     "name": "Darius Cooper",
+     "pos": "WR",
+     "proTeamId": 21,
+     "slot": "WR"
     }
    ],
    "teamId": 3
@@ -1597,11 +1597,11 @@
      "slot": "D/ST"
     },
     {
-     "espnId": 16733,
+     "espnId": 4596334,
      "injuryStatus": "NORMAL",
-     "name": "Odell Beckham Jr.",
-     "pos": "WR",
-     "proTeamId": 16,
+     "name": "Keaton Mitchell",
+     "pos": "RB",
+     "proTeamId": 24,
      "slot": "BN"
     }
    ],
@@ -1680,7 +1680,7 @@
      "name": "Wil Lutz",
      "pos": "K",
      "proTeamId": 7,
-     "slot": "K"
+     "slot": "BN"
     },
     {
      "espnId": 3124679,
@@ -1688,15 +1688,7 @@
      "name": "Jason Sanders",
      "pos": "K",
      "proTeamId": 20,
-     "slot": "BN"
-    },
-    {
-     "espnId": -16015,
-     "injuryStatus": "NORMAL",
-     "name": "Dolphins D/ST",
-     "pos": "D/ST",
-     "proTeamId": 15,
-     "slot": "D/ST"
+     "slot": "K"
     },
     {
      "espnId": 4243331,
@@ -1713,6 +1705,14 @@
      "pos": "RB",
      "proTeamId": 28,
      "slot": "FLEX"
+    },
+    {
+     "espnId": -16013,
+     "injuryStatus": "NORMAL",
+     "name": "Raiders D/ST",
+     "pos": "D/ST",
+     "proTeamId": 13,
+     "slot": "D/ST"
     }
    ],
    "teamId": 7
@@ -1758,7 +1758,7 @@
      "name": "Tyler Warren",
      "pos": "TE",
      "proTeamId": 11,
-     "slot": "BN"
+     "slot": "TE"
     },
     {
      "espnId": 4569987,
@@ -1814,7 +1814,7 @@
      "name": "Greg Dulcich",
      "pos": "TE",
      "proTeamId": 15,
-     "slot": "TE"
+     "slot": "BN"
     },
     {
      "espnId": -16008,
@@ -1836,7 +1836,7 @@
      "name": "Jonathan Taylor",
      "pos": "RB",
      "proTeamId": 11,
-     "slot": "BN"
+     "slot": "RB"
     },
     {
      "espnId": 4047646,
@@ -1860,7 +1860,7 @@
      "name": "D'Andre Swift",
      "pos": "RB",
      "proTeamId": 3,
-     "slot": "RB"
+     "slot": "FLEX"
     },
     {
      "espnId": 4871023,
@@ -1916,7 +1916,7 @@
      "name": "Kyle Pitts Sr.",
      "pos": "TE",
      "proTeamId": 1,
-     "slot": "FLEX"
+     "slot": "BN"
     },
     {
      "espnId": 4686422,
@@ -2214,7 +2214,7 @@
      "name": "Trey McBride",
      "pos": "TE",
      "proTeamId": 22,
-     "slot": "TE"
+     "slot": "BN"
     },
     {
      "espnId": 4612826,
@@ -2233,20 +2233,12 @@
      "slot": "IR"
     },
     {
-     "espnId": 4035538,
-     "injuryStatus": "NORMAL",
-     "name": "David Montgomery",
-     "pos": "RB",
-     "proTeamId": 34,
-     "slot": "FLEX"
-    },
-    {
      "espnId": 2577417,
      "injuryStatus": "NORMAL",
      "name": "Dak Prescott",
      "pos": "QB",
      "proTeamId": 6,
-     "slot": "QB"
+     "slot": "BN"
     },
     {
      "espnId": 4701936,
@@ -2270,7 +2262,7 @@
      "name": "Konata Mumpfield",
      "pos": "WR",
      "proTeamId": 14,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 4362081,
@@ -2294,7 +2286,7 @@
      "name": "Mason Taylor",
      "pos": "TE",
      "proTeamId": 20,
-     "slot": "BN"
+     "slot": "TE"
     },
     {
      "espnId": 4688380,
@@ -2302,7 +2294,7 @@
      "name": "Cam Ward",
      "pos": "QB",
      "proTeamId": 10,
-     "slot": "BN"
+     "slot": "QB"
     },
     {
      "espnId": -16033,
@@ -2311,6 +2303,14 @@
      "pos": "D/ST",
      "proTeamId": 33,
      "slot": "D/ST"
+    },
+    {
+     "espnId": 4361529,
+     "injuryStatus": "NORMAL",
+     "name": "Isiah Pacheco",
+     "pos": "RB",
+     "proTeamId": 8,
+     "slot": "BN"
     }
    ],
    "teamId": 12
@@ -2450,7 +2450,7 @@
      "name": "Rashee Rice",
      "pos": "WR",
      "proTeamId": 12,
-     "slot": "WR"
+     "slot": "FLEX"
     },
     {
      "espnId": 4569618,
@@ -2458,7 +2458,7 @@
      "name": "Garrett Wilson",
      "pos": "WR",
      "proTeamId": 20,
-     "slot": "BN"
+     "slot": "WR"
     },
     {
      "espnId": 5083076,
@@ -2546,7 +2546,7 @@
      "name": "Tyler Allgeier",
      "pos": "RB",
      "proTeamId": 22,
-     "slot": "FLEX"
+     "slot": "BN"
     }
    ],
    "teamId": 14
