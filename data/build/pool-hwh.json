@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T18:37:04Z",
+ "generatedAt": "2026-12-11T18:41:01Z",
  "league": "hwh",
  "players": [
   {
@@ -2765,60 +2765,6 @@
    "teamName": "Green room special "
   },
   {
-   "ceiling": 20.5,
-   "eligible": true,
-   "espn": 14.5,
-   "flags": [
-    "QUESTIONABLE"
-   ],
-   "floor": 8.4,
-   "game": {
-    "home": true,
-    "implied": 19.2,
-    "kickoff": "2026-12-13T18:00Z",
-    "opp": "ATL",
-    "oppImplied": 16.2,
-    "spread": -3.0,
-    "total": 35.5
-   },
-   "games": 11,
-   "id": "12512",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Quinshon Judkins",
-   "newsUpdated": "2026-12-11T17:10:25Z",
-   "points": 14.5,
-   "pos": "RB",
-   "ppg": 11.6,
-   "recent": [
-    {
-     "pts": 5.5,
-     "week": 9
-    },
-    {
-     "pts": 16.1,
-     "week": 10
-    },
-    {
-     "pts": 8.6,
-     "week": 12
-    },
-    {
-     "pts": 10.4,
-     "week": 13
-    }
-   ],
-   "rostered": true,
-   "rotowire": null,
-   "sd": 6.08,
-   "sources": [
-    "espn"
-   ],
-   "status": "QUESTIONABLE",
-   "team": "CLE",
-   "teamName": "Cigarettes& Alcohol AK26"
-  },
-  {
    "ceiling": 24.4,
    "eligible": true,
    "espn": 15.6,
@@ -3415,7 +3361,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Malik Nabers",
-   "newsUpdated": "2026-12-11T17:50:27Z",
+   "newsUpdated": "2026-12-11T18:30:45Z",
    "points": 13.4,
    "pos": "WR",
    "ppg": 14.3,
@@ -3553,6 +3499,61 @@
    "status": null,
    "team": "NYG",
    "teamName": null
+  },
+  {
+   "ceiling": 19.0,
+   "eligible": false,
+   "espn": 14.5,
+   "flags": [
+    "OUT"
+   ],
+   "floor": 6.8,
+   "game": {
+    "home": true,
+    "implied": 19.2,
+    "kickoff": "2026-12-13T18:00Z",
+    "opp": "ATL",
+    "oppImplied": 16.2,
+    "spread": -3.0,
+    "total": 35.5
+   },
+   "games": 11,
+   "id": "12512",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Quinshon Judkins",
+   "newsUpdated": "2026-12-11T18:30:46Z",
+   "points": 12.9,
+   "pos": "RB",
+   "ppg": 11.6,
+   "recent": [
+    {
+     "pts": 5.5,
+     "week": 9
+    },
+    {
+     "pts": 16.1,
+     "week": 10
+    },
+    {
+     "pts": 8.6,
+     "week": 12
+    },
+    {
+     "pts": 10.4,
+     "week": 13
+    }
+   ],
+   "rostered": true,
+   "rotowire": 11.3,
+   "sd": 6.08,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": "OUT",
+   "team": "CLE",
+   "teamName": "Cigarettes& Alcohol AK26"
   },
   {
    "ceiling": 19.6,
@@ -8608,7 +8609,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Darren Waller",
-   "newsUpdated": "2026-12-11T18:00:26Z",
+   "newsUpdated": "2026-12-11T18:30:46Z",
    "points": 7.7,
    "pos": "TE",
    "ppg": 9.4,
@@ -9621,7 +9622,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Kyle Pitts Sr.",
-   "newsUpdated": "2026-12-11T18:20:46Z",
+   "newsUpdated": "2026-12-11T18:30:45Z",
    "points": 7.4,
    "pos": "TE",
    "ppg": 8.2,
@@ -12536,7 +12537,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Rashod Bateman",
-   "newsUpdated": "2026-12-10T18:55:40Z",
+   "newsUpdated": "2026-12-11T18:25:45Z",
    "points": 5.8,
    "pos": "WR",
    "ppg": 8.6,
@@ -15112,7 +15113,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Kayshon Boutte",
-   "newsUpdated": "2026-12-11T17:15:25Z",
+   "newsUpdated": "2026-12-11T18:30:46Z",
    "points": 3.5,
    "pos": "WR",
    "ppg": 8.3,
@@ -15164,7 +15165,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Brandon Aiyuk",
-   "newsUpdated": "2026-12-09T18:50:21Z",
+   "newsUpdated": "2026-12-11T18:30:46Z",
    "points": 3.5,
    "pos": "WR",
    "ppg": null,
@@ -23977,35 +23978,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:03Z",
+   "lastUpdated": "2026-12-11T18:41:00Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:03Z",
+   "lastUpdated": "2026-12-11T18:41:01Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:58Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:37:01Z",
+   "lastUpdated": "2026-12-11T18:40:59Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
