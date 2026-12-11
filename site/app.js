@@ -118,11 +118,11 @@ function playerRow(p, opts) {
   top.appendChild(el("span", "name" + (opts.struck ? " struck" : ""), p.name));
   // A word joiner before each badge and the caret keeps them on the line with the last word
   badgeNodes(p).forEach(function (n) {
-    top.appendChild(document.createTextNode("⁠"));
+    top.appendChild(document.createTextNode("\u2060"));
     top.appendChild(n);
   });
   if (opts.detail) {
-    top.appendChild(document.createTextNode("⁠"));
+    top.appendChild(document.createTextNode("\u2060"));
     top.appendChild(el("span", "caret"));
   }
   body.appendChild(top);
@@ -386,7 +386,7 @@ function gapText(mine, theirs) {
 function freshSourcesLine(n, isos) {
   const who = n === 1 ? "The source" : "All " + n + " sources";
   const ts = isos.map(function (iso) { return Date.parse(iso); }).filter(isNum);
-  if (!ts.length) return who + " are fresh.";
+  if (!ts.length) return who + (n === 1 ? " is fresh." : " are fresh.");
   const lo = Math.min.apply(null, ts);
   const hi = Math.max.apply(null, ts);
   if (hi - lo > 3600000) {
@@ -609,9 +609,10 @@ function renderLeague(league, meta) {
 
   // One status line under the scoreboard: the moves to make, or that the lineup is set.
   // With no game this week the projection has no scoreboard to sit on, so it goes here.
-  const proj = mc ? "" : "Projected " + num(lu.currentPoints);
+  // It is the recommended lineup's total, the same number the scoreboard shows as You.
+  const proj = mc ? "" : "Projected " + num(lu.recommendedPoints);
   if (lu.moves.length) {
-    if (proj) secSum.appendChild(el("div", "muted aside", proj));
+    if (proj) secSum.appendChild(el("div", "muted aside", proj + " with the moves below."));
     const moves = el("div", "card moves has-moves");
     const n = lu.moves.length;
     moves.appendChild(el("div", "mhead", "Make " + n + (n === 1 ? " move" : " moves") + ", " + signed(lu.gain)));
@@ -812,7 +813,7 @@ function renderWaivers(league, meta) {
   secSum.appendChild(head);
   if (w.faab) {
     secSum.appendChild(faabCard(w.faab));
-    methods.push("Bigger rest of season gain means a bigger share of what you have left, capped at 40 percent.");
+    methods.push("FAAB bids: a bigger rest of season gain means a bigger share of what you have left, capped at 40 percent.");
   }
   if (st || lt) methods.push("A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now. Soft and tough show the 8 defenses that allow the most and the fewest points to the position. Context only, not in the score.");
   freshnessWarnings(league, meta, secSum);
@@ -1468,7 +1469,6 @@ function renderShotguns(league, meta) {
   const sm = shotgunSummary(sg);
 
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
   const box = el("div", "summary");
   box.appendChild(statBox("League this season", String(sm.season)));
   if (sm.mine !== null) box.appendChild(statBox("You this season", String(sm.mine)));

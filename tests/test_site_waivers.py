@@ -114,7 +114,7 @@ console.log(JSON.stringify({
 def test_s3_copy_and_no_semicolons_or_em_dashes_in_new_text():
     assert "ESPN standings show up here once the roster sync starts saving them." in APP
     assert "Bids are a rough guide, not tested against real bids." in APP
-    assert "Bigger rest of season gain means a bigger share of what you have left, capped at 40 percent." in APP
+    assert "FAAB bids: a bigger rest of season gain means a bigger share of what you have left, capped at 40 percent." in APP
     assert "small gain" in APP and "Best pickups" in APP
     assert "docs/SPEC.md" not in APP.split("function renderStandings", 1)[1].split("function ", 1)[0]
 

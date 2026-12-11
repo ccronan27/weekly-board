@@ -204,6 +204,7 @@ console.log(JSON.stringify({
   near: freshSourcesLine(5, [iso(base), iso(base + 3000000), iso(base + 600000)]),
   far: freshSourcesLine(5, [iso(base), iso(base + 2 * 3600000), iso(base + 600000)]),
   noTimes: freshSourcesLine(2, [null, "nonsense"]),
+  oneNoTime: freshSourcesLine(1, [null]),
 }));""")
     assert got["down"] == "Down 8.8" and got["up"] == "Up 3.1"
     assert got["even"] == "Even"
@@ -215,6 +216,7 @@ console.log(JSON.stringify({
     assert got["near"] == got["same"]
     assert got["far"].startswith("All 5 sources updated between ") and " and " in got["far"]
     assert got["noTimes"] == "All 2 sources are fresh."
+    assert got["oneNoTime"] == "The source is fresh."
 
 
 def test_status_and_app_link_placement_in_the_source():
@@ -331,3 +333,55 @@ console.log(JSON.stringify({
   recClose: rec.children[1].children.filter(function (c) { return c.className === "close"; }).length,
 }));""")
     assert got == {"rows": 2, "wrapCloseDirect": False, "curClose": False, "recClose": 1}
+
+
+STATUS_LEAGUE = """
+function texts(n, out) {
+  out = out || [];
+  if (n.className !== undefined && n.textContent) out.push([n.className, n.textContent]);
+  (n.children || []).forEach(function (c) { texts(c, out); });
+  return out;
+}
+const SMACK = {id: "k1", name: "Trey Smack", pos: "K", team: "GB", points: 8.3, floor: 1, ceiling: 9, eligible: true,
+  game: {opp: "BUF", home: true, kickoff: "2026-12-13T18:00:00Z"}};
+function league(moves, game) {
+  return {week: 14, league: {name: "Test League", platform: "sleeper", appName: "Sleeper", appUrl: "https://sleeper.com/leagues/1/team"},
+    lineup: {slots: [{slot: "K", changed: moves, current: moves ? null : SMACK, recommended: SMACK}],
+      moves: moves ? [{in: SMACK, out: null, slot: "K", gain: 8.3}] : [],
+      currentPoints: moves ? 100.0 : 108.3, recommendedPoints: 108.3, gain: moves ? 8.3 : 0, alerts: [], watch: []},
+    roster: [SMACK], sources: {}, recap: null,
+    standings: {teams: [], myGames: game ? [{week: 14, opp: "QWOP", myMean: 108.3, oppMean: 100.1, winPct: 70}] : []}};
+}
+const META = {generatedAt: new Date().toISOString()};
+function status(lg) {
+  return texts(renderLeague(lg, META)).filter(function (t) { return /aside|mhead|moves|move|applink/.test(t[0]); });
+}
+"""
+
+
+@needs_node
+def test_lineup_status_card_with_and_without_moves_and_a_game():
+    got = _node(DOM_STUB + STATUS_LEAGUE + """
+console.log(JSON.stringify({
+  movesNoGame: status(league(true, false)), setNoGame: status(league(false, false)),
+  movesGame: status(league(true, true)), setGame: status(league(false, true)),
+  card: (function () {
+    const found = [];
+    (function walk(n) { if (/\\bmoves\\b/.test(n.className || "")) found.push(n.className); (n.children || []).forEach(walk); })(renderLeague(league(true, true), META));
+    return found;
+  })(),
+}));""")
+    # With a game, the scoreboard card carries the app link, and the status follows it
+    assert got["setGame"] == [["mhead", "Week 14 vs QWOP"], ["applink", "Open in Sleeper"], ["muted aside", "Lineup is set."]]
+    assert got["movesGame"] == [["mhead", "Week 14 vs QWOP"], ["applink", "Open in Sleeper"],
+                                ["mhead", "Make 1 move, +8.3"], ["move", "Start Trey Smack at K. +8.3"]]
+    assert got["card"] == ["card moves has-moves"], "the moves card gets the flag edge"
+    # No game: the projection stands in for the scoreboard. It is the recommended total, the number the scoreboard would show
+    assert got["setNoGame"] == [["muted aside", "Projected 108.3. Lineup is set."]]
+    assert got["movesNoGame"] == [["muted aside", "Projected 108.3 with the moves below."],
+                                  ["mhead", "Make 1 move, +8.3"], ["move", "Start Trey Smack at K. +8.3"]]
+
+
+def test_no_team_and_week_line_on_any_view():
+    app = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
+    assert '", week " + league.week' not in app   # the header already says the week, and team names show in the views
