@@ -100,18 +100,21 @@ console.log(JSON.stringify({
   line: oddsLine(cur),
   swing: swingLine(cur),
   one: swingLine({ifWin: 50.4, ifLose: 49.6}),
+  zero: swingLine({ifWin: 50.2, ifLose: 49.9}),
   none: currentGame({myGames: [{week: 12, winPct: 1}]}),
 }));""")
     assert got["opp"] == "B"
     assert got["line"] == "Playoff odds 81% with a win, 48% with a loss"
     assert got["swing"] == "This week swings your odds by 33 points."
     assert got["one"] == "This week swings your odds by 1 point."
+    assert got["zero"] == "This week does not change your odds."
     assert got["none"] is None
 
 
 def test_s3_copy_and_no_semicolons_or_em_dashes_in_new_text():
     assert "ESPN standings show up here once the roster sync starts saving them." in APP
-    assert "Bids are a rough guide, not tested against real bids. Bigger rest of season gain means a bigger share of what you have left, capped at 40 percent." in APP
+    assert "Bids are a rough guide, not tested against real bids." in APP
+    assert "FAAB bids: a bigger rest of season gain means a bigger share of what you have left, capped at 40 percent." in APP
     assert "small gain" in APP and "Best pickups" in APP
     assert "docs/SPEC.md" not in APP.split("function renderStandings", 1)[1].split("function ", 1)[0]
 
