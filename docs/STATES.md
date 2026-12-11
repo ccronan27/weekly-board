@@ -70,7 +70,7 @@ What is on screen is `route = { league, view }` inside `main()` in `site/app.js`
 - The All tab is the first tab. Its route is `{ league: -1, view: "all" }` (`ALL` in the code), hash `#all`. It has no views, so the view switch and the app link are hidden on it. `hashFor(null)` gives `#all`. A bare hash still opens the first league, not All.
 - Leaving All for a league opens it on the view it last showed (`leagueView` in `main()`), or Lineup if none.
 - The arrow, Home and End keys move across All and the leagues (`nextTabIndex` counts every tab). All renders with `renderAll`, a to-do list, the players in more than one lineup, and the data freshness lines. Its helpers are `leagueTodos`, `exposure`, `leagueFreshness`.
-- League tabs show `tabStatus()` in place of the gain: `Out` with a red dot when a starter is out, the gain when moves are pending, `n Q` for questionable starters, and a check mark `Set` otherwise. The All tab shows `allStatus()`, the count of to-dos or Set.
+- League tabs show `tabStatus()` in place of the gain: `Out` with a red dot when a starter is out, the gain when moves are pending, `n Q` for questionable starters, and a check mark `Set` otherwise. The All tab shows `allStatus()`: `n out` for alerts, else `1 move` or `n moves` for pending moves, else `n Q`, else Set.
 
 ## 6. Trade file loading
 
