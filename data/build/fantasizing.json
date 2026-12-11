@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T18:41:01Z",
+ "generatedAt": "2026-12-11T18:58:15Z",
  "league": {
   "appName": "ESPN",
   "appUrl": "https://fantasy.espn.com/football/team?leagueId=125685129&teamId=14",
@@ -418,7 +418,7 @@
    {
     "changed": false,
     "current": {
-     "ceiling": 17.7,
+     "ceiling": 17.8,
      "eligible": true,
      "espn": 10.8,
      "flags": [
@@ -439,7 +439,7 @@
      "injuryNotes": null,
      "locked": false,
      "name": "Harold Fannin Jr.",
-     "newsUpdated": "2026-12-11T06:00:21Z",
+     "newsUpdated": "2026-12-11T18:55:45Z",
      "points": 10.5,
      "pos": "TE",
      "ppg": 11.7,
@@ -461,7 +461,7 @@
        "week": 13
       }
      ],
-     "rotowire": 10.2,
+     "rotowire": 10.3,
      "team": "CLE"
     },
     "nextBest": {
@@ -471,7 +471,7 @@
      "pos": "TE"
     },
     "recommended": {
-     "ceiling": 17.7,
+     "ceiling": 17.8,
      "eligible": true,
      "espn": 10.8,
      "flags": [
@@ -492,7 +492,7 @@
      "injuryNotes": null,
      "locked": false,
      "name": "Harold Fannin Jr.",
-     "newsUpdated": "2026-12-11T06:00:21Z",
+     "newsUpdated": "2026-12-11T18:55:45Z",
      "points": 10.5,
      "pos": "TE",
      "ppg": 11.7,
@@ -514,7 +514,7 @@
        "week": 13
       }
      ],
-     "rotowire": 10.2,
+     "rotowire": 10.3,
      "team": "CLE"
     },
     "slot": "TE"
@@ -1131,6 +1131,7 @@
    }
   ],
   "bestPoints": 111.9,
+  "better": [],
   "currentPoints": 111.9,
   "errors": [],
   "gain": 0.0,
@@ -2313,7 +2314,7 @@
    "team": "MIN"
   },
   {
-   "ceiling": 17.7,
+   "ceiling": 17.8,
    "eligible": true,
    "espn": 10.8,
    "flags": [
@@ -2334,7 +2335,7 @@
    "injuryNotes": null,
    "locked": false,
    "name": "Harold Fannin Jr.",
-   "newsUpdated": "2026-12-11T06:00:21Z",
+   "newsUpdated": "2026-12-11T18:55:45Z",
    "points": 10.5,
    "pos": "TE",
    "ppg": 11.7,
@@ -2356,7 +2357,7 @@
      "week": 13
     }
    ],
-   "rotowire": 10.2,
+   "rotowire": 10.3,
    "sd": 7.23,
    "slot": "TE",
    "sources": [
@@ -4555,28 +4556,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:00Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:01.000Z",
+   "lastUpdated": "2026-12-11T18:58:14.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:01Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:59Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -4584,10 +4585,10 @@
  },
  "standings": {
   "byes": 0,
-  "divisions": 1,
+  "divisions": 0,
   "myGames": [
    {
-    "ifLose": 10.4,
+    "ifLose": 10.43,
     "ifWin": 100.0,
     "myMean": 116.0,
     "opp": "QWOP",
@@ -4672,7 +4673,7 @@
     "isMine": false,
     "losses": 6,
     "name": "2024 Purdue Football",
-    "playoffPct": 100.0,
+    "playoffPct": 99.95,
     "pointsAgainst": 1444.12,
     "pointsFor": 1519.3400000000001,
     "projWins": 7.5,
@@ -4688,7 +4689,7 @@
     "isMine": false,
     "losses": 6,
     "name": "3rd and Likely",
-    "playoffPct": 84.2,
+    "playoffPct": 84.22,
     "pointsAgainst": 1287.02,
     "pointsFor": 1400.04,
     "projWins": 7.6,
@@ -4704,7 +4705,7 @@
     "isMine": true,
     "losses": 7,
     "name": "Slimelord’s Nickolodean",
-    "playoffPct": 59.3,
+    "playoffPct": 59.28,
     "pointsAgainst": 1562.3599999999997,
     "pointsFor": 1520.3799999999999,
     "projWins": 6.5,
@@ -4720,7 +4721,7 @@
     "isMine": false,
     "losses": 7,
     "name": "JSN Lover",
-    "playoffPct": 52.6,
+    "playoffPct": 52.64,
     "pointsAgainst": 1493.48,
     "pointsFor": 1473.3800000000003,
     "projWins": 6.5,
@@ -4736,7 +4737,7 @@
     "isMine": false,
     "losses": 7,
     "name": "Emeka Me Bust",
-    "playoffPct": 53.4,
+    "playoffPct": 53.36,
     "pointsAgainst": 1451.44,
     "pointsFor": 1408.9199999999998,
     "projWins": 6.6,
@@ -4752,7 +4753,7 @@
     "isMine": false,
     "losses": 7,
     "name": "Drake it 2 the limit",
-    "playoffPct": 27.1,
+    "playoffPct": 27.02,
     "pointsAgainst": 1398.4199999999998,
     "pointsFor": 1378.0400000000002,
     "projWins": 6.4,
@@ -4784,7 +4785,7 @@
     "isMine": false,
     "losses": 8,
     "name": "Honorary Brown",
-    "playoffPct": 0.5,
+    "playoffPct": 0.53,
     "pointsAgainst": 1569.56,
     "pointsFor": 1437.1200000000003,
     "projWins": 5.3,
@@ -4831,7 +4832,7 @@
  },
  "trade": {
   "file": "trade-fantasizing.json",
-  "ideas": 0
+  "ideas": 2
  },
  "waivers": {
   "byPosition": {
@@ -5691,7 +5692,7 @@
   },
   "dynasty": false,
   "faab": null,
-  "freeAgents": 299,
+  "freeAgents": 298,
   "longTerm": {
    "playoffWeeks": [
     15,

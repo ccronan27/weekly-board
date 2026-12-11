@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-11T18:41:01Z",
+ "generatedAt": "2026-12-11T18:58:15Z",
  "ideas": [
   {
    "get": [
@@ -30,8 +30,8 @@
    "give": [
     "12506"
    ],
-   "myGain": 3.3,
-   "playoffGain": 3.3,
+   "myGain": 3.0,
+   "playoffGain": 3.0,
    "stretchGain": 0,
    "team": "Jamflowmen",
    "theirGain": 2.7,
@@ -45,12 +45,27 @@
    "give": [
     "12506"
    ],
-   "myGain": 2.4,
-   "playoffGain": 2.4,
+   "myGain": 2.1,
+   "playoffGain": 2.1,
    "stretchGain": 0,
    "team": "Kirkboi Charlies",
    "theirGain": 1.8,
    "thisWeek": 0.8,
+   "youthFlag": false
+  },
+  {
+   "get": [
+    "11646"
+   ],
+   "give": [
+    "12469"
+   ],
+   "myGain": 3.9,
+   "playoffGain": 3.9,
+   "stretchGain": 0,
+   "team": "Team 3 (no name set)",
+   "theirGain": 0.6,
+   "thisWeek": 1.3,
    "youthFlag": false
   }
  ],
@@ -556,7 +571,7 @@
      "games": 11,
      "id": "12512",
      "name": "Quinshon Judkins",
-     "points": 12.9,
+     "points": 14.5,
      "pos": "RB",
      "ppg": 11.6,
      "rate": 11.6,
@@ -1604,6 +1619,22 @@
     {
      "age": 22,
      "eligible": true,
+     "flags": [],
+     "games": 6,
+     "id": "12469",
+     "name": "Dylan Sampson",
+     "points": 10.6,
+     "pos": "RB",
+     "ppg": 9.2,
+     "rate": 10.6,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "CLE",
+     "yearsExp": 1
+    },
+    {
+     "age": 22,
+     "eligible": true,
      "flags": [
       "QUESTIONABLE"
      ],
@@ -1682,22 +1713,6 @@
      "slot": "BN",
      "team": "LV",
      "yearsExp": 3
-    },
-    {
-     "age": 22,
-     "eligible": true,
-     "flags": [],
-     "games": 6,
-     "id": "12469",
-     "name": "Dylan Sampson",
-     "points": 8.6,
-     "pos": "RB",
-     "ppg": 9.2,
-     "rate": 8.6,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "CLE",
-     "yearsExp": 1
     },
     {
      "age": 23,
@@ -3385,35 +3400,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:00Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:01Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:58Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:59Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:59Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

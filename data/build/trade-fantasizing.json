@@ -21,8 +21,39 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-11T18:41:01Z",
- "ideas": [],
+ "generatedAt": "2026-12-11T18:58:15Z",
+ "ideas": [
+  {
+   "get": [
+    "12527"
+   ],
+   "give": [
+    "8167"
+   ],
+   "myGain": 2.4,
+   "playoffGain": 2.4,
+   "stretchGain": 0,
+   "team": "2024 Purdue Football",
+   "theirGain": 2.4,
+   "thisWeek": 0.8,
+   "youthFlag": false
+  },
+  {
+   "get": [
+    "7611"
+   ],
+   "give": [
+    "8167"
+   ],
+   "myGain": 2.1,
+   "playoffGain": 2.1,
+   "stretchGain": 0,
+   "team": "2024 Purdue Football",
+   "theirGain": 2.7,
+   "thisWeek": 0.7,
+   "youthFlag": false
+  }
+ ],
  "league": "fantasizing",
  "minIdeaGain": 2.0,
  "playoffWeeks": [
@@ -617,10 +648,10 @@
      "games": 3,
      "id": "12524",
      "name": "Shedeur Sanders",
-     "points": 14.5,
+     "points": 14.6,
      "pos": "QB",
      "ppg": 14.9,
-     "rate": 14.5,
+     "rate": 14.6,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "CLE",
@@ -905,7 +936,7 @@
      "games": 11,
      "id": "12512",
      "name": "Quinshon Judkins",
-     "points": 12.9,
+     "points": 14.5,
      "pos": "RB",
      "ppg": 11.6,
      "rate": 11.6,
@@ -1131,10 +1162,10 @@
      "games": 11,
      "id": "13346",
      "name": "Denzel Boston",
-     "points": 10.4,
+     "points": 10.5,
      "pos": "WR",
      "ppg": 9.8,
-     "rate": 10.4,
+     "rate": 10.5,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "CLE",
@@ -2580,6 +2611,22 @@
      "yearsExp": 5
     },
     {
+     "age": 22,
+     "eligible": true,
+     "flags": [],
+     "games": 6,
+     "id": "12469",
+     "name": "Dylan Sampson",
+     "points": 10.6,
+     "pos": "RB",
+     "ppg": 9.2,
+     "rate": 10.6,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "CLE",
+     "yearsExp": 1
+    },
+    {
      "age": 27,
      "eligible": true,
      "flags": [],
@@ -2610,22 +2657,6 @@
      "slot": "BN",
      "team": "NE",
      "yearsExp": 9
-    },
-    {
-     "age": 22,
-     "eligible": true,
-     "flags": [],
-     "games": 6,
-     "id": "12469",
-     "name": "Dylan Sampson",
-     "points": 8.6,
-     "pos": "RB",
-     "ppg": 9.2,
-     "rate": 8.6,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "CLE",
-     "yearsExp": 1
     },
     {
      "age": 24,
@@ -3467,28 +3498,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:00Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:01.000Z",
+   "lastUpdated": "2026-12-11T18:58:14.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:01Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:59Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

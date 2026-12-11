@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T18:41:01Z",
+ "generatedAt": "2026-12-11T18:58:15Z",
  "league": {
   "appName": "Sleeper",
   "appUrl": "https://sleeper.com/leagues/1335703355086893056/team",
@@ -1593,6 +1593,290 @@
    }
   ],
   "bestPoints": 112.7,
+  "better": [
+   {
+    "gain": 7.3,
+    "in": {
+     "ceiling": 21.7,
+     "eligible": true,
+     "espn": 14.5,
+     "flags": [],
+     "floor": 6.6,
+     "game": {
+      "home": true,
+      "implied": 23.2,
+      "kickoff": "2026-12-13T21:05Z",
+      "opp": "LAC",
+      "oppImplied": 20.2,
+      "spread": -3.0,
+      "total": 43.5
+     },
+     "games": 12,
+     "id": "12527",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Ashton Jeanty",
+     "newsUpdated": "2026-12-09T02:25:38Z",
+     "points": 14.1,
+     "pos": "RB",
+     "ppg": 13.8,
+     "recent": [
+      {
+       "pts": 4.5,
+       "week": 9
+      },
+      {
+       "pts": 8.4,
+       "week": 10
+      },
+      {
+       "pts": 26.4,
+       "week": 11
+      },
+      {
+       "pts": 12.3,
+       "week": 12
+      }
+     ],
+     "rotowire": 13.8,
+     "team": "LV"
+    },
+    "out": {
+     "ceiling": 12.5,
+     "eligible": true,
+     "espn": 7.9,
+     "flags": [],
+     "floor": 1.0,
+     "game": {
+      "home": false,
+      "implied": 15.5,
+      "kickoff": "2026-12-13T21:25Z",
+      "opp": "SEA",
+      "oppImplied": 24.0,
+      "spread": 8.5,
+      "total": 39.5
+     },
+     "games": 12,
+     "id": "13285",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Malachi Fields",
+     "newsUpdated": "2026-12-07T17:05:50Z",
+     "points": 6.8,
+     "pos": "WR",
+     "ppg": 6.7,
+     "recent": [
+      {
+       "pts": 7.7,
+       "week": 10
+      },
+      {
+       "pts": 3.5,
+       "week": 11
+      },
+      {
+       "pts": 22.0,
+       "week": 12
+      },
+      {
+       "pts": 3.4,
+       "week": 13
+      }
+     ],
+     "rotowire": 5.6,
+     "team": "NYG"
+    },
+    "slot": "FLEX"
+   },
+   {
+    "gain": 2.0,
+    "in": {
+     "ceiling": 15.4,
+     "eligible": true,
+     "espn": 7.1,
+     "flags": [],
+     "floor": 0.0,
+     "game": {
+      "home": true,
+      "implied": 23.2,
+      "kickoff": "2026-12-13T21:05Z",
+      "opp": "LAC",
+      "oppImplied": 20.2,
+      "spread": -3.0,
+      "total": 43.5
+     },
+     "games": 11,
+     "id": "10213",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Tre Tucker",
+     "newsUpdated": "2026-12-09T15:25:43Z",
+     "points": 7.6,
+     "pos": "WR",
+     "ppg": 9.4,
+     "recent": [
+      {
+       "pts": 7.5,
+       "week": 9
+      },
+      {
+       "pts": 1.4,
+       "week": 10
+      },
+      {
+       "pts": 6.0,
+       "week": 11
+      },
+      {
+       "pts": 2.9,
+       "week": 12
+      }
+     ],
+     "rotowire": 8.1,
+     "team": "LV"
+    },
+    "out": {
+     "ceiling": 12.6,
+     "eligible": true,
+     "espn": 4.6,
+     "flags": [],
+     "floor": 0.0,
+     "game": {
+      "home": false,
+      "implied": 20.0,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "CAR",
+      "oppImplied": 25.5,
+      "spread": 5.5,
+      "total": 45.5
+     },
+     "games": 9,
+     "id": "7002",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Juwan Johnson",
+     "newsUpdated": "2026-12-07T10:15:49Z",
+     "points": 5.6,
+     "pos": "TE",
+     "ppg": 9.4,
+     "recent": [
+      {
+       "pts": 1.7,
+       "week": 7
+      },
+      {
+       "pts": 11.4,
+       "week": 9
+      },
+      {
+       "pts": 4.8,
+       "week": 10
+      },
+      {
+       "pts": 1.3,
+       "week": 13
+      }
+     ],
+     "rotowire": 6.6,
+     "team": "NO"
+    },
+    "slot": "FLEX"
+   },
+   {
+    "gain": 2.3,
+    "in": {
+     "ceiling": 12.9,
+     "eligible": true,
+     "espn": 6.6,
+     "flags": [],
+     "floor": 1.4,
+     "game": {
+      "home": false,
+      "implied": 16.0,
+      "kickoff": "2026-12-15T01:15Z",
+      "opp": "JAX",
+      "oppImplied": 22.5,
+      "spread": 6.5,
+      "total": 38.5
+     },
+     "games": 12,
+     "id": "7600",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Pat Freiermuth",
+     "newsUpdated": "2026-12-07T13:10:50Z",
+     "points": 7.1,
+     "pos": "TE",
+     "ppg": 9.5,
+     "recent": [
+      {
+       "pts": 11.5,
+       "week": 10
+      },
+      {
+       "pts": 9.0,
+       "week": 11
+      },
+      {
+       "pts": 1.1,
+       "week": 12
+      },
+      {
+       "pts": 12.8,
+       "week": 13
+      }
+     ],
+     "rotowire": 7.7,
+     "team": "PIT"
+    },
+    "out": {
+     "ceiling": 7.2,
+     "eligible": true,
+     "espn": 5.3,
+     "flags": [],
+     "floor": 2.4,
+     "game": {
+      "home": false,
+      "implied": 28.0,
+      "kickoff": "2026-12-13T18:00Z",
+      "opp": "MIA",
+      "oppImplied": 12.5,
+      "spread": -15.5,
+      "total": 40.5
+     },
+     "games": 6,
+     "id": "13322",
+     "injuryNotes": null,
+     "locked": false,
+     "name": "Sam Roush",
+     "newsUpdated": "2026-12-10T15:00:38Z",
+     "points": 4.8,
+     "pos": "TE",
+     "ppg": 3.6,
+     "recent": [
+      {
+       "pts": 1.8,
+       "week": 4
+      },
+      {
+       "pts": 4.3,
+       "week": 9
+      },
+      {
+       "pts": 2.9,
+       "week": 11
+      },
+      {
+       "pts": 8.1,
+       "week": 12
+      }
+     ],
+     "rotowire": 4.3,
+     "team": "CHI"
+    },
+    "slot": "TE"
+   }
+  ],
   "currentPoints": 101.1,
   "errors": [],
   "gain": 11.6,
@@ -3966,35 +4250,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:00Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:41:01Z",
+   "lastUpdated": "2026-12-11T18:58:14Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:58Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:59Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-11T18:40:59Z",
+   "lastUpdated": "2026-12-11T18:58:12Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
@@ -4074,7 +4358,7 @@
     "isMine": false,
     "losses": 6,
     "name": "All Gas No Brakes",
-    "playoffPct": 92.4,
+    "playoffPct": 92.39,
     "pointsAgainst": 1405.74,
     "pointsFor": 1692.48,
     "projWins": 7.7,
@@ -4090,7 +4374,7 @@
     "isMine": false,
     "losses": 6,
     "name": "Team 12 (no name set)",
-    "playoffPct": 93.0,
+    "playoffPct": 93.04,
     "pointsAgainst": 1611.22,
     "pointsFor": 1614.36,
     "projWins": 7.5,
@@ -4106,7 +4390,7 @@
     "isMine": false,
     "losses": 6,
     "name": "Ladd’s McConcubines",
-    "playoffPct": 74.9,
+    "playoffPct": 74.92,
     "pointsAgainst": 1485.16,
     "pointsFor": 1477.54,
     "projWins": 7.5,
@@ -4122,7 +4406,7 @@
     "isMine": false,
     "losses": 6,
     "name": "Team 5 (no name set)",
-    "playoffPct": 28.9,
+    "playoffPct": 28.92,
     "pointsAgainst": 1447.14,
     "pointsFor": 1445.68,
     "projWins": 7.3,
@@ -4138,7 +4422,7 @@
     "isMine": false,
     "losses": 7,
     "name": "When in Rome",
-    "playoffPct": 10.7,
+    "playoffPct": 10.73,
     "pointsAgainst": 1449.94,
     "pointsFor": 1450.38,
     "projWins": 6.6,
@@ -4954,7 +5238,7 @@
     }
    ]
   },
-  "freeAgents": 259,
+  "freeAgents": 258,
   "longTerm": {
    "playoffWeeks": [
     15,
