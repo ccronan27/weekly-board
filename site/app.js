@@ -326,9 +326,7 @@ function backupLines(item) {
   const where = [pts, k].filter(Boolean).join(", ");
   out.push({ text: "If he sits, start " + b.name + (where ? " (" + where + ")" : "") + ".", late: false });
   if (item.lateRisk) {
-    let t = "He plays after every backup, so there is no swap left if he is ruled out late.";
-    if (k) t += " Decide before " + k + ".";
-    out.push({ text: t, late: true });
+    out.push({ text: k ? "No backup left after " + k + ". Decide before then." : "No backup left if he is ruled out late.", late: true });
   }
   return out;
 }
@@ -347,20 +345,54 @@ function pctText(x) {
   return isNum(x) ? pct(x) : "";   // same wording as Standings: "under 1%", "100%"
 }
 // "Playoff odds 81% with a win, 48% with a loss". Empty when the build has neither.
+// When both round to the same percent, the win and loss do not matter, so say that instead.
 function oddsText(g) {
+  if (isNum(g.ifWin) && isNum(g.ifLose) && pctText(g.ifWin) === pctText(g.ifLose)) {
+    return "Your playoff odds stay at " + pctText(g.ifWin) + " either way.";
+  }
   const parts = [];
   if (isNum(g.ifWin)) parts.push(pctText(g.ifWin) + " with a win");
   if (isNum(g.ifLose)) parts.push(pctText(g.ifLose) + " with a loss");
   return parts.length ? "Playoff odds " + parts.join(", ") : "";
 }
-// Recap lines. Any part that is null is left out.
+// Recap as one or two plain sentences. Any part that is null is left out.
 function recapLines(r) {
   const out = [];
   if (!r) return out;
-  if (isNum(r.actual)) out.push("You scored " + r.actual.toFixed(1));
-  if (isNum(r.optimal)) out.push("Best possible with hindsight " + r.optimal.toFixed(1));
-  if (isNum(r.recommended)) out.push("Board's lineup " + r.recommended.toFixed(1));
+  const who = isNum(r.week) ? "Week " + r.week : "Last week";
+  const a = isNum(r.actual) ? r.actual.toFixed(1) : null;
+  const o = isNum(r.optimal) ? r.optimal.toFixed(1) : null;
+  const b = isNum(r.recommended) ? r.recommended.toFixed(1) : null;
+  let first = null;
+  if (a && o) first = who + ": you scored " + a + " of a possible " + o + ".";
+  else if (a) first = who + ": you scored " + a + ".";
+  else if (o) first = who + ": the best possible lineup scored " + o + ".";
+  if (first) out.push(first);
+  if (b) {
+    if (a && a === b) out.push("The board's lineup scored the same.");
+    else if (a) out.push("The board's lineup would have scored " + b + ".");
+    else out.push(first ? "The board's lineup scored " + b + "." : who + ": the board's lineup scored " + b + ".");
+  }
   return out;
+}
+// The gap between the two expected scores for the scoreboard: "Up 3.1", "Down 8.8" or "Even"
+function gapText(mine, theirs) {
+  if (!isNum(mine) || !isNum(theirs)) return "";
+  const d = Math.round((mine - theirs) * 10) / 10;
+  if (d === 0) return "Even";
+  return d > 0 ? "Up " + d.toFixed(1) : "Down " + (-d).toFixed(1);
+}
+// One line for the sources when every one is fresh. Shows the earliest update, or a range when they are over an hour apart.
+function freshSourcesLine(n, isos) {
+  const who = n === 1 ? "The source" : "All " + n + " sources";
+  const ts = isos.map(function (iso) { return Date.parse(iso); }).filter(isNum);
+  if (!ts.length) return who + " are fresh.";
+  const lo = Math.min.apply(null, ts);
+  const hi = Math.max.apply(null, ts);
+  if (hi - lo > 3600000) {
+    return who + " updated between " + shortWhen(new Date(lo).toISOString()) + " and " + shortWhen(new Date(hi).toISOString()) + ".";
+  }
+  return who + " updated " + shortWhen(new Date(lo).toISOString()) + ".";
 }
 // Older pipeline output could name a source's scoring in engineer terms. Reword those, keep anything else as is.
 function scoringNoteText(n) {
@@ -402,6 +434,10 @@ function rowState(k, s, meta, now) {
 }
 const STATE_TEXT = { stale: "Stale", missing: "Missing" };
 
+// When a source last updated. ESPN rosters use the roster sync time.
+function sourceUpdated(k, s, meta) {
+  return k === "espn_rosters" && meta.espnRosters ? meta.espnRosters.syncedAt : s.lastUpdated;
+}
 function sourcesTable(league, meta) {
   const now = Date.now();
   const t = el("table", "sources");
@@ -410,9 +446,7 @@ function sourcesTable(league, meta) {
     const tr = el("tr");
     tr.appendChild(el("td", null, SOURCE_TEXT[k] || k));
     const td = el("td");
-    let txt = "Updated " + stamp(s.lastUpdated);
-    if (k === "espn_rosters" && meta.espnRosters) txt = "Updated " + stamp(meta.espnRosters.syncedAt);
-    td.appendChild(document.createTextNode(txt));
+    td.appendChild(document.createTextNode("Updated " + stamp(sourceUpdated(k, s, meta))));
     const st = rowState(k, s, meta, now);
     if (STATE_TEXT[st]) td.appendChild(el("span", "stale", "  " + STATE_TEXT[st]));
     if (s.error && st !== "fresh") td.title = s.error;
@@ -451,7 +485,19 @@ function sourcesSection(league, meta) {
   const sec = el("section", "s-src");
   sec.appendChild(el("h2", null, "Data sources"));
   const sc = el("div", "card");
-  sc.appendChild(sourcesTable(league, meta));
+  // All fresh: one line, with the table behind "Show sources". Any stale or missing source keeps the table open.
+  const now = Date.now();
+  const keys = Object.keys(league.sources);
+  const allFresh = keys.length > 0 && keys.every(function (k) { return rowState(k, league.sources[k], meta, now) === "fresh"; });
+  if (allFresh) {
+    sc.appendChild(el("div", null, freshSourcesLine(keys.length, keys.map(function (k) { return sourceUpdated(k, league.sources[k], meta); }))));
+    const fold = el("details", "sources-fold");
+    fold.appendChild(el("summary", null, "Show sources"));
+    fold.appendChild(sourcesTable(league, meta));
+    sc.appendChild(fold);
+  } else {
+    sc.appendChild(sourcesTable(league, meta));
+  }
   (league.scoringNotes || []).forEach(function (n) { sc.appendChild(el("div", "muted aside", scoringNoteText(n))); });
   sec.appendChild(sc);
   return sec;
@@ -484,6 +530,7 @@ function matchupCard(league, g) {
       sb.appendChild(side);
     });
     card.appendChild(sb);
+    card.appendChild(el("div", "sb-gap", gapText(g.myMean, g.oppMean)));
   }
   if (isNum(g.winPct)) {
     const box = el("div", "wpbox");
@@ -499,6 +546,8 @@ function matchupCard(league, g) {
   }
   const odds = oddsText(g);
   if (odds) card.appendChild(el("div", "muted", odds));
+  const app = appLink(league);
+  if (app) card.appendChild(app);
   return card;
 }
 
@@ -507,7 +556,6 @@ function recapCard(r) {
   const lines = recapLines(r);
   if (!lines.length) return null;
   const card = el("div", "card recap");
-  card.appendChild(el("div", "mhead", isNum(r.week) ? "Week " + r.week + " recap" : "Last week recap"));
   lines.forEach(function (t) { card.appendChild(el("div", "rline", t)); });
   return card;
 }
@@ -537,7 +585,6 @@ function renderLeague(league, meta) {
   const lu = league.lineup;
   const game = thisGame(league);
   const secSum = el("section", "s-sum");
-  const secMoves = el("section", "s-moves");
   const secLineup = el("section", "s-lineup");
   const secBench = el("section", "s-bench");
 
@@ -547,24 +594,32 @@ function renderLeague(league, meta) {
   const mc = matchupCard(league, game);
   if (mc) secSum.appendChild(mc);
 
-  const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
-  const sum = el("div", "summary");
-  [["Current", num(lu.currentPoints)], ["Recommended", num(lu.recommendedPoints)], ["Change", signed(lu.gain)]].forEach(function (x) {
-    const d = el("div");
-    d.appendChild(el("span", "label", x[0]));
-    d.appendChild(el("b", null, x[1]));
-    sum.appendChild(d);
-  });
-  head.appendChild(sum);
-  secSum.appendChild(head);
+  // One status line under the scoreboard: the moves to make, or that the lineup is set.
+  // With no game this week the projection has no scoreboard to sit on, so it goes here.
+  const proj = mc ? "" : "Projected " + num(lu.currentPoints);
+  if (lu.moves.length) {
+    if (proj) secSum.appendChild(el("div", "muted aside", proj));
+    const moves = el("div", "card moves has-moves");
+    const n = lu.moves.length;
+    moves.appendChild(el("div", "mhead", "Make " + n + (n === 1 ? " move" : " moves") + ", " + signed(lu.gain)));
+    lu.moves.forEach(function (m) {
+      let t;
+      if (m.in && m.out) t = "Start " + m.in.name + " over " + m.out.name + " at " + m.slot + ". " + signed(m.gain);
+      else if (m.out) t = "Remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);
+      else t = "Start " + m.in.name + " at " + m.slot + ". " + signed(m.gain);
+      moves.appendChild(el("div", "move", t));
+    });
+    secSum.appendChild(moves);
+  } else {
+    secSum.appendChild(el("div", "muted aside", (proj ? proj + ". " : "") + "Lineup is set."));
+  }
 
   freshnessWarnings(league, meta, secSum);
 
   (lu.alerts || []).forEach(function (a) {
     const flags = a.flags.map(function (f) { return FLAG_TEXT[f] || f; }).join(", ");
-    const box = el("div", "alert");
-    box.appendChild(el("div", null, a.player + " is starting at " + a.slot + " and is " + flags.toLowerCase() + "."));
+    const box = el("div", "alert injury");
+    box.appendChild(el("div", "lead", a.player + " is starting at " + a.slot + " and is " + flags.toLowerCase() + "."));
     backupLines(a).forEach(function (x) { box.appendChild(el("div", x.late ? "late" : "line", x.text)); });
     secSum.appendChild(box);
   });
@@ -572,29 +627,20 @@ function renderLeague(league, meta) {
   (lu.watch || []).forEach(function (w) {
     const first = (w.flags || [])[0];
     const word = first ? (FLAG_TEXT[first] || first).toLowerCase() : "flagged";
-    let t = w.player + " (" + w.slot + ") is " + word + ".";
+    const note = el("div", "warn injury");
+    const lead = el("div", "lead", w.player + " is " + word + ".");
     const k = shortWhen(w.kickoff);
-    if (k) t += " Kickoff " + k + ".";
-    const note = el("div", "warn");
-    note.appendChild(el("div", null, t));
+    if (k) {
+      lead.appendChild(document.createTextNode(" "));
+      lead.appendChild(el("span", "kick", k));
+    }
+    note.appendChild(lead);
     backupLines(w).forEach(function (x) { note.appendChild(el("div", x.late ? "late" : "line", x.text)); });
     if (w.injuryNotes) note.title = w.injuryNotes;
     secSum.appendChild(note);
   });
 
-  secMoves.appendChild(el("h2", null, "Moves"));
-  const moves = el("div", "card moves" + (lu.moves.length ? " has-moves" : ""));
-  if (!lu.moves.length) moves.appendChild(el("div", null, "No changes. Your lineup is already the best one."));
-  lu.moves.forEach(function (m) {
-    let t;
-    if (m.in && m.out) t = "Start " + m.in.name + " over " + m.out.name + " at " + m.slot + ". " + signed(m.gain);
-    else if (m.out) t = "Remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);
-    else t = "Start " + m.in.name + " at " + m.slot + ". " + signed(m.gain);
-    moves.appendChild(el("div", "move", t));
-  });
-  secMoves.appendChild(moves);
-
-  const side = [secSum, secMoves];
+  const side = [secSum];
   const rc = recapCard(league.recap);
   if (rc) {
     const secRecap = el("section", "s-recap");
@@ -1802,12 +1848,11 @@ async function main() {
       : renderLeague(lg, meta);
     const keepY = view === "trade" ? window.scrollY : 0;
     viewbar.replaceChildren();
-    if (!onAll) {
-      if (viewsFor(lg).length > 1) viewbar.appendChild(viewSwitch(lg, view, function (nv) { show(i, nv); }));
-      const app = appLink(lg);
-      if (app) viewbar.appendChild(app);
-    }
-    panel.replaceChildren(body);
+    if (!onAll && viewsFor(lg).length > 1) viewbar.appendChild(viewSwitch(lg, view, function (nv) { show(i, nv); }));
+    // The app link stays out of the sticky bar. Lineup puts it inside the scoreboard card, other views lead the panel with it.
+    const app = onAll ? null : appLink(lg);
+    const inCard = view === "lineup" && !!thisGame(lg);
+    panel.replaceChildren.apply(panel, app && !inCard ? [app, body] : [body]);
     setBarHeight();
     if (view === "trade") {
       const st = tradeState[lg.league.key];
