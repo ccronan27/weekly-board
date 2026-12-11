@@ -150,19 +150,42 @@ def test_unknown_division_keeps_the_extra_seat_so_same_case_is_not_clinched():
     teams = ["A", "B", "C", "D"]
     records = {"A": rec(5, 0, 900), "B": rec(4, 1, 800), "C": rec(5, 0, 700), "D": rec(2, 3, 500)}
     assert odds.clinch_status(teams, records, [], {}, 2, 3)["A"] is None          # membership unknown: C + D = 3
-    assert odds.clinch_status(teams, records, [], {"B": 1, "C": 2, "D": 2}, 2, 3)["A"] is None   # A's division missing
     assert odds.clinch_status(teams, records, [], None, 2, 3)["A"] is None
+    # A's division is missing, but C (5-0) is known to be in division 2, so division 2's winner has at least 5 wins
+    # and is A or is in C. Only division 1 can seat a winner outside C: 1 + 1 < 3.
+    assert odds.clinch_status(teams, records, [], {"B": 1, "C": 2, "D": 2}, 2, 3)["A"] == "clinched"
+    # With C's division unknown too, no division is covered: 1 + 2 = 3, not clinched
+    assert odds.clinch_status(teams, records, [], {"B": 1, "D": 2}, 2, 3)["A"] is None
+
+
+def test_a_division_led_at_or_above_t_takes_no_extra_seat():
+    # HWH week 14: 6 spots, 2 divisions, one week left. Scatt Pack (8-5, division 2) can be caught by 5 teams.
+    # Division 1 is led by a 12-1 team, so its winner ends with 12 or more wins and is one of those 5. Division 2's
+    # winner is Scatt Pack or one of those 5 too. So at most 5 teams sit ahead: 5 + 0 < 6, clinched.
+    teams = ["S1", "O1", "G1", "K1", "Z1", "T1", "P2", "L2", "R2", "A2", "C2", "J2"]
+    w = {"S1": 12, "O1": 11, "G1": 8, "K1": 7, "Z1": 5, "T1": 1, "P2": 8, "L2": 7, "R2": 6, "A2": 6, "C2": 6, "J2": 1}
+    records = {n: rec(w[n], 13 - w[n], 1000) for n in teams}
+    div = {n: int(n[1]) for n in teams}
+    schedule = [(14, teams[i], teams[i + 1]) for i in range(0, 12, 2)]
+    got = odds.clinch_status(teams, records, schedule, div, 2, 6)
+    assert got["P2"] == "clinched" and got["G1"] == "clinched"
+    assert got["L2"] is None   # 7-6: six teams can finish at or above it
+    # If division 1's best team were below 8 wins, the rule could not place its winner among those 5, so division 1
+    # keeps its seat: 5 + 1 = 6, not clinched
+    low = dict(records, S1=rec(7, 6, 1000), O1=rec(7, 6, 1000), G1=rec(7, 6, 1000))
+    assert odds.clinch_status(teams, low, schedule, div, 2, 6)["P2"] is None
 
 
 def test_divisions_clinch_and_division_elimination():
-    # 3 playoff spots, 2 divisions. A is clinched: nobody can pass it, so 0 + 1 < 3. B has only A able to pass it,
-    # so 1 + 1 < 3 and B is clinched. C has A and B able to pass it, and its own division takes a seat, so it is
-    # not clinched. D has 3 teams sure ahead, and C in its own division is ahead of it, so D is eliminated.
+    # 3 playoff spots, 2 divisions, no games left. A is clinched: nobody can pass it. B has only A able to pass it.
+    # C has A and B able to pass it, but both divisions are covered (A leads division 1, C itself is in division 2),
+    # so no winner sits ahead from outside those two: 2 + 0 < 3. C has in fact won its division.
+    # D has 3 teams sure ahead, and C in its own division is ahead of it, so D is eliminated.
     teams = ["A", "B", "C", "D"]
     records = {"A": rec(5, 0, 900), "B": rec(4, 1, 800), "C": rec(3, 2, 700), "D": rec(0, 5, 500)}
     div = {"A": 1, "B": 1, "C": 2, "D": 2}
     got = odds.clinch_status(teams, records, [], div, 2, 3)
-    assert got == {"A": "clinched", "B": "clinched", "C": None, "D": "eliminated"}
+    assert got == {"A": "clinched", "B": "clinched", "C": "clinched", "D": "eliminated"}
 
 
 def test_division_winner_exception_blocks_elimination():
@@ -183,7 +206,7 @@ def test_unknown_divisions_never_eliminate():
     assert got["D"] is None
     got = odds.clinch_status(teams, records, [], {"A": 1, "B": 1, "C": 2}, 2, 2)   # D's division is missing
     assert got["D"] is None
-    assert got["A"] == "clinched"   # A is 9-0 and its own division is known: 0 + (2 - 1) < 2
+    assert got["A"] == "clinched"   # A is 9-0 and its own division is known: 0 + 1 < 2
 
 
 def test_unknown_division_count_gives_none_for_every_team():

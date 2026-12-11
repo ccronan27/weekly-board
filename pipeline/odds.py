@@ -114,10 +114,12 @@ def clinch_status(teams: list[str], records: dict, schedule: list[tuple[int, str
     """Certain playoff outcomes, from the arithmetic alone (no simulation). name -> "clinched", "eliminated" or None.
 
     floor = wins + half ties now. ceil = floor + games left (schedule: the unplayed games, current week included).
-    Clinched: fewer than playoff_teams teams can finish ahead. C counts other teams with ceil >= floor, D is one
-    division winner per division, so C + D is the most that can be seated ahead. When T's division is known, the
-    winner of T's division (if it is not T) already finishes at or above T, so it is in C; that division takes no
-    extra seat and the count is C + (D - 1). Points tiebreaks are ignored.
+    Clinched: fewer than playoff_teams teams can finish ahead. C counts other teams with ceil >= floor. Any team
+    that is not a division winner and finishes ahead of T is in C. Division winners can also sit ahead, at most one
+    per division. A division is covered when a team known to be in it (T included) has floor >= T's floor: its winner
+    ends with at least that many wins, so the winner is T or is in C and takes no extra seat. Each division that is
+    not covered adds one seat, so C + seats is the most that can be seated ahead. With T's division known, that is at
+    most C + (D - 1). With membership unknown every division adds a seat, C + D. Points tiebreaks are ignored.
     Eliminated: at least playoff_teams teams are sure to finish ahead (floor > ceil), and the team cannot win its
     division. With divisions, a team of unknown division is never eliminated. Without divisions that check is skipped.
     n_div None means the divisions are unknown, so every team is None.
@@ -132,13 +134,14 @@ def clinch_status(teams: list[str], records: dict, schedule: list[tuple[int, str
     floor = {n: records[n]["wins"] + 0.5 * records[n]["ties"] for n in teams}
     ceil = {n: floor[n] + left[n] for n in teams}
     division = division or {}
+    known = {n: division.get(n) for n in teams if division.get(n) is not None}
+    n_seats = max(n_div, len(set(known.values())))   # never fewer divisions than the data shows
     out = {}
     for t in teams:
         others = [n for n in teams if n != t]
         could_pass = sum(1 for n in others if ceil[n] >= floor[t])
-        seats = n_div
-        if n_div and division.get(t) is not None:
-            seats = n_div - 1   # T's own division winner, if not T, is already counted in could_pass
+        covered = {d for n, d in known.items() if floor[n] >= floor[t]} if n_div else set()
+        seats = n_seats - len(covered) if n_div else 0   # one possible division winner outside C per uncovered division
         if could_pass + seats < playoff_teams:
             out[t] = "clinched"
             continue
