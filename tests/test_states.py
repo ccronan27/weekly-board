@@ -324,13 +324,14 @@ def test_site_tab_status():
     got = _node(S5_LEAGUES_JS + """
 console.log(JSON.stringify({
   alpha: tabStatus(ALPHA), beta: tabStatus(BETA), gamma: tabStatus(GAMMA), delta: tabStatus(DELTA),
-  allStatus: allStatus(ALL4), allSet: allStatus([DELTA]),
+  allStatus: allStatus(ALL4), allSet: allStatus([DELTA]), allMoves: allStatus([ALPHA]),
 }));""")
     assert got["alpha"] == {"text": "+1.6", "cls": "good"}
     assert got["beta"] == {"text": "2 Q", "cls": "warn"}, "questionable count is the watch length"
     assert got["gamma"] == {"text": "Out", "cls": "out"}, "any alert means Out, even with a gain"
     assert got["delta"] == {"text": "\u2713 Set", "cls": "muted"}
     assert got["allStatus"] == {"text": "1 out", "cls": "out"}   # gamma has an alert, so it beats alpha's move and beta's watches
+    assert got["allMoves"] == {"text": "1 move", "cls": "good"}
     assert got["allSet"] == {"text": "\u2713 Set", "cls": "muted"}
 
 
@@ -356,9 +357,9 @@ console.log(JSON.stringify({
 }));""")
     assert got["alertsTotal"] == {"text": "3 out", "cls": "out"}
     assert got["alertBeatsMove"] == {"text": "1 out", "cls": "out"}
-    assert got["movesTotal"] == {"text": "2 to do", "cls": "good"}
-    assert got["gainOnly"] == {"text": "1 to do", "cls": "good"}
-    assert got["movesBeatWatches"] == {"text": "1 to do", "cls": "good"}
+    assert got["movesTotal"] == {"text": "2 moves", "cls": "good"}
+    assert got["gainOnly"] == {"text": "1 move", "cls": "good"}
+    assert got["movesBeatWatches"] == {"text": "1 move", "cls": "good"}
     assert got["watchesTotal"] == {"text": "5 Q", "cls": "warn"}
     assert got["watchOnly"] == {"text": "3 Q", "cls": "warn"}
     assert got["setAll"] == {"text": "\u2713 Set", "cls": "muted"}

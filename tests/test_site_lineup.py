@@ -391,3 +391,16 @@ console.log(JSON.stringify({
 def test_no_team_and_week_line_on_any_view():
     app = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
     assert '", week " + league.week' not in app   # the header already says the week, and team names show in the views
+
+
+@needs_node
+def test_whole_pct_never_says_certain():
+    # A game not yet played is never 100% or 0%: the ends read ">99%" and "<1%"
+    got = _node("""
+console.log(JSON.stringify({
+  edges: [99.4, 99.5, 100, 0.5, 0.6, 0].map(wholePct), nul: wholePct(null), text: pctText(null),
+  mid: [27.7, 41, 50.4].map(wholePct),
+}));""")
+    assert got["edges"] == ["99%", ">99%", ">99%", "<1%", "1%", "<1%"]
+    assert got["nul"] == "n/a" and got["text"] == ""
+    assert got["mid"] == ["28%", "41%", "50%"]
