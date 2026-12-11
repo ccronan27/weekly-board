@@ -41,12 +41,37 @@ def test_out_starter_and_empty_slot_give_errors_with_the_right_fix_and_gain():
     out_err, empty_err = o["errors"]
     assert (out_err["kind"], out_err["slot"], out_err["player"]["id"], out_err["fix"]["id"], out_err["gain"]) == \
         ("out", "QB", "q1", "q2", 20.0)
+    assert out_err["shift"] == [] and empty_err["shift"] == []
     assert (empty_err["kind"], empty_err["slot"], empty_err["player"], empty_err["fix"]["id"], empty_err["gain"]) == \
         ("empty", "RB", None, "rb1", 12.0)
     assert [s["recommended"]["id"] for s in o["slots"]] == ["q2", "rb1", "w1", "k1"]
     assert [s["changed"] for s in o["slots"]] == [True, True, False, False]
     assert len(o["moves"]) == 2 and o["moves"][0]["in"]["id"] == "q2" and o["moves"][0]["out"]["id"] == "q1"
     assert o["moves"][0]["gain"] == 20.0
+
+
+def test_a_fix_that_shuffles_a_starter_names_the_bench_player_and_counts_each_gain_once():
+    # RB is out. The best lineup moves the FLEX RB to RB and fills FLEX from the bench with the WR.
+    # The fix is the bench WR (+9.0), not the FLEX RB who was already starting (+15.0)
+    slots = ["RB", "WR", "FLEX"]
+    players = [rec("rb1", "RB", 11.0, slot="START", eligible=False, flags=["OUT"]), rec("w1", "WR", 10.0, slot="START"),
+               rec("rb2", "RB", 15.0, slot="START"), rec("w2", "WR", 9.0), rec("w3", "WR", 3.0)]
+    o = bd.opponent_summary("Rival", 14, slots, ["rb1", "w1", "rb2"], players)
+    assert [s["recommended"]["id"] for s in o["slots"]] == ["rb2", "w1", "w2"]
+    (e,) = o["errors"]
+    assert (e["kind"], e["slot"], e["fix"]["id"], e["gain"]) == ("out", "RB", "w2", 9.0)
+    assert [(x["player"]["id"], x["slot"]) for x in e["shift"]] == [("rb2", "RB")]
+    assert o["better"] == [] and o["gain"] == 9.0
+    assert sum(x["gain"] for x in o["errors"]) + sum(m["gain"] for m in o["better"]) == o["gain"]
+
+
+def test_better_lists_only_what_is_left_after_the_mistakes():
+    players = [rec("q1", "QB", 18.0, slot="START", eligible=False, flags=["OUT"]), rec("q2", "QB", 20.0),
+               rec("rb1", "RB", 12.0), rec("rb2", "RB", 5.0, slot="START"), rec("w1", "WR", 9.0, slot="START"),
+               rec("k1", "K", 8.0, slot="START")]
+    o = bd.opponent_summary("Rival", 14, SLOTS, ["q1", "rb2", "w1", "k1"], players)
+    assert [(m["in"]["id"], m["out"]["id"], m["slot"], m["gain"]) for m in o["better"]] == [("rb1", "rb2", "RB", 7.0)]
+    assert sum(x["gain"] for x in o["errors"]) + sum(m["gain"] for m in o["better"]) == o["gain"] == 27.0
 
 
 def test_locked_out_starter_is_an_error_with_no_fix_and_locked_bench_cannot_come_in():
@@ -114,6 +139,37 @@ def test_espn_opponent_is_the_other_side_of_your_schedule_row_either_way():
     assert bd.find_opponent(ESPN, 14, None, None, 14) is None
 
 
+# ---- opponent_block: any failure in the opponent path gives None and a log line, never a failed build
+
+def _sleeper_week(starters):
+    norm = {"teams": [{"rosterId": 1, "teamName": "Mine", "isMine": True, "starters": ["w1"]},
+                      {"rosterId": 2, "teamName": "Rival", "isMine": False, "starters": starters}],
+            "matchups": {"14": [{"rosterId": 1, "matchupId": 4}, {"rosterId": 2, "matchupId": 4}]}}
+    recs = {"Rival": [rec("q1", "QB", 18.0, slot="START"), rec("w2", "WR", 9.0, slot="START"),
+                      rec("k1", "K", 8.0, slot="START"), rec("rb1", "RB", 12.0, slot="START")]}
+    return norm, recs
+
+
+def test_opponent_block_builds_the_summary_for_a_sleeper_game():
+    norm, recs = _sleeper_week(["q1", "rb1", "w2", "k1"])
+    o = bd.opponent_block(SLEEPER, 14, norm, None, 14, SLOTS, recs)
+    assert o["name"] == "Rival" and o["currentPoints"] == 47.0 and o["errors"] == []
+
+
+def test_opponent_starter_with_no_record_gives_none_not_a_crash(capsys):
+    norm, recs = _sleeper_week(["q1", "ghost", "w2", "k1"])   # a starter id that has no player record
+    with pytest.raises(KeyError):
+        bd.opponent_summary("Rival", 14, SLOTS, bd._sleeper_current(SLOTS, ["q1", "ghost", "w2", "k1"]), recs["Rival"])
+    assert bd.opponent_block(SLEEPER, 14, norm, None, 14, SLOTS, recs) is None
+    assert "opponent skipped, KeyError" in capsys.readouterr().err
+
+
+def test_opponent_block_survives_a_malformed_schedule(capsys):
+    rosters = {"teams": [{"teamId": 14, "name": "Mine"}], "schedule": [{"week": 14}]}   # row with no team ids
+    assert bd.opponent_block(ESPN, 14, None, rosters, 14, SLOTS, {}) is None
+    assert "opponent skipped" in capsys.readouterr().err
+
+
 # ---- real cached data (week 14)
 
 @pytest.fixture(scope="module")
@@ -140,7 +196,7 @@ def test_espn_opponent_is_found_and_every_league_carries_the_key(built_w14):
     assert res["leagues"]["fantasizing"]["opponent"]["name"] == "QWOP"
     for k, o in res["leagues"].items():
         assert "opponent" in o, k
-        assert set(o["opponent"]) >= {"name", "week", "currentPoints", "bestPoints", "gain", "slots", "moves", "errors", "bench"}, k
+        assert set(o["opponent"]) >= {"name", "week", "currentPoints", "bestPoints", "gain", "slots", "moves", "errors", "better", "bench"}, k
 
 
 @needs_raw
@@ -167,3 +223,15 @@ def test_trade_file_and_your_lineup_are_identical_with_and_without_the_opponent(
         off = json.loads((out_off / f"{k}.json").read_text())
         for field in ("lineup", "roster", "standings", "waivers"):
             assert on[field] == off[field], (k, field)
+
+
+@needs_raw
+def test_build_publishes_every_league_when_the_opponent_path_fails(tmp_path, monkeypatch, capsys):
+    def boom(*a, **k):
+        raise KeyError("ghost")
+    monkeypatch.setattr(bd, "opponent_summary", boom)
+    res = bd.build(SEASON, WEEK, out_dir=tmp_path / "out", save_idmap=False, now=NOW, recommended_root=tmp_path / "rec")
+    assert set(res["leagues"]) == {"hwh", "chicago-dynasty", "fantasizing"}
+    assert all(o["opponent"] is None for o in res["leagues"].values())
+    assert all(json.loads((tmp_path / "out" / f"{k}.json").read_text())["opponent"] is None for k in res["leagues"])
+    assert capsys.readouterr().err.count("opponent skipped, KeyError") == 3

@@ -1570,14 +1570,18 @@ function opponentMistake(e) {
   return "Starting " + e.player.name + ", who is " + missWord(e.player) + ".";
 }
 // The fix line under a mistake
+// "Best fix: move Sam Bell to RB and start Tre Tucker, +7.1" when a starter changes slots on the way
 function opponentFix(e) {
   if (!e.fix) return "No eligible fix left.";
-  return "Best fix: start " + e.fix.name + (isNum(e.gain) ? ", " + signed(e.gain) : "");
+  const moves = (e.shift || []).map(function (x) { return "move " + x.player.name + " to " + x.slot; });
+  return "Best fix: " + moves.concat(["start " + e.fix.name]).join(" and ") + (isNum(e.gain) ? ", " + signed(e.gain) : "");
 }
-// Moves worth a line: at least BETTER_GAIN, and not in a slot that already has a mistake
+// Moves worth a line: at least BETTER_GAIN. The build's better list is what is left once the mistakes are fixed.
+// Builds without it fall back to all moves, minus the slots that already have a mistake.
 function opponentBetter(opp) {
   const hit = new Set((opp.errors || []).map(function (e) { return e.slot; }));
-  return (opp.moves || []).filter(function (m) { return isNum(m.gain) && m.gain >= BETTER_GAIN && !hit.has(m.slot); });
+  const list = opp.better || (opp.moves || []).filter(function (m) { return !hit.has(m.slot); });
+  return list.filter(function (m) { return isNum(m.gain) && m.gain >= BETTER_GAIN; });
 }
 // The note under a changed slot: "Better: Sam Bell, 12.0"
 function opponentBetterText(s) { return "Better: " + s.recommended.name + ", " + num(s.recommended.points); }

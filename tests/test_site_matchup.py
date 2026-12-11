@@ -227,3 +227,28 @@ def test_matchup_css_sits_before_standings_and_uses_no_flag_color():
     assert CSS.index("Matchup: their side this week") < CSS.index("Standings and Shotguns")
     block = CSS[CSS.index("Matchup: their side this week"):CSS.index("Standings and Shotguns")]
     assert "--flag" not in block and "has-moves" not in block
+
+
+@needs_node
+def test_better_options_prefer_the_builds_list_left_after_the_mistakes():
+    got = _node(OPP + """
+const withBetter = Object.assign({}, opp, {better: [
+  {in: {name: "Ladd McConkey"}, out: {name: "Tre Tucker"}, slot: "WR", gain: 3.9},
+  {in: {name: "Pat Freiermuth"}, out: null, slot: "FLEX", gain: 7.1},
+  {in: {name: "Sam Roush"}, out: {name: "Juwan Johnson"}, slot: "TE", gain: 1.5},
+]});
+console.log(JSON.stringify(opponentBetter(withBetter).map(m => m.slot + ":" + m.gain)));""")
+    # the build already took the mistakes out of this list, so FLEX stays even though a FLEX mistake exists
+    assert got == ["WR:3.9", "FLEX:7.1"]
+
+
+@needs_node
+def test_fix_line_names_the_starter_who_changes_slots():
+    got = _node(OPP + """
+console.log(JSON.stringify([
+  opponentFix({fix: {name: "Pat Freiermuth"}, gain: 7.1, shift: [{player: {name: "Rhamondre Stevenson"}, slot: "RB"}]}),
+  opponentFix({fix: {name: "Tee Higgins"}, gain: 14.1, shift: []}),
+  opponentFix({fix: {name: "Tee Higgins"}, gain: 14.1}),
+]));""")
+    assert got == ["Best fix: move Rhamondre Stevenson to RB and start Pat Freiermuth, +7.1",
+                   "Best fix: start Tee Higgins, +14.1", "Best fix: start Tee Higgins, +14.1"]

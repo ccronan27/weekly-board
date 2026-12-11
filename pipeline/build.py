@@ -444,18 +444,7 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
         else:
             app_name, app_url = "Sleeper", f"https://sleeper.com/leagues/{lc['id']}/team"
         # ---- this week's opponent, judged by the same rules as your lineup. Read-only on the shared records
-        opp = None
-        opp_name = find_opponent(lc, week, entry[2] if len(entry) > 2 else None, rosters, cfg["espnTeamId"])
-        if opp_name is not None and team_recs.get(opp_name):
-            if lc["platform"] == "espn":
-                opp_cur = _espn_current(slots, team_recs[opp_name])
-            else:
-                opp_starters = next(t["starters"] for t in entry[2]["teams"] if t["teamName"] == opp_name)
-                opp_cur = _sleeper_current(slots, opp_starters)
-            opp = opponent_summary(opp_name, week, slots, opp_cur, team_recs[opp_name])
-            if opp["bestPoints"] < opp["currentPoints"]:
-                print(f"[build] {lc['key']}: opponent {opp_name!r} best lineup {opp['bestPoints']} below current {opp['currentPoints']}",
-                      file=sys.stderr)
+        opp = opponent_block(lc, week, entry[2] if len(entry) > 2 else None, rosters, cfg["espnTeamId"], slots, team_recs)
         out = {
             "generatedAt": generated, "season": season, "week": week,
             "league": {"key": lc["key"], "name": lg.name, "shortName": lc.get("shortName"), "platform": lg.platform, "teamName": team_name,
@@ -726,16 +715,31 @@ def opponent_summary(name: str, week: int, slots: list[str], cur: list, players:
     def brief(pid):
         return None if pid is None else _brief_of(by_id[pid])
 
+    starters = {c for c in cur if c}
     errors = []
+    after_fixes = list(cur)   # their lineup with only the mistakes fixed, the base for the other better options
     for i, s in enumerate(slots):
         c = cur[i]
         if c is not None and by_id[c]["eligible"]:
             continue
-        # a locked starter who is out keeps the slot (rec[i] == c), so there is no fix
-        fix = rec[i] if rec[i] is not None and rec[i] != c else None
+        # The best lineup can fill this slot by moving a starter over (a FLEX RB to RB) and filling that starter's
+        # slot in turn. Follow the shuffle to the bench player who comes in: that player is the fix and the gain.
+        # A locked starter who is out keeps the slot (rec[i] == c), so there is no fix.
+        chain, k = [i], i
+        while rec[k] is not None and rec[k] != cur[k] and rec[k] in starters:
+            k = cur.index(rec[k])
+            if k in chain:
+                break
+            chain.append(k)
+        fix = rec[k] if rec[k] is not None and rec[k] != cur[k] and rec[k] not in starters else None
+        if fix is not None:
+            for j in chain:
+                after_fixes[j] = rec[j]
         errors.append({"kind": "empty" if c is None else "out", "slot": s, "player": brief(c), "fix": brief(fix),
-                       "gain": round(pts.get(fix, 0.0), 1) if fix is not None else 0.0})
-    starters = {c for c in cur if c}
+                       "gain": round(pts.get(fix, 0.0), 1) if fix is not None else 0.0,
+                       # starters who change slots on the way, so "start a TE" reads right for an RB slot
+                       "shift": [{"player": brief(rec[j]), "slot": slots[j]} for j in chain[:-1]] if fix is not None else []})
+    better = lineup.moves(slots, after_fixes, rec, pts, ev["pos_of"])
     bench = sorted((p for p in by_id.values() if p["id"] not in starters),
                    key=lambda p: (not p["eligible"], -(p["points"] or 0.0), p["name"]))
     return {"name": name, "week": week, "currentPoints": ev["cur_total"], "bestPoints": ev["rec_total"],
@@ -744,7 +748,33 @@ def opponent_summary(name: str, week: int, slots: list[str], cur: list, players:
                       for i in range(len(slots))],
             "moves": [{"in": brief(m["in"]), "out": brief(m["out"]), "slot": m["slot"], "gain": m["gain"]} for m in ev["moves"]],
             "errors": errors,
+            # moves left once the mistakes are fixed, so a gain is never counted under both
+            "better": [{"in": brief(m["in"]), "out": brief(m["out"]), "slot": m["slot"], "gain": m["gain"]} for m in better],
             "bench": [brief(p["id"]) for p in bench]}
+
+
+def opponent_block(lc: dict, week: int, norm: dict | None, rosters: dict | None, espn_team_id, slots: list[str],
+                   team_recs: dict) -> dict | None:
+    """league.opponent for the build, or None when there is no game this week. The Matchup view is extra, so any
+    failure here (a starter id with no record, a schedule row of an odd shape) logs a line and gives None. It never
+    stops the build."""
+    try:
+        opp_name = find_opponent(lc, week, norm, rosters, espn_team_id)
+        if opp_name is None or not team_recs.get(opp_name):
+            return None
+        if lc["platform"] == "espn":
+            opp_cur = _espn_current(slots, team_recs[opp_name])
+        else:
+            opp_starters = next(t["starters"] for t in norm["teams"] if t["teamName"] == opp_name)
+            opp_cur = _sleeper_current(slots, opp_starters)
+        opp = opponent_summary(opp_name, week, slots, opp_cur, team_recs[opp_name])
+    except Exception as e:   # noqa: BLE001 - see the docstring
+        print(f"[build] {lc['key']}: opponent skipped, {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+    if opp["bestPoints"] < opp["currentPoints"]:
+        print(f"[build] {lc['key']}: opponent {opp_name!r} best lineup {opp['bestPoints']} below current {opp['currentPoints']}",
+              file=sys.stderr)
+    return opp
 
 
 def find_opponent(lc: dict, week: int, norm: dict | None, rosters: dict | None, espn_team_id) -> str | None:
