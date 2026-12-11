@@ -1561,11 +1561,10 @@ function opponentBetter(opp) {
 // The note under a changed slot: "Better: Sam Bell, 12.0"
 function opponentBetterText(s) { return "Better: " + s.recommended.name + ", " + num(s.recommended.points); }
 
-// One slot of their lineup. A changed slot gets the note under it, the same way Lineup shows a close call.
+// One slot of their lineup. A changed slot gets the better option as its opts.close line, like a close call on Lineup.
 function oppSlot(s) {
   const wrap = el("div", "slot" + (s.changed ? " changed" : ""));
-  wrap.appendChild(playerRow(s.current, { chip: s.slot, detail: true }));
-  if (s.changed && s.recommended) wrap.appendChild(el("div", "close", opponentBetterText(s)));
+  wrap.appendChild(playerRow(s.current, { chip: s.slot, detail: true, close: s.changed && s.recommended ? opponentBetterText(s) : "" }));
   return wrap;
 }
 // Their bench: playable first, the rest folded away, as on the Lineup view
@@ -1605,8 +1604,8 @@ function renderMatchup(league, meta) {
   const better = opponentBetter(opp);
   secMistakes.appendChild(el("h2", null, "Their mistakes"));
   errors.forEach(function (e) {
-    const box = el("div", "alert");
-    box.appendChild(el("div", null, opponentMistake(e)));
+    const box = el("div", "alert injury");
+    box.appendChild(el("div", "lead", opponentMistake(e)));
     box.appendChild(el("div", "line", opponentFix(e)));
     secMistakes.appendChild(box);
   });
@@ -1626,7 +1625,10 @@ function renderMatchup(league, meta) {
   secBench.appendChild(el("h2", null, "Their bench"));
   secBench.appendChild(oppBenchCard(opp.bench || []));
 
-  return columns([secSum, secMistakes], [secLineup, secBench]);
+  return withHow(columns([secSum, secMistakes], [secLineup, secBench]), [
+    "Their lineup is the one the league shows. The best possible is the best legal lineup from the same roster and projections, the way your own Lineup view works.",
+    "Mistakes are clear ones only: a starter who is out, on bye or on IR, or a slot with nobody in it. Better options are moves worth at least 2.0 points.",
+  ]);
 }
 
 // ---------------------------------------------------------------- views and routing (docs/STATES.md)

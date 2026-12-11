@@ -25,7 +25,10 @@ class FakeNode {
   setAttribute(k, v) { this.attrs[k] = v; }
   addEventListener() {}
 }
-globalThis.document = { createElement(tag) { return new FakeNode(tag); } };
+globalThis.document = {
+  createElement(tag) { return new FakeNode(tag); },
+  createTextNode(t) { const n = new FakeNode("#text"); n.textContent = t; return n; },
+};
 function texts(n) { return [n.textContent].concat(n.children.map(texts)).flat().filter(Boolean); }
 function classes(n) { return [n.className].concat(n.children.map(classes)).flat(); }
 """
@@ -187,6 +190,7 @@ console.log(JSON.stringify({text: t, classes: c}));""")
     assert "No clear mistakes." not in t
     # Flag yellow is the to-do color. This view never uses the moves card, so it cannot show it.
     assert "has-moves" not in got["classes"] and "moves" not in got["classes"].split()
+    assert "alert injury" in got["classes"]   # the Lineup injury box, with the bad edge
 
 
 @needs_node
