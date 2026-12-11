@@ -465,7 +465,7 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
             app_name, app_url = "Sleeper", f"https://sleeper.com/leagues/{lc['id']}/team"
         out = {
             "generatedAt": generated, "season": season, "week": week,
-            "league": {"key": lc["key"], "name": lg.name, "platform": lg.platform, "teamName": team_name,
+            "league": {"key": lc["key"], "name": lg.name, "shortName": lc.get("shortName"), "platform": lg.platform, "teamName": team_name,
                        "appName": app_name, "appUrl": app_url},
             "sources": {k: sources[k] for k in src_used if k in sources},
             "lineup": {
