@@ -218,3 +218,70 @@ console.log(JSON.stringify({
 def test_axis_is_fixed_zero_to_forty():
     got = _node("""console.log(JSON.stringify([axisPct(0), axisPct(20), axisPct(40), axisPct(55), axisPct(-3), axisPct(undefined)]));""")
     assert got == [0, 50, 100, 100, 0, 0]
+
+
+@needs_node
+def test_short_stamps_keep_weekday_time_and_ampm_on_one_line():
+    got = _node("""console.log(JSON.stringify({t: shortWhen("2026-11-22T18:00:00Z"), none: shortWhen(undefined)}));""")
+    assert got["t"] == "Sun 12:00 PM", "no-break spaces, so the stamp never splits"
+    assert " " not in got["t"] and " " not in got["t"]
+    assert got["none"] == ""
+
+
+# A small DOM stand-in, enough for playerRow and slotGroup to build their trees in node.
+DOM_STUB = """
+global.document = {
+  createTextNode: function (t) { return { nodeType: 3, textContent: t }; },
+  createElement: function (tag) {
+    return { tagName: tag, className: "", textContent: "", title: "", children: [], attrs: {}, style: {},
+      appendChild: function (c) { this.children.push(c); return c; },
+      append: function () { Array.prototype.forEach.call(arguments, function (c) { this.children.push(c); }, this); },
+      setAttribute: function (k, v) { this.attrs[k] = v; },
+      addEventListener: function () {} };
+  }
+};
+function rowOf(w) { return w.className === "pwrap" ? w.children[0] : w; }
+const RJ = {name: "RJ Harvey", pos: "RB", team: "DEN", flags: ["QUESTIONABLE"], points: 9.4, floor: 6.1, ceiling: 13.2,
+  eligible: true, game: {opp: "LV", home: true, kickoff: "2026-11-22T18:00:00Z"}};
+const TUCKER = {name: "Tre Tucker", pos: "WR", team: "LV", points: 8.2, floor: 4, ceiling: 11, eligible: true,
+  game: {opp: "DEN", home: false, kickoff: "2026-11-22T18:00:00Z"}};
+"""
+
+
+@needs_node
+def test_close_call_sits_in_the_body_column_not_the_numbers():
+    got = _node(DOM_STUB + """
+const row = rowOf(playerRow(RJ, {chip: "RB", rowCls: "rec", detail: true, close: "Close call. Next best Tre Tucker, 1.2 behind."}));
+const body = row.children[1], nums = row.children[2], top = body.children[0];
+const kinds = top.children.map(function (c) { return c.nodeType === 3 ? "joiner:" + (c.textContent === "\\u2060") : c.className; });
+const plain = rowOf(playerRow(RJ, {chip: "RB", detail: true}));
+console.log(JSON.stringify({
+  bodyClose: body.children.filter(function (c) { return c.className === "close"; }).map(function (c) { return c.textContent; }),
+  numsClose: nums.children.some(function (c) { return c.className === "close"; }),
+  kinds: kinds,
+  plainClose: plain.children[1].children.some(function (c) { return c.className === "close"; }),
+}));""")
+    assert got["bodyClose"] == ["Close call. Next best Tre Tucker, 1.2 behind."]
+    assert got["numsClose"] is False
+    kinds = got["kinds"]
+    assert kinds[0] == "name" and kinds[-1] == "caret" and len(kinds) >= 3
+    for i in range(1, len(kinds)):
+        if not kinds[i].startswith("joiner"):
+            assert kinds[i - 1] == "joiner:true", "a badge or the caret never starts a line alone"
+    extras = [k for k in kinds[1:] if not k.startswith("joiner")]
+    assert kinds.count("joiner:true") == len(extras), "every badge and the caret has a word joiner before it"
+    assert got["plainClose"] is False
+
+
+@needs_node
+def test_changed_slot_puts_the_close_call_on_the_recommended_row():
+    got = _node(DOM_STUB + """
+const wrap = slotGroup({slot: "WR", changed: true, current: TUCKER, recommended: RJ, nextBest: {name: "Tre Tucker", points: 8.2}});
+const cur = rowOf(wrap.children[0]), rec = rowOf(wrap.children[1]);
+console.log(JSON.stringify({
+  rows: wrap.children.length,
+  wrapCloseDirect: wrap.children.some(function (c) { return c.className === "close"; }),
+  curClose: cur.children[1].children.some(function (c) { return c.className === "close"; }),
+  recClose: rec.children[1].children.filter(function (c) { return c.className === "close"; }).length,
+}));""")
+    assert got == {"rows": 2, "wrapCloseDirect": False, "curClose": False, "recClose": 1}

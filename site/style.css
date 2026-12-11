@@ -162,7 +162,7 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 .gainline{font-size:.8rem;font-weight:700;color:var(--good)}
 .extra{font-size:.78rem;line-height:1.3;color:var(--good)}
 .extra.muted-extra{color:var(--muted)}
-.close{margin:-2px 0 0 56px;padding-bottom:6px;font-size:.78rem;line-height:1.3;color:var(--muted)}
+.close{margin-top:2px;font-size:.78rem;line-height:1.3;color:var(--muted)}
 
 /* Slot chips: a solid block per slot, like the color code on a call sheet. Bench chips are outlined. */
 .chip{display:inline-flex;align-items:center;justify-content:center;width:46px;height:26px;border-radius:4px;font-family:var(--display);font-size:.95rem;font-weight:800;letter-spacing:.03em;white-space:nowrap;line-height:1}
