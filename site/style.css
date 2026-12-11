@@ -228,6 +228,10 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 @media (max-width:999px){#builder{padding-bottom:64px}}
 @media (min-width:1000px){.tbar{display:none}}
 
+/* ---------------------------------------------------------------- Matchup: their side this week
+   Their score and the mistakes box. Mistake boxes reuse div.alert, so they carry the bad edge. Flag yellow is not used here. */
+.opp-say{margin:10px 0 4px;font-weight:600;line-height:1.35}
+
 /* ---------------------------------------------------------------- Standings and Shotguns */
 .tablecard{padding:4px 12px;overflow-x:auto}
 .standings{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
