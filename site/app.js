@@ -1002,7 +1002,7 @@ function myStanding(standings) {
   if (!standings || !standings.teams) return null;
   return standings.teams.filter(function (t) { return t.isMine; })[0] || null;
 }
-// "100% playoffs", "under 1% playoffs", "38% playoffs". 100 and 0 are settled only with the berth status
+// "100% playoffs", "over 99.9% playoffs", "38.4% playoffs". 100 and 0 show as such only with the berth status
 function playoffText(x, clinch) {
   if (!isNum(x)) return null;
   return pct(x, playoffSettled(x, clinch)) + " playoffs";
@@ -1593,13 +1593,8 @@ function opponentBetter(opp) {
 }
 // The note under a changed slot: "Better: Sam Bell, 12.0"
 function opponentBetterText(s) { return "Better: " + s.recommended.name + ", " + num(s.recommended.points); }
-// One better option, in the third person: "They could start Justin Herbert over Matthew Stafford at QB, +2.2".
-// A move that shifts other starters first reads like the fix line: "They could move X to RB and start Y, +7.1".
+// One better option, in the third person: "They could start Justin Herbert over Matthew Stafford at QB, +2.2"
 function opponentMoveLine(m) {
-  if (m.shift && m.shift.length) {
-    const moves = m.shift.map(function (x) { return "move " + x.player.name + " to " + x.slot; });
-    return "They could " + moves.concat(["start " + m.in.name]).join(" and ") + ", " + signed(m.gain);
-  }
   if (m.in && m.out) return "They could start " + m.in.name + " over " + m.out.name + " at " + m.slot + ", " + signed(m.gain);
   if (m.in) return "They could start " + m.in.name + " at " + m.slot + ", " + signed(m.gain);
   return "They could remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);

@@ -231,8 +231,6 @@ def test_matchup_better_only_has_its_own_heading_and_third_person_lines():
 const b = Object.assign({}, opp, {errors: [], better: [
   {in: {name: "Justin Herbert"}, out: {name: "Matthew Stafford"}, slot: "QB", gain: 2.2},
   {in: {name: "Sam Bell"}, out: null, slot: "FLEX", gain: 3.0},
-  {in: {name: "Tee Higgins"}, out: null, slot: "WR", gain: 4.0,
-   shift: [{player: {name: "Rhamondre Stevenson"}, slot: "RB"}]},
 ]});
 const out = renderMatchup({league: {key: "x"}, opponent: b}, {});
 console.log(JSON.stringify({text: texts(out), heads: heads(out)}));""")
@@ -240,7 +238,6 @@ console.log(JSON.stringify({text: texts(out), heads: heads(out)}));""")
     t = got["text"]
     assert "They could start Justin Herbert over Matthew Stafford at QB, +2.2" in t
     assert "They could start Sam Bell at FLEX, +3.0" in t
-    assert "They could move Rhamondre Stevenson to RB and start Tee Higgins, +4.0" in t
     assert "Their mistakes" not in t and "No clear mistakes." not in t
     assert "Better options" not in t, "the small label is gone, the heading says it"
     assert not any(x.startswith("Start ") for x in t)
