@@ -188,6 +188,8 @@ div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 .track .tick{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;border-radius:2px;background:var(--text)}
 .fold>summary{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:20px 0 8px;cursor:pointer}
 .fold.outs>summary{font-family:inherit;font-size:.92rem;font-weight:600;color:var(--muted);margin:10px 0 6px}
+.fold.how>summary{font-family:inherit;font-size:.92rem;font-weight:600;color:var(--muted);margin:20px 0 6px}
+.fold.how p{font-size:.875rem;line-height:1.45;color:var(--muted);max-width:62ch;margin:0 0 8px}
 
 /* Hover only where a pointer can hover, so a tap on a phone never leaves a stuck highlight */
 @media (hover:hover){
