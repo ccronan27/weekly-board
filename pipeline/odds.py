@@ -156,6 +156,72 @@ def clinch_status(teams: list[str], records: dict, schedule: list[tuple[int, str
     return out
 
 
+def bye_status(teams: list[str], records: dict, schedule: list[tuple[int, str, str]], division: dict | None,
+               n_div: int | None, byes: int, playoff: dict | None = None) -> dict:
+    """Certain first round bye outcomes, from the arithmetic alone (no simulation). name -> "clinched", "eliminated" or None.
+
+    floor and ceil are as in clinch_status. Seeding as in seed_order: with divisions, each division winner takes a seed
+    first, then the rest by record and points for. The top `byes` seeds get byes. Points tiebreaks are ignored and T
+    loses every tie. playoff is the clinch_status result (optional). A team eliminated from the playoffs is always
+    eliminated from a bye, since byes <= playoff teams, and a bye is never clinched unless the playoff berth is.
+    n_div None means the divisions are unknown, so every team is None. n_div 0 is no divisions.
+
+    Eliminated:
+    - No divisions: A >= byes, where A counts the other teams with floor > ceil[T]. Each of them finishes with more
+      wins than T, so each is ahead of T in seed order. T is at seed A + 1 or lower, past the byes.
+    - Divisions, T's division known: T cannot win its division when a mate has floor > ceil[T]. Then T is not a division
+      winner, so every division winner (n_div of them, one per division) is seeded ahead of it. T has no bye when
+      byes <= n_div. A also works in this branch: every team counted in A has more wins than T, and T is not a winner,
+      so all of them are ahead of T in seed order, and A >= byes rules out a bye. The n_div winners assume every
+      division has at least one team.
+    - T's division unknown (None or missing): no division rule. Never eliminated by this rule.
+
+    Clinched:
+    - No divisions: C < byes, where C counts the other teams with ceil >= floor[T]. Any team ahead of T, or tied with
+      it (T loses ties), has ceil >= floor[T], so it is in C. So T's seed is at most C + 1, which is inside the byes.
+    - Divisions, all memberships known: T certainly wins its division when no mate has ceil >= floor[T]. Then only
+      winners of other divisions can sit ahead of it (a non-winner never does). Let W be the number of other divisions
+      with a member that has ceil >= floor[T]. T has a bye when W < byes. With any membership unknown, never clinched.
+    """
+    if n_div is None:
+        return {n: None for n in teams}
+    left = {n: 0 for n in teams}
+    for _, a, b in schedule:
+        for n in (a, b):
+            if n in left:
+                left[n] += 1
+    floor = {n: records[n]["wins"] + 0.5 * records[n]["ties"] for n in teams}
+    ceil = {n: floor[n] + left[n] for n in teams}
+    division = division or {}
+    member = {n: division.get(n) for n in teams}
+    all_known = n_div > 0 and all(member[n] is not None for n in teams)
+    out = {}
+    for t in teams:
+        others = [n for n in teams if n != t]
+        if playoff is not None and playoff.get(t) == "eliminated":
+            out[t] = "eliminated"
+            continue
+        ahead = sum(1 for n in others if floor[n] > ceil[t])
+        status = None
+        if n_div == 0:
+            if ahead >= byes:
+                status = "eliminated"
+            elif sum(1 for n in others if ceil[n] >= floor[t]) < byes:
+                status = "clinched"
+        elif member[t] is not None:
+            mate_ahead = any(member[n] == member[t] and floor[n] > ceil[t] for n in others)
+            if mate_ahead and (byes <= n_div or ahead >= byes):
+                status = "eliminated"
+            elif all_known and not any(member[n] == member[t] and ceil[n] >= floor[t] for n in others):
+                rivals = {member[n] for n in others if member[n] != member[t] and ceil[n] >= floor[t]}
+                if len(rivals) < byes:
+                    status = "clinched"
+        if status == "clinched" and playoff is not None and playoff.get(t) != "clinched":
+            status = None   # sanity guard: a bye is only clinched inside a clinched playoff berth
+        out[t] = status
+    return out
+
+
 def playoff_byes(playoff_teams: int) -> int:
     """First round byes: enough to make the second round a power of two (6 teams -> 2 byes)."""
     if playoff_teams < 2:

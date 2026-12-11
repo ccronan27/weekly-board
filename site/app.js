@@ -1338,6 +1338,11 @@ function myClinch(standings) {
 function playoffSettled(x, clinch) {
   return (x >= 100 && clinch === "clinched") || (x <= 0 && clinch === "eliminated");
 }
+// A bye is settled when the build proves it (byeStatus), or when the team is out of the playoffs, which means no bye.
+// Old builds have no byeStatus key, so only the playoff rule applies there.
+function byeSettled(r) {
+  return r.byeStatus === "clinched" || r.byeStatus === "eliminated" || r.clinch === "eliminated";
+}
 // Playoff column and summary: the berth status when the build has one, else the odds. compact is for the table
 function playoffStat(r, compact) {
   if (r.clinch === "clinched") return "Clinched";
@@ -1382,7 +1387,8 @@ function renderStandings(league, meta) {
   const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const hasByes = st.byes > 0;   // a league with no playoff byes shows no Bye number or column
-  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? playoffStat(me) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct, me.clinch === "eliminated") : "n/a"]] : []).forEach(function (x) {
+  // compact: the summary boxes are narrow on a phone, so ">99.9%" and "<0.01%" rather than the long words
+  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? playoffStat(me, true) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct, byeSettled(me), true) : "n/a"]] : []).forEach(function (x) {
     sm.appendChild(statBox(x[0], x[1]));
   });
   head.appendChild(sm);
@@ -1441,7 +1447,7 @@ function renderStandings(league, meta) {
     tr.appendChild(el("td", "num", record(r)));
     tr.appendChild(el("td", "num pf", r.pointsFor.toFixed(1)));
     tr.appendChild(el("td", "num strong", playoffStat(r, true)));
-    if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct, r.clinch === "eliminated", true)));
+    if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct, byeSettled(r), true)));
     tb.appendChild(tr);
   });
   t.appendChild(tb);

@@ -223,3 +223,130 @@ def test_odds_keep_two_decimals_so_near_certain_is_not_rounded_to_100():
     r = odds.simulate(["A", "B"], records, [(11, "A", "B")], {(11, "A"): 215, (11, "B"): 100}, 25, 1, focus="A")
     assert 99.95 <= r["A"]["playoffPct"] < 100 and 0 < r["B"]["playoffPct"] <= 0.05
     assert r["A"]["playoffPct"] + r["B"]["playoffPct"] == pytest.approx(100.0)
+
+
+# ---------------------------------------------------------------- first round byes (arithmetic, no sims)
+def test_bye_no_divisions_eliminated_and_clinched_with_zero_games_left():
+    # 2 byes. D is behind A, B and C (3 >= 2), so it is out. C is behind A and B (2 >= 2), so it is out. B has only
+    # A able to finish ahead (1 < 2), so it is clinched. A can be caught by nobody.
+    teams = ["A", "B", "C", "D"]
+    records = {"A": rec(6, 0, 0), "B": rec(5, 1, 0), "C": rec(4, 2, 0), "D": rec(1, 5, 0)}
+    got = odds.bye_status(teams, records, [], None, 0, 2)
+    assert got == {"A": "clinched", "B": "clinched", "C": "eliminated", "D": "eliminated"}
+
+
+def test_bye_no_divisions_neither_way_when_games_are_left():
+    # A and D play one more game. A ceil 4, D ceil 3. B and D tie at 3 with nobody ahead, so B and D are not
+    # eliminated, and each is not clinched because two others can still reach its record (T loses ties).
+    teams = ["A", "B", "C", "D"]
+    records = {"A": rec(3, 1, 0), "B": rec(3, 1, 0), "C": rec(2, 2, 0), "D": rec(2, 2, 0)}
+    got = odds.bye_status(teams, records, [(5, "A", "D")], None, 0, 2)
+    assert got == {"A": None, "B": None, "C": "eliminated", "D": None}
+
+
+def test_bye_ties_block_clinch_and_elimination():
+    # A and B are 3-0-1 (floor 3.5). With one bye, A is not clinched because B can tie it and win the tiebreak.
+    # C is 0-4 and behind both, so C is eliminated.
+    teams = ["A", "B", "C"]
+    records = {"A": rec(3, 0, 0, t=1), "B": rec(3, 0, 0, t=1), "C": rec(0, 4, 0)}
+    assert odds.bye_status(teams, records, [], None, 0, 1) == {"A": None, "B": None, "C": "eliminated"}
+
+
+def test_bye_a_tie_does_not_count_as_ahead_for_elimination():
+    # A floor 3, T ceil 3 (one game left). A tie is not "ahead", so T is not eliminated by A alone.
+    teams = ["A", "T"]
+    records = {"A": rec(3, 0, 0), "T": rec(2, 0, 0)}
+    got = odds.bye_status(teams, records, [(5, "T", "A")], None, 0, 1)
+    assert got["T"] is None
+
+
+def test_bye_divisions_known_winners_clinched_and_mates_eliminated():
+    # Two divisions, 2 byes. P (9-2) wins division 1 and no one can catch it, so it is clinched. R (7-4) wins
+    # division 2 and the only other division winner that can sit ahead is P (W = 1 < 2), so R is clinched.
+    # Q and S each have a division mate ahead of them and byes <= divisions, so neither can reach a bye.
+    teams = ["P", "Q", "R", "S"]
+    records = {"P": rec(9, 2, 0), "Q": rec(3, 8, 0), "R": rec(7, 4, 0), "S": rec(6, 5, 0)}
+    div = {"P": 1, "Q": 1, "R": 2, "S": 2}
+    assert odds.bye_status(teams, records, [], div, 2, 2) == {"P": "clinched", "Q": "eliminated", "R": "clinched", "S": "eliminated"}
+
+
+def test_bye_clinch_needs_fewer_rival_divisions_than_byes():
+    # Same as above but a third division has a team that can reach 9 wins. P's rivals are R's and U's divisions
+    # (W = 2), which is not below 2 byes, so P is not clinched. U and R now have a rival division too.
+    teams = ["P", "Q", "R", "S", "U", "V"]
+    records = {"P": rec(9, 2, 0), "Q": rec(3, 8, 0), "R": rec(9, 2, 0), "S": rec(5, 6, 0),
+               "U": rec(9, 2, 0), "V": rec(4, 7, 0)}
+    div = {"P": 1, "Q": 1, "R": 2, "S": 2, "U": 3, "V": 3}
+    got = odds.bye_status(teams, records, [], div, 3, 2)
+    assert got["P"] is None and got["R"] is None and got["U"] is None
+    assert got["Q"] == "eliminated" and got["S"] == "eliminated" and got["V"] == "eliminated"
+
+
+def test_bye_divisions_known_with_a_winner_far_ahead_clinched_when_w_below_byes():
+    # 3 divisions, 1 bye: P wins division 1 and only R (division 2) could sit ahead of it, W = 1 is not below 1.
+    teams = ["P", "Q", "R", "S", "U", "V"]
+    records = {"P": rec(9, 2, 0), "Q": rec(3, 8, 0), "R": rec(5, 6, 0), "S": rec(2, 9, 0), "U": rec(4, 7, 0), "V": rec(3, 8, 0)}
+    div = {"P": 1, "Q": 1, "R": 2, "S": 2, "U": 3, "V": 3}
+    got = odds.bye_status(teams, records, [], div, 3, 1)
+    assert got["P"] == "clinched"          # no other division can reach 9 wins: W = 0 < 1
+    assert got["Q"] == "eliminated"        # mate P is ahead, and byes 1 <= 3 divisions
+
+
+def test_bye_hwh_shape_is_eliminated():
+    # "Gay tier ball knowledge": 8-5, 2 divisions, 2 byes. Its mate M (10-3) is ahead, so it cannot win its
+    # division. With 2 division winners ahead of it, the bye is gone.
+    teams = ["M", "G", "X", "Y"]
+    records = {"M": rec(10, 3, 0), "G": rec(8, 5, 0), "X": rec(7, 6, 0), "Y": rec(6, 7, 0)}
+    div = {"M": 1, "G": 1, "X": 2, "Y": 2}
+    got = odds.bye_status(teams, records, [], div, 2, 2)
+    assert got["G"] == "eliminated"
+
+
+def test_bye_eliminated_by_ahead_count_when_byes_exceed_divisions():
+    # 2 divisions, 3 byes. G cannot win division 1 (mate M is ahead). M, X and Z are all ahead of G (3 >= 3), so G
+    # is seeded 4th or lower and gets no bye. With only M and X ahead (2 < 3) G is not eliminated.
+    teams = ["M", "G", "X", "Z", "Y", "W"]
+    records = {"M": rec(10, 3, 0), "G": rec(8, 5, 0), "X": rec(9, 4, 0), "Z": rec(9, 4, 0), "Y": rec(6, 7, 0), "W": rec(5, 8, 0)}
+    div = {"M": 1, "G": 1, "X": 2, "Z": 2, "Y": 2, "W": 2}
+    assert odds.bye_status(teams, records, [], div, 2, 3)["G"] == "eliminated"
+    records["Z"] = rec(7, 6, 0)
+    got = odds.bye_status(teams, records, [], div, 2, 3)
+    assert got["G"] is None
+
+
+def test_bye_unknown_membership_is_never_clinched_or_division_eliminated():
+    teams = ["P", "Q", "R", "S", "U", "V"]
+    records = {"P": rec(9, 2, 0), "Q": rec(3, 8, 0), "R": rec(7, 4, 0), "S": rec(6, 5, 0), "U": rec(5, 6, 0), "V": rec(4, 7, 0)}
+    div = {"P": 1, "Q": 1, "R": 2, "S": 2}          # U and V have no division
+    got = odds.bye_status(teams, records, [], div, 3, 2)
+    assert got["P"] is None and got["R"] is None   # P and R could be beaten by an unknown mate or rival
+    assert got["Q"] == "eliminated"                # Q's mate P is known to be in its division
+    # no division data at all: only the playoff result can settle a bye
+    assert odds.bye_status(teams, records, [], {}, 3, 2) == {t: None for t in teams}
+    assert odds.bye_status(teams, records, [], None, 3, 2) == {t: None for t in teams}
+
+
+def test_bye_unknown_division_count_gives_none_for_every_team():
+    teams = ["A", "B", "C"]
+    records = {"A": rec(9, 0, 0), "B": rec(1, 8, 0), "C": rec(0, 9, 0)}
+    assert odds.bye_status(teams, records, [], None, None, 1) == {"A": None, "B": None, "C": None}
+
+
+def test_bye_playoff_elimination_carries_over_and_guard_blocks_unclinched_bye():
+    teams = ["P", "Q", "R", "S"]
+    records = {"P": rec(9, 2, 0), "Q": rec(3, 8, 0), "R": rec(7, 4, 0), "S": rec(6, 5, 0)}
+    div = {"P": 1, "Q": 1, "R": 2, "S": 2}
+    # playoff says P is not in yet, so the division clinch for P must not stand
+    got = odds.bye_status(teams, records, [], div, 2, 2, playoff={"P": None, "Q": "eliminated", "R": "clinched", "S": "eliminated"})
+    assert got["P"] is None and got["R"] == "clinched" and got["Q"] == "eliminated"
+    # a team eliminated from the playoffs is eliminated from the bye even where the division rule has nothing
+    got = odds.bye_status(teams, records, [], None, 0, 2, playoff={"P": "clinched", "Q": "eliminated", "R": "clinched", "S": "eliminated"})
+    assert got["Q"] == "eliminated" and got["P"] == "clinched"
+
+
+def test_bye_playoff_clinch_check_is_a_sanity_guard_for_no_division_clinch():
+    # Without the playoff result, B is bye clinched (only A can be ahead). With the playoff result unclinched, it is None.
+    teams = ["A", "B", "C", "D"]
+    records = {"A": rec(6, 0, 0), "B": rec(5, 1, 0), "C": rec(4, 2, 0), "D": rec(1, 5, 0)}
+    got = odds.bye_status(teams, records, [], None, 0, 2, playoff={"A": "clinched", "B": None, "C": None, "D": "eliminated"})
+    assert got["B"] is None and got["A"] == "clinched"
