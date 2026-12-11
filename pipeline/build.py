@@ -221,7 +221,9 @@ def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, pl
              **(swing if w == week else {})}
             for w, a, b in sorted(schedule) if team_name in (a, b)]
     return {"teams": rows, "myGames": mine, "weeksLeft": sorted({g[0] for g in schedule}), "sd": sd, "sims": odds.SIMS,
-            "playoffTeams": n_playoff, "byes": byes, "divisions": n_div or 0}
+            # the count only where division membership is known (Sleeper). ESPN gives a count without members,
+            # which the clinch check uses, but seeds and odds there ignore divisions, so the page must not say otherwise
+            "playoffTeams": n_playoff, "byes": byes, "divisions": (n_div or 0) if any(v is not None for v in division.values()) else 0}
 
 
 def trade_picks(norm: dict, season: int, rosters_t: list) -> dict:

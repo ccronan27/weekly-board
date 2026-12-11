@@ -235,3 +235,20 @@ def test_build_publishes_every_league_when_the_opponent_path_fails(tmp_path, mon
     assert all(o["opponent"] is None for o in res["leagues"].values())
     assert all(json.loads((tmp_path / "out" / f"{k}.json").read_text())["opponent"] is None for k in res["leagues"])
     assert capsys.readouterr().err.count("opponent skipped, KeyError") == 3
+
+
+@needs_raw
+def test_espn_division_count_without_members_flags_only_sound_clinches(tmp_path):
+    """The live ESPN pull now carries a division count but no members. Seeds and odds ignore divisions there,
+    so standings.divisions stays 0 (the page would otherwise say division winners take the top seeds), the
+    seed order is unchanged, and nobody is marked eliminated."""
+    rosters = json.loads(ROSTERS_FILE.read_text())
+    base = bd.build(SEASON, WEEK, out_dir=tmp_path / "a", save_idmap=False, now=NOW, recommended_root=tmp_path / "ra")
+    rosters["settings"]["divisions"] = 2
+    path = tmp_path / "rosters.json"
+    path.write_text(json.dumps(rosters))
+    res = bd.build(SEASON, WEEK, out_dir=tmp_path / "b", rosters_path=path, save_idmap=False, now=NOW, recommended_root=tmp_path / "rb")
+    st, st0 = res["leagues"]["fantasizing"]["standings"], base["leagues"]["fantasizing"]["standings"]
+    assert st["divisions"] == 0
+    assert [t["name"] for t in st["teams"]] == [t["name"] for t in st0["teams"]]
+    assert all(t["clinch"] in (None, "clinched") for t in st["teams"])
