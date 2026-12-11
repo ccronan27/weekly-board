@@ -135,10 +135,10 @@ console.log(JSON.stringify({
     assert got["none"] == [{"text": "No eligible backup on your bench.", "late": False}]
     assert got["late"][0]["text"].startswith("If he sits, start Josh Cameron (3.1, ")
     assert len(got["late"]) == 2 and got["late"][1]["late"] is True
-    assert got["late"][1]["text"].startswith("He plays after every backup, so there is no swap left if he is ruled out late.")
-    assert got["late"][1]["text"].count("Decide before ") == 1 and got["late"][1]["text"].endswith(".")
+    # The late line names the backup's kickoff and says when to decide. Without a time it stays plain.
+    assert got["late"][1]["text"].startswith("No backup left after ") and got["late"][1]["text"].endswith(". Decide before then.")
     assert got["lateNoTime"][0]["text"] == "If he sits, start X."
-    assert got["lateNoTime"][1]["text"] == "He plays after every backup, so there is no swap left if he is ruled out late."
+    assert got["lateNoTime"][1]["text"] == "No backup left if he is ruled out late."
     assert got["old"] == []
 
 
@@ -155,6 +155,7 @@ console.log(JSON.stringify({
   cls: [winClass(60), winClass(59.9), winClass(40), winClass(40.1), winClass(undefined)],
   pct: [pctText(27.7), pctText(80.5), pctText(undefined)],
   odds: oddsText(g), oneSide: oddsText({ifWin: 12.4}), noOdds: oddsText({}),
+  same: oddsText({ifWin: 100, ifLose: 99.8}), sameLow: oddsText({ifWin: 0.2, ifLose: 0.4}), close: oddsText({ifWin: 81.4, ifLose: 80.6}),
 }));""")
     assert got["opp"] == "Olav é Trois "
     assert got["none"] is None and got["noStd"] is None
@@ -162,20 +163,65 @@ console.log(JSON.stringify({
     assert got["pct"] == ["28%", "81%", ""]
     assert got["odds"] == "Playoff odds 81% with a win, 48% with a loss"
     assert got["oneSide"] == "Playoff odds 12% with a win" and got["noOdds"] == ""
+    # When win and loss round to the same percent, the odds do not depend on the game
+    assert got["same"] == "Your playoff odds stay at 100% either way."
+    assert got["sameLow"] == "Your playoff odds stay at under 1% either way."
+    assert got["close"] == "Your playoff odds stay at 81% either way."   # 81.4 and 80.6 both round to 81
 
 
 @needs_node
 def test_recap_parts_hide_when_null():
     got = _node("""
 console.log(JSON.stringify({
-  full: recapLines({week: 10, actual: 164.5, optimal: 195.9, recommended: 179.8}),
+  full: recapLines({week: 13, actual: 143.6, optimal: 144.1, recommended: 140.2}),
+  same: recapLines({week: 13, actual: 143.6, optimal: 144.1, recommended: 143.6}),
+  noOptimal: recapLines({week: 13, actual: 143.6, optimal: null, recommended: 140.2}),
   hindsight: recapLines({week: 10, actual: null, optimal: 157.8, recommended: null}),
+  boardOnly: recapLines({week: 10, actual: null, optimal: null, recommended: 150.5}),
+  noWeek: recapLines({week: null, actual: 99, optimal: 101, recommended: null}),
   none: recapLines({week: 10, actual: null, optimal: null, recommended: null}),
   nul: recapLines(null),
 }));""")
-    assert got["full"] == ["You scored 164.5", "Best possible with hindsight 195.9", "Board's lineup 179.8"]
-    assert got["hindsight"] == ["Best possible with hindsight 157.8"]
+    assert got["full"] == ["Week 13: you scored 143.6 of a possible 144.1.", "The board's lineup would have scored 140.2."]
+    assert got["same"] == ["Week 13: you scored 143.6 of a possible 144.1.", "The board's lineup scored the same."]
+    assert got["noOptimal"] == ["Week 13: you scored 143.6.", "The board's lineup would have scored 140.2."]
+    assert got["hindsight"] == ["Week 10: the best possible lineup scored 157.8."]
+    assert got["boardOnly"] == ["Week 10: the board's lineup scored 150.5."]
+    assert got["noWeek"] == ["Last week: you scored 99.0 of a possible 101.0."]
     assert got["none"] == [] and got["nul"] == []
+
+
+@needs_node
+def test_scoreboard_gap_and_source_summary_line():
+    got = _node("""
+const iso = t => new Date(t).toISOString();
+const base = Date.parse("2026-12-11T09:07:00Z");
+console.log(JSON.stringify({
+  down: gapText(124.6, 133.4), up: gapText(145.8, 142.7), even: gapText(120.04, 120.0), evenRound: gapText(120.2, 120.14), tiny: gapText(120.2, 120.0),
+  none: gapText(undefined, 3),
+  one: freshSourcesLine(1, [iso(base)]),
+  same: freshSourcesLine(5, [iso(base), iso(base), iso(base), iso(base), iso(base)]),
+  near: freshSourcesLine(5, [iso(base), iso(base + 3000000), iso(base + 600000)]),
+  far: freshSourcesLine(5, [iso(base), iso(base + 2 * 3600000), iso(base + 600000)]),
+  noTimes: freshSourcesLine(2, [null, "nonsense"]),
+}));""")
+    assert got["down"] == "Down 8.8" and got["up"] == "Up 3.1"
+    assert got["even"] == "Even"
+    assert got["evenRound"] == "Up 0.1" and got["tiny"] == "Up 0.2"   # the scores read 120.2 and 120.1, so the gap is 0.1
+    assert got["none"] == ""
+    assert got["one"].startswith("The source updated Fri ") and got["one"].endswith(".")
+    assert got["same"] == got["one"].replace("The source", "All 5 sources")
+    # Within an hour: the earliest time. More than an hour apart: a range.
+    assert got["near"] == got["same"]
+    assert got["far"].startswith("All 5 sources updated between ") and " and " in got["far"]
+    assert got["noTimes"] == "All 2 sources are fresh."
+
+
+def test_status_and_app_link_placement_in_the_source():
+    app = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
+    assert "viewbar.appendChild(app)" not in app
+    assert "Moves" not in app.split("\nfunction renderLeague", 1)[1].split("\nfunction ", 1)[0]
+    assert "No changes. Your lineup" not in app
 
 
 @needs_node
