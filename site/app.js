@@ -341,8 +341,13 @@ function winClass(x) {
   if (!isNum(x)) return "";
   return x >= 60 ? "good" : x <= 40 ? "bad" : "";
 }
-// Weekly win chance stays a whole percent: "28%", "under 1%", "100%"
-function wholePct(x) { return isNum(x) ? (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") : "n/a"; }
+// Weekly win chance stays a whole percent: "28%". A game not yet played is never certain, so the ends read ">99%" and "<1%"
+function wholePct(x) {
+  if (!isNum(x)) return "n/a";
+  if (x >= 99.5) return ">99%";
+  if (x <= 0.5) return "<1%";
+  return Math.round(x) + "%";
+}
 function pctText(x) {
   return isNum(x) ? wholePct(x) : "";
 }
@@ -1769,7 +1774,7 @@ function allStatus(leagues) {
   const alerts = total(function (lu) { return (lu.alerts || []).length; });
   if (alerts) return { text: alerts + " out", cls: "out" };
   const moves = total(function (lu) { return (lu.moves || []).length || (lu.gain > 0 ? 1 : 0); });
-  if (moves) return { text: moves + " to do", cls: "good" };
+  if (moves) return { text: moves + (moves === 1 ? " move" : " moves"), cls: "good" };
   const watches = total(function (lu) { return (lu.watch || []).length; });
   if (watches) return { text: watches + " Q", cls: "warn" };
   return { text: "✓ Set", cls: "muted" };
