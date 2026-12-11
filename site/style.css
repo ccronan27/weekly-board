@@ -91,9 +91,6 @@ h2{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.05;
 div.alert,div.warn,div.error{border-radius:6px;padding:9px 12px;margin:8px 0;border-left:4px solid currentColor}
 div.alert{background:var(--badbg);color:var(--bad);font-weight:600}
 div.warn{background:var(--warnbg);color:var(--warn)}
-div.alert.injury{color:var(--text);border-left-color:var(--bad)}
-div.warn.injury{color:var(--text);border-left-color:var(--warn)}
-.lead{font-weight:700}
 div.error{background:var(--badbg);color:var(--bad);padding:12px;margin:16px}
 .retry{margin-left:8px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:6px;padding:3px 10px;font:inherit;font-size:.85rem;cursor:pointer}
 .move{margin:6px 0}
