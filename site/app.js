@@ -514,6 +514,19 @@ function columns(sideSecs, mainSecs) {
   return cols;
 }
 
+// How a view is figured out, folded at the very bottom so the content comes first. No paragraphs, no fold.
+function withHow(body, paras) {
+  const wrap = el("div");
+  wrap.appendChild(body);
+  if (paras.length) {
+    const how = el("details", "fold how");
+    how.appendChild(el("summary", null, "How this is figured"));
+    paras.forEach(function (p) { how.appendChild(el("p", null, p)); });
+    wrap.appendChild(how);
+  }
+  return wrap;
+}
+
 // Sidebar card for this week's game. Hidden when there is no game this week.
 function matchupCard(league, g) {
   if (!g) return null;
@@ -771,7 +784,7 @@ function faabCard(faab) {
   if (isNum(faab.left)) sum.appendChild(statBox("FAAB left", "$" + faab.left + (isNum(faab.budget) ? " of $" + faab.budget : "")));
   if (isNum(faab.leagueMaxLeft)) sum.appendChild(statBox("Most left in the league", "$" + faab.leagueMaxLeft));
   c.appendChild(sum);
-  c.appendChild(el("div", "muted faabnote", "Bids are a rough guide, not tested against real bids. Bigger rest of season gain means a bigger share of what you have left, capped at 40 percent."));
+  c.appendChild(el("div", "muted faabnote", "Bids are a rough guide, not tested against real bids."));
   return c;
 }
 
@@ -782,8 +795,8 @@ function renderWaivers(league, meta) {
   const secTargets = el("section", "s-lineup");
   const secPos = el("section", "s-bench");
 
+  const methods = [];   // explanations, folded at the bottom of the view
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
   const best = w.targets.length ? w.targets[0] : null;
   const lt = horizonOf(w.longTerm);
   const bestLt = lt && lt.targets.length ? lt.targets[0] : null;
@@ -797,7 +810,11 @@ function renderWaivers(league, meta) {
   rows.forEach(function (x) { sum.appendChild(statBox(x[0], x[1])); });
   head.appendChild(sum);
   secSum.appendChild(head);
-  if (w.faab) secSum.appendChild(faabCard(w.faab));
+  if (w.faab) {
+    secSum.appendChild(faabCard(w.faab));
+    methods.push("Bigger rest of season gain means a bigger share of what you have left, capped at 40 percent.");
+  }
+  if (st || lt) methods.push("A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now. Soft and tough show the 8 defenses that allow the most and the fewest points to the position. Context only, not in the score.");
   freshnessWarnings(league, meta, secSum);
   if (league.league.platform === "espn") secSum.appendChild(el("p", "muted aside", "ESPN does not say who is on waivers, so some of these may need a claim."));
 
@@ -852,7 +869,7 @@ function renderWaivers(league, meta) {
   });
   fold.appendChild(pc);
 
-  return columns([secSum, secDrop, sourcesSection(league, meta)], [secTargets, secPos]);
+  return withHow(columns([secSum, secDrop, sourcesSection(league, meta)], [secTargets, secPos]), methods);
 }
 
 // Soft and tough: the 8 defenses that allow the most and the fewest points to the position
@@ -881,7 +898,7 @@ function weekSpan(weeks) {
 function horizonSection(lt, title, intro) {
   const sec = el("div", "lt");
   sec.appendChild(el("h2", null, title));
-  sec.appendChild(el("div", "muted", intro + " A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now. Soft and tough show the 8 defenses that allow the most and the fewest points to the position. Context only, not in the score."));
+  sec.appendChild(el("div", "muted", intro));
   const c = el("div", "card list");
   if (!lt.targets.length) c.appendChild(el("div", "slot", "No free agent beats your lineup over these weeks."));
   lt.targets.forEach(function (t) {
@@ -1099,7 +1116,7 @@ function renderTrade(league, meta, td, state, rerender) {
 
   const secSum = el("section", "s-sum");
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
+  const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const best = td.ideas[0];
   [["Best idea", best ? signed(best.myGain) + " for you" : "None"], ["Ideas", String(mergeIdeas(td.ideas).length)], ["Teams", String(others.length)]].forEach(function (x) {
@@ -1111,9 +1128,9 @@ function renderTrade(league, meta, td, state, rerender) {
   head.appendChild(sm);
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
-  secSum.appendChild(el("p", "muted aside", !td.weeks.length ? "No weeks are left after this one, so trades show no change over the rest of the season. The this week number still counts." :
-    "Trades are scored by how much each team's best lineup changes over the rest of the season, " + weekSpan(td.weeks) +
-    ", with every week counted the same. That is the stretch run" + (stW.length ? " (" + weekSpan(stW) + ")" : "") + (poW.length ? " and the playoffs (" + weekSpan(poW) + ")" : "") + ". A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now."));
+  if (!td.weeks.length) secSum.appendChild(el("p", "muted aside", "No weeks are left after this one, so trades show no change over the rest of the season. The this week number still counts."));
+  else methods.push("Trades are scored by how much each team's best lineup changes over the rest of the season, " + weekSpan(td.weeks) +
+    ", with every week counted the same. That is the stretch run" + (stW.length ? " (" + weekSpan(stW) + ")" : "") + (poW.length ? " and the playoffs (" + weekSpan(poW) + ")" : "") + ". A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now.");
   if (td.dynasty) secSum.appendChild(el("div", "warn", "Dynasty league. Scores only cover the rest of this season. Ages are shown, and trades that send away a player 4 or more years younger are flagged."));
 
   // One idea entry. Tapping it opens the first variant in the builder
@@ -1289,7 +1306,7 @@ function renderTrade(league, meta, td, state, rerender) {
     pickList("You get from " + partner.name, needsNote(partner.needs, "Weakest spots: "), partner.players, theirPicks, state.get));
   secBuild.appendChild(lists);
 
-  return columns([secSum, sourcesSection(league, meta)], [secIdeas, secBuild]);
+  return withHow(columns([secSum, sourcesSection(league, meta)], [secIdeas, secBuild]), methods);
 }
 
 // ---------------------------------------------------------------- v4 standings and playoff odds
@@ -1307,6 +1324,7 @@ function oddsLine(g) {
 // "This week swings your odds by 33 points."
 function swingLine(g) {
   const n = Math.round(g.ifWin - g.ifLose);
+  if (n === 0) return "This week does not change your odds.";
   return "This week swings your odds by " + n + (n === 1 ? " point." : " points.");
 }
 
@@ -1326,7 +1344,7 @@ function renderStandings(league, meta) {
   const me = st.teams.filter(function (t) { return t.isMine; })[0];
   const cur = currentGame(st);
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
+  const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const hasByes = st.byes > 0;   // a league with no playoff byes shows no Bye number or column
   [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? pct(me.playoffPct) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct) : "n/a"]] : []).forEach(function (x) {
@@ -1337,13 +1355,13 @@ function renderStandings(league, meta) {
   if (cur) head.appendChild(el("div", "psub", swingLine(cur)));
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
-  secSum.appendChild(el("p", "muted aside", (st.weeksLeft.length
+  methods.push((st.weeksLeft.length
     ? "Odds come from playing out the rest of the regular season (" + weekSpan(st.weeksLeft) + ") " + st.sims.toLocaleString("en-US") +
       " times. Each team's expected score is its own best lineup under the board's projections, with a spread of " + st.sd.toFixed(1) +
       " points, the typical week to week swing in this league. "
     : "The regular season is over, so the odds are the final standings. ") +
     "Top " + st.playoffTeams + " make the playoffs" + (hasByes ? " and top " + st.byes + " get a bye." : ". There are no byes.") +
-    (st.divisions ? " Assumes division winners take the top seeds." : "")));
+    (st.divisions ? " Assumes division winners take the top seeds." : ""));
 
   secGames.appendChild(el("h2", null, "Your games"));
   const gc = el("div", "card list");
@@ -1396,7 +1414,7 @@ function renderStandings(league, meta) {
   secTable.appendChild(card);
   secTable.appendChild(el("div", "muted", "The line marks the last playoff spot today. Seeds use record, then points for."));
 
-  return columns([secSum, secGames, sourcesSection(league, meta)], [secTable]);
+  return withHow(columns([secSum, secGames, sourcesSection(league, meta)], [secTable]), methods);
 }
 
 // ---------------------------------------------------------------- shotguns (house rule, ESPN league)
@@ -1459,12 +1477,12 @@ function renderShotguns(league, meta) {
   if (sm.leader) head.appendChild(el("div", "psub", "Most this season: " + sm.leader.name + " with " + shotgunWord(sm.leader.total) + "."));
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
-  secSum.appendChild(el("p", "muted aside", "The rule: anyone in your starting lineup, kicker and D/ST included, who scores 0 or less means one shotgun. Bench and IR do not count. Points are ESPN's league scoring. Shotguns not done by the end of Monday night football double, and the board does not track that, so these are raw counts for each week."));
+  const methods = ["The rule: anyone in your starting lineup, kicker and D/ST included, who scores 0 or less means one shotgun. Bench and IR do not count. Points are ESPN's league scoring. Shotguns not done by the end of Monday night football double, and the board does not track that, so these are raw counts for each week."];
 
   const weeks = sg.weeks || [];
   if (!weeks.length) {
     secLast.appendChild(el("div", "card", "No finished weeks yet."));
-    return columns([secSum, sourcesSection(league, meta)], [secLast]);
+    return withHow(columns([secSum, sourcesSection(league, meta)], [secLast]), methods);
   }
   const last = weeks[0];
   secLast.appendChild(el("h2", null, "Week " + last.week + ", " + shotgunWord(sm.lastTotal)));
@@ -1504,7 +1522,7 @@ function renderShotguns(league, meta) {
       secOlder.appendChild(d);
     });
   }
-  return columns([secSum, secTable, sourcesSection(league, meta)], [secLast, secOlder]);
+  return withHow(columns([secSum, secTable, sourcesSection(league, meta)], [secLast, secOlder]), methods);
 }
 
 // ---------------------------------------------------------------- views and routing (docs/STATES.md)
