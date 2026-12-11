@@ -35,6 +35,7 @@ def test_short_league_names_flow_through(built):
         assert json.loads((out / f"{k}.json").read_text())["league"]["shortName"] == want[k], k
 
 
+@needs_raw
 def test_three_leagues_with_stamps(built):
     out, res = built
     assert set(res["leagues"]) == {"fantasizing", "hwh", "chicago-dynasty"}
