@@ -330,8 +330,39 @@ console.log(JSON.stringify({
     assert got["beta"] == {"text": "2 Q", "cls": "warn"}, "questionable count is the watch length"
     assert got["gamma"] == {"text": "Out", "cls": "out"}, "any alert means Out, even with a gain"
     assert got["delta"] == {"text": "\u2713 Set", "cls": "muted"}
-    assert got["allStatus"] == {"text": "4 to do", "cls": "warn"}   # alpha 1 move, beta 2 watch, gamma 1 alert
+    assert got["allStatus"] == {"text": "1 out", "cls": "out"}   # gamma has an alert, so it beats alpha's move and beta's watches
     assert got["allSet"] == {"text": "\u2713 Set", "cls": "muted"}
+
+
+@needs_node
+def test_all_status_order_and_totals():
+    got = _node(S5_LEAGUES_JS + """
+const GAIN_ONLY = lg("g", "G", {gain: 2.0});
+const ALERT2 = lg("a2", "A2", {alerts: [{player: "Kyle Pitts", slot: "TE", flags: ["BYE"], backup: null},
+                                       {player: "Tony Pollard", slot: "RB", flags: ["OUT"], backup: null}]});
+const WATCH3 = lg("w3", "W3", {watch: [{player: "A", slot: "RB", flags: ["QUESTIONABLE"]},
+                                      {player: "B", slot: "WR", flags: ["QUESTIONABLE"]},
+                                      {player: "C", slot: "TE", flags: ["QUESTIONABLE"]}]});
+console.log(JSON.stringify({
+  alertsTotal: allStatus([GAMMA, ALERT2, BETA]),           // 1 + 2 alerts, moves and watches ignored
+  alertBeatsMove: allStatus([ALPHA, GAMMA]),
+  movesTotal: allStatus([ALPHA, ALPHA, BETA]),             // 1 + 1 moves, the watches do not count
+  gainOnly: allStatus([GAIN_ONLY, BETA]),                  // a gain with no move rows is one move
+  movesBeatWatches: allStatus([BETA, ALPHA]),
+  watchesTotal: allStatus([BETA, WATCH3]),                 // 2 + 3
+  watchOnly: allStatus([WATCH3]),
+  setAll: allStatus([DELTA, DELTA]),
+  empty: allStatus([]),
+}));""")
+    assert got["alertsTotal"] == {"text": "3 out", "cls": "out"}
+    assert got["alertBeatsMove"] == {"text": "1 out", "cls": "out"}
+    assert got["movesTotal"] == {"text": "2 to do", "cls": "good"}
+    assert got["gainOnly"] == {"text": "1 to do", "cls": "good"}
+    assert got["movesBeatWatches"] == {"text": "1 to do", "cls": "good"}
+    assert got["watchesTotal"] == {"text": "5 Q", "cls": "warn"}
+    assert got["watchOnly"] == {"text": "3 Q", "cls": "warn"}
+    assert got["setAll"] == {"text": "\u2713 Set", "cls": "muted"}
+    assert got["empty"] == {"text": "\u2713 Set", "cls": "muted"}
 
 
 @needs_node
