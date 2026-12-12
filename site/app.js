@@ -2,9 +2,8 @@
 
 // Reads only data/build/. Every string from the data goes in with textContent, never as HTML.
 const TZ = "America/Chicago";
-const WHEN = new Intl.DateTimeFormat("en-US", {
-  timeZone: TZ, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
-});
+const CLOCK = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+const CENTRAL_DAY = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "numeric", day: "numeric" });
 const SHORT_WHEN = new Intl.DateTimeFormat("en-US", {
   timeZone: TZ, weekday: "short", hour: "numeric", minute: "2-digit",
 });
@@ -12,7 +11,7 @@ const FLAG_TEXT = {
   BYE: "Bye week", OUT: "Out", IR: "Injured reserve", DOUBTFUL: "Doubtful", QUESTIONABLE: "Questionable",
   SUSPENDED: "Suspended", INACTIVE: "Inactive",
 };
-// Short codes like ESPN. Amber for game-day doubts, red for anything that keeps a player out.
+// Short codes like ESPN. Orange for game-day doubts, red for anything that keeps a player out.
 const FLAG_BADGE = {
   QUESTIONABLE: { code: "Q", cls: "warn" }, DOUBTFUL: { code: "D", cls: "warn" }, OUT: { code: "O", cls: "out" },
   IR: { code: "IR", cls: "out" }, BYE: { code: "BYE", cls: "out" }, SUSPENDED: { code: "SUS", cls: "out" },
@@ -31,17 +30,15 @@ function el(tag, cls, text) {
   if (text !== undefined && text !== null) n.textContent = text;
   return n;
 }
-// Full stamp with date and zone, for the header
-function when(iso) {
-  const d = iso ? new Date(iso) : null;
-  return d && !isNaN(d) ? WHEN.format(d) : "never";
-}
 // Short stamp for rows and the sources table: "Sun 3:05 PM". Central, no date, no zone.
+// Spaces become no-break spaces so a stamp never splits across lines ("Sun 12:00" / "PM").
 function shortWhen(iso) {
   const d = iso ? new Date(iso) : null;
-  return d && !isNaN(d) ? SHORT_WHEN.format(d).replace(/ /g, " ") : "";
+  return d && !isNaN(d) ? SHORT_WHEN.format(d).replace(/[ \u202f]/g, "\u00a0") : "";
 }
 function stamp(iso) { return shortWhen(iso) || "never"; }
+// Clock only, "4:07 AM", for a time on the same Central day as the one it is compared with
+function clockOnly(iso) { return CLOCK.format(new Date(iso)).replace(/[ \u202f]/g, "\u00a0"); }
 function isNum(x) { return typeof x === "number" && !isNaN(x); }
 function num(x) { return isNum(x) ? x.toFixed(1) : "n/a"; }
 function signed(x) { return (x > 0 ? "+" : "") + x.toFixed(1); }
@@ -104,6 +101,7 @@ function badgeNodes(p) {
 // One compact row: slot chip, name with badges, a small matchup line, then the projection.
 // opts.chip is the chip label. opts.rowCls is "cur" or "rec" in a changed slot. opts.struck dims the current player.
 // opts.gain (rec rows only) adds the arrow and point gain.
+// opts.close is the close-call line, shown under the name inside the body column.
 // opts.detail (Lineup view only) adds the floor to ceiling bar, the too-few-games note and a row you tap to open details.
 // Without opts.detail the row is the same one Waivers and Trade have always had.
 function playerRow(p, opts) {
@@ -118,8 +116,15 @@ function playerRow(p, opts) {
   const eligible = isEligible(p);
   const top = el("div", "pname");
   top.appendChild(el("span", "name" + (opts.struck ? " struck" : ""), p.name));
-  badgeNodes(p).forEach(function (n) { top.appendChild(n); });
-  if (opts.detail) top.appendChild(el("span", "caret"));
+  // A word joiner before each badge and the caret keeps them on the line with the last word
+  badgeNodes(p).forEach(function (n) {
+    top.appendChild(document.createTextNode("\u2060"));
+    top.appendChild(n);
+  });
+  if (opts.detail) {
+    top.appendChild(document.createTextNode("\u2060"));
+    top.appendChild(el("span", "caret"));
+  }
   body.appendChild(top);
 
   let subText = (p.pos || "") + " " + (p.team || "FA") + " · " + gameText(p);
@@ -132,6 +137,7 @@ function playerRow(p, opts) {
     body.appendChild(el("div", "note", p.injuryNotes));
   }
   if (opts.extra) body.appendChild(el("div", "extra" + (opts.extraMuted ? " muted-extra" : ""), opts.extra));
+  if (opts.close) body.appendChild(el("div", "close", opts.close));
 
   const nums = el("div", "pnums");
   const src = sourceText(p);
@@ -168,14 +174,12 @@ function slotGroup(s) {
     wrap.appendChild(playerRow(s.current, { chip: s.slot, rowCls: "cur", struck: true, detail: true }));
     if (s.recommended) {
       const rec = s.recommended;
-      // A locked player is never styled as a recommended move
-      wrap.appendChild(playerRow(rec, { chip: s.slot, rowCls: rec.locked ? "" : "rec", gain: rec.locked ? undefined : gainOf(s), detail: true }));
+      // A locked player is never styled as a recommended move. The close call belongs to the recommended row.
+      wrap.appendChild(playerRow(rec, { chip: s.slot, rowCls: rec.locked ? "" : "rec", gain: rec.locked ? undefined : gainOf(s), detail: true, close: closeCallText(s) }));
     }
   } else {
-    wrap.appendChild(playerRow(s.current || s.recommended, { chip: s.slot, detail: true }));
+    wrap.appendChild(playerRow(s.current || s.recommended, { chip: s.slot, detail: true, close: closeCallText(s) }));
   }
-  const cc = closeCallText(s);
-  if (cc) wrap.appendChild(el("div", "close", cc));
   return wrap;
 }
 
@@ -322,9 +326,7 @@ function backupLines(item) {
   const where = [pts, k].filter(Boolean).join(", ");
   out.push({ text: "If he sits, start " + b.name + (where ? " (" + where + ")" : "") + ".", late: false });
   if (item.lateRisk) {
-    let t = "He plays after every backup, so there is no swap left if he is ruled out late.";
-    if (k) t += " Decide before " + k + ".";
-    out.push({ text: t, late: true });
+    out.push({ text: k ? "No backup left after " + k + ". Decide before then." : "No backup left if he is ruled out late.", late: true });
   }
   return out;
 }
@@ -339,24 +341,65 @@ function winClass(x) {
   if (!isNum(x)) return "";
   return x >= 60 ? "good" : x <= 40 ? "bad" : "";
 }
+// Weekly win chance stays a whole percent: "28%". A game not yet played is never certain, so the ends read ">99%" and "<1%"
+function wholePct(x) {
+  if (!isNum(x)) return "n/a";
+  if (x >= 99.5) return ">99%";
+  if (x <= 0.5) return "<1%";
+  return Math.round(x) + "%";
+}
 function pctText(x) {
-  return isNum(x) ? pct(x) : "";   // same wording as Standings: "under 1%", "100%"
+  return isNum(x) ? wholePct(x) : "";
 }
-// "Playoff odds 81% with a win, 48% with a loss". Empty when the build has neither.
-function oddsText(g) {
+// "Playoff odds 80.5% with a win, 47.6% with a loss." Or the berth line when clinch is "clinched" or "eliminated".
+// Empty when the build has neither odds nor a status.
+function oddsText(g, clinch) {
+  if (clinch === "clinched") return "Playoff berth clinched.";
+  if (clinch === "eliminated") return "Eliminated from playoff contention.";
+  if (isNum(g.ifWin) && isNum(g.ifLose) && pct(g.ifWin) === pct(g.ifLose)) return "Your playoff odds are " + pct(g.ifWin) + " either way.";
   const parts = [];
-  if (isNum(g.ifWin)) parts.push(pctText(g.ifWin) + " with a win");
-  if (isNum(g.ifLose)) parts.push(pctText(g.ifLose) + " with a loss");
-  return parts.length ? "Playoff odds " + parts.join(", ") : "";
+  if (isNum(g.ifWin)) parts.push(pct(g.ifWin) + " with a win");
+  if (isNum(g.ifLose)) parts.push(pct(g.ifLose) + " with a loss");
+  return parts.length ? "Playoff odds " + parts.join(", ") + "." : "";
 }
-// Recap lines. Any part that is null is left out.
+// Recap as one or two plain sentences. Any part that is null is left out.
 function recapLines(r) {
   const out = [];
   if (!r) return out;
-  if (isNum(r.actual)) out.push("You scored " + r.actual.toFixed(1));
-  if (isNum(r.optimal)) out.push("Best possible with hindsight " + r.optimal.toFixed(1));
-  if (isNum(r.recommended)) out.push("Board's lineup " + r.recommended.toFixed(1));
+  const who = isNum(r.week) ? "Week " + r.week : "Last week";
+  const a = isNum(r.actual) ? r.actual.toFixed(1) : null;
+  const o = isNum(r.optimal) ? r.optimal.toFixed(1) : null;
+  const b = isNum(r.recommended) ? r.recommended.toFixed(1) : null;
+  let first = null;
+  if (a && o) first = who + ": you scored " + a + " of a possible " + o + ".";
+  else if (a) first = who + ": you scored " + a + ".";
+  else if (o) first = who + ": the best possible lineup scored " + o + ".";
+  if (first) out.push(first);
+  if (b) {
+    if (a && a === b) out.push("The board's lineup scored the same.");
+    else if (a) out.push("The board's lineup would have scored " + b + ".");
+    else out.push(first ? "The board's lineup scored " + b + "." : who + ": the board's lineup scored " + b + ".");
+  }
   return out;
+}
+// The gap between the two expected scores for the scoreboard: "Up 3.1", "Down 8.8" or "Even"
+function gapText(mine, theirs) {
+  if (!isNum(mine) || !isNum(theirs)) return "";
+  const d = Math.round((mine - theirs) * 10) / 10;
+  if (d === 0) return "Even";
+  return d > 0 ? "Up " + d.toFixed(1) : "Down " + (-d).toFixed(1);
+}
+// One line for the sources when every one is fresh. Shows the earliest update, or a range when they are over an hour apart.
+function freshSourcesLine(n, isos) {
+  const who = n === 1 ? "The source" : "All " + n + " sources";
+  const ts = isos.map(function (iso) { return Date.parse(iso); }).filter(isNum);
+  if (!ts.length) return who + (n === 1 ? " is fresh." : " are fresh.");
+  const lo = Math.min.apply(null, ts);
+  const hi = Math.max.apply(null, ts);
+  if (hi - lo > 3600000) {
+    return who + " updated between " + shortWhen(new Date(lo).toISOString()) + " and " + shortWhen(new Date(hi).toISOString()) + ".";
+  }
+  return who + " updated " + shortWhen(new Date(lo).toISOString()) + ".";
 }
 // Older pipeline output could name a source's scoring in engineer terms. Reword those, keep anything else as is.
 function scoringNoteText(n) {
@@ -398,6 +441,10 @@ function rowState(k, s, meta, now) {
 }
 const STATE_TEXT = { stale: "Stale", missing: "Missing" };
 
+// When a source last updated. ESPN rosters use the roster sync time.
+function sourceUpdated(k, s, meta) {
+  return k === "espn_rosters" && meta.espnRosters ? meta.espnRosters.syncedAt : s.lastUpdated;
+}
 function sourcesTable(league, meta) {
   const now = Date.now();
   const t = el("table", "sources");
@@ -406,9 +453,7 @@ function sourcesTable(league, meta) {
     const tr = el("tr");
     tr.appendChild(el("td", null, SOURCE_TEXT[k] || k));
     const td = el("td");
-    let txt = "Updated " + stamp(s.lastUpdated);
-    if (k === "espn_rosters" && meta.espnRosters) txt = "Updated " + stamp(meta.espnRosters.syncedAt);
-    td.appendChild(document.createTextNode(txt));
+    td.appendChild(document.createTextNode("Updated " + stamp(sourceUpdated(k, s, meta))));
     const st = rowState(k, s, meta, now);
     if (STATE_TEXT[st]) td.appendChild(el("span", "stale", "  " + STATE_TEXT[st]));
     if (s.error && st !== "fresh") td.title = s.error;
@@ -447,7 +492,19 @@ function sourcesSection(league, meta) {
   const sec = el("section", "s-src");
   sec.appendChild(el("h2", null, "Data sources"));
   const sc = el("div", "card");
-  sc.appendChild(sourcesTable(league, meta));
+  // All fresh: one line, with the table behind "Show sources". Any stale or missing source keeps the table open.
+  const now = Date.now();
+  const keys = Object.keys(league.sources);
+  const allFresh = keys.length > 0 && keys.every(function (k) { return rowState(k, league.sources[k], meta, now) === "fresh"; });
+  if (allFresh) {
+    sc.appendChild(el("div", null, freshSourcesLine(keys.length, keys.map(function (k) { return sourceUpdated(k, league.sources[k], meta); }))));
+    const fold = el("details", "sources-fold");
+    fold.appendChild(el("summary", null, "Show sources"));
+    fold.appendChild(sourcesTable(league, meta));
+    sc.appendChild(fold);
+  } else {
+    sc.appendChild(sourcesTable(league, meta));
+  }
   (league.scoringNotes || []).forEach(function (n) { sc.appendChild(el("div", "muted aside", scoringNoteText(n))); });
   sec.appendChild(sc);
   return sec;
@@ -462,6 +519,19 @@ function columns(sideSecs, mainSecs) {
   main.append.apply(main, mainSecs);
   cols.append(side, main);
   return cols;
+}
+
+// How a view is figured out, folded at the very bottom so the content comes first. No paragraphs, no fold.
+function withHow(body, paras) {
+  const wrap = el("div");
+  wrap.appendChild(body);
+  if (paras.length) {
+    const how = el("details", "fold how");
+    how.appendChild(el("summary", null, "How this is figured"));
+    paras.forEach(function (p) { how.appendChild(el("p", null, p)); });
+    wrap.appendChild(how);
+  }
+  return wrap;
 }
 
 // Sidebar card for this week's game. Hidden when there is no game this week.
@@ -480,6 +550,7 @@ function matchupCard(league, g) {
       sb.appendChild(side);
     });
     card.appendChild(sb);
+    card.appendChild(el("div", "sb-gap", gapText(g.myMean, g.oppMean)));
   }
   if (isNum(g.winPct)) {
     const box = el("div", "wpbox");
@@ -493,8 +564,10 @@ function matchupCard(league, g) {
     bar.appendChild(fill);
     card.appendChild(bar);
   }
-  const odds = oddsText(g);
+  const odds = oddsText(g, myClinch(league.standings));
   if (odds) card.appendChild(el("div", "muted", odds));
+  const app = appLink(league);
+  if (app) card.appendChild(app);
   return card;
 }
 
@@ -503,7 +576,6 @@ function recapCard(r) {
   const lines = recapLines(r);
   if (!lines.length) return null;
   const card = el("div", "card recap");
-  card.appendChild(el("div", "mhead", isNum(r.week) ? "Week " + r.week + " recap" : "Last week recap"));
   lines.forEach(function (t) { card.appendChild(el("div", "rline", t)); });
   return card;
 }
@@ -533,7 +605,6 @@ function renderLeague(league, meta) {
   const lu = league.lineup;
   const game = thisGame(league);
   const secSum = el("section", "s-sum");
-  const secMoves = el("section", "s-moves");
   const secLineup = el("section", "s-lineup");
   const secBench = el("section", "s-bench");
 
@@ -543,24 +614,33 @@ function renderLeague(league, meta) {
   const mc = matchupCard(league, game);
   if (mc) secSum.appendChild(mc);
 
-  const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
-  const sum = el("div", "summary");
-  [["Current", num(lu.currentPoints)], ["Recommended", num(lu.recommendedPoints)], ["Change", signed(lu.gain)]].forEach(function (x) {
-    const d = el("div");
-    d.appendChild(el("span", "label", x[0]));
-    d.appendChild(el("b", null, x[1]));
-    sum.appendChild(d);
-  });
-  head.appendChild(sum);
-  secSum.appendChild(head);
+  // One status line under the scoreboard: the moves to make, or that the lineup is set.
+  // With no game this week the projection has no scoreboard to sit on, so it goes here.
+  // It is the recommended lineup's total, the same number the scoreboard shows as You.
+  const proj = mc ? "" : "Projected " + num(lu.recommendedPoints);
+  if (lu.moves.length) {
+    if (proj) secSum.appendChild(el("div", "muted aside", proj + " with the moves below."));
+    const moves = el("div", "card moves has-moves");
+    const n = lu.moves.length;
+    moves.appendChild(el("div", "mhead", "Make " + n + (n === 1 ? " move" : " moves") + ", " + signed(lu.gain)));
+    lu.moves.forEach(function (m) {
+      let t;
+      if (m.in && m.out) t = "Start " + m.in.name + " over " + m.out.name + " at " + m.slot + ". " + signed(m.gain);
+      else if (m.out) t = "Remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);
+      else t = "Start " + m.in.name + " at " + m.slot + ". " + signed(m.gain);
+      moves.appendChild(el("div", "move", t));
+    });
+    secSum.appendChild(moves);
+  } else {
+    secSum.appendChild(el("div", "muted aside", (proj ? proj + ". " : "") + "Lineup is set."));
+  }
 
   freshnessWarnings(league, meta, secSum);
 
   (lu.alerts || []).forEach(function (a) {
     const flags = a.flags.map(function (f) { return FLAG_TEXT[f] || f; }).join(", ");
-    const box = el("div", "alert");
-    box.appendChild(el("div", null, a.player + " is starting at " + a.slot + " and is " + flags.toLowerCase() + "."));
+    const box = el("div", "alert injury");
+    box.appendChild(el("div", "lead", a.player + " is starting at " + a.slot + " and is " + flags.toLowerCase() + "."));
     backupLines(a).forEach(function (x) { box.appendChild(el("div", x.late ? "late" : "line", x.text)); });
     secSum.appendChild(box);
   });
@@ -568,29 +648,20 @@ function renderLeague(league, meta) {
   (lu.watch || []).forEach(function (w) {
     const first = (w.flags || [])[0];
     const word = first ? (FLAG_TEXT[first] || first).toLowerCase() : "flagged";
-    let t = w.player + " (" + w.slot + ") is " + word + ".";
+    const note = el("div", "warn injury");
+    const lead = el("div", "lead", w.player + " is " + word + ".");
     const k = shortWhen(w.kickoff);
-    if (k) t += " Kickoff " + k + ".";
-    const note = el("div", "warn");
-    note.appendChild(el("div", null, t));
+    if (k) {
+      lead.appendChild(document.createTextNode(" "));
+      lead.appendChild(el("span", "kick", k));
+    }
+    note.appendChild(lead);
     backupLines(w).forEach(function (x) { note.appendChild(el("div", x.late ? "late" : "line", x.text)); });
     if (w.injuryNotes) note.title = w.injuryNotes;
     secSum.appendChild(note);
   });
 
-  secMoves.appendChild(el("h2", null, "Moves"));
-  const moves = el("div", "card moves" + (lu.moves.length ? " has-moves" : ""));
-  if (!lu.moves.length) moves.appendChild(el("div", null, "No changes. Your lineup is already the best one."));
-  lu.moves.forEach(function (m) {
-    let t;
-    if (m.in && m.out) t = "Start " + m.in.name + " over " + m.out.name + " at " + m.slot + ". " + signed(m.gain);
-    else if (m.out) t = "Remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);
-    else t = "Start " + m.in.name + " at " + m.slot + ". " + signed(m.gain);
-    moves.appendChild(el("div", "move", t));
-  });
-  secMoves.appendChild(moves);
-
-  const side = [secSum, secMoves];
+  const side = [secSum];
   const rc = recapCard(league.recap);
   if (rc) {
     const secRecap = el("section", "s-recap");
@@ -721,7 +792,7 @@ function faabCard(faab) {
   if (isNum(faab.left)) sum.appendChild(statBox("FAAB left", "$" + faab.left + (isNum(faab.budget) ? " of $" + faab.budget : "")));
   if (isNum(faab.leagueMaxLeft)) sum.appendChild(statBox("Most left in the league", "$" + faab.leagueMaxLeft));
   c.appendChild(sum);
-  c.appendChild(el("div", "muted faabnote", "Bids are a rough guide, not tested against real bids. Bigger rest of season gain means a bigger share of what you have left, capped at 40 percent."));
+  c.appendChild(el("div", "muted faabnote", "Bids are a rough guide, not tested against real bids."));
   return c;
 }
 
@@ -732,8 +803,8 @@ function renderWaivers(league, meta) {
   const secTargets = el("section", "s-lineup");
   const secPos = el("section", "s-bench");
 
+  const methods = [];   // explanations, folded at the bottom of the view
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
   const best = w.targets.length ? w.targets[0] : null;
   const lt = horizonOf(w.longTerm);
   const bestLt = lt && lt.targets.length ? lt.targets[0] : null;
@@ -747,7 +818,11 @@ function renderWaivers(league, meta) {
   rows.forEach(function (x) { sum.appendChild(statBox(x[0], x[1])); });
   head.appendChild(sum);
   secSum.appendChild(head);
-  if (w.faab) secSum.appendChild(faabCard(w.faab));
+  if (w.faab) {
+    secSum.appendChild(faabCard(w.faab));
+    methods.push("FAAB bids: a bigger rest of season gain means a bigger share of what you have left, capped at 40 percent.");
+  }
+  if (st || lt) methods.push("A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now. Soft and tough show the 8 defenses that allow the most and the fewest points to the position. Context only, not in the score.");
   freshnessWarnings(league, meta, secSum);
   if (league.league.platform === "espn") secSum.appendChild(el("p", "muted aside", "ESPN does not say who is on waivers, so some of these may need a claim."));
 
@@ -802,7 +877,7 @@ function renderWaivers(league, meta) {
   });
   fold.appendChild(pc);
 
-  return columns([secSum, secDrop, sourcesSection(league, meta)], [secTargets, secPos]);
+  return withHow(columns([secSum, secDrop, sourcesSection(league, meta)], [secTargets, secPos]), methods);
 }
 
 // Soft and tough: the 8 defenses that allow the most and the fewest points to the position
@@ -831,7 +906,7 @@ function weekSpan(weeks) {
 function horizonSection(lt, title, intro) {
   const sec = el("div", "lt");
   sec.appendChild(el("h2", null, title));
-  sec.appendChild(el("div", "muted", intro + " A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now. Soft and tough show the 8 defenses that allow the most and the fewest points to the position. Context only, not in the score."));
+  sec.appendChild(el("div", "muted", intro));
   const c = el("div", "card list");
   if (!lt.targets.length) c.appendChild(el("div", "slot", "No free agent beats your lineup over these weeks."));
   lt.targets.forEach(function (t) {
@@ -932,16 +1007,16 @@ function myStanding(standings) {
   if (!standings || !standings.teams) return null;
   return standings.teams.filter(function (t) { return t.isMine; })[0] || null;
 }
-// "100% playoffs", "under 1% playoffs", "38% playoffs"
-function playoffText(x) {
+// "100% playoffs", "over 99.9% playoffs", "38.4% playoffs". 100 and 0 show as such only with the berth status
+function playoffText(x, clinch) {
   if (!isNum(x)) return null;
-  return (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") + " playoffs";
+  return pct(x, playoffSettled(x, clinch)) + " playoffs";
 }
 // "Olav é Trois · seed 3 · 100% playoffs". Just the name when there is no standings row for the team
 function partnerText(standings, name) {
   const t = standingFor(standings, name);
   if (!t) return name;
-  return [name, isNum(t.seed) ? "seed " + t.seed : null, playoffText(t.playoffPct)].filter(Boolean).join(" · ");
+  return [name, isNum(t.seed) ? "seed " + t.seed : null, playoffText(t.playoffPct, t.clinch)].filter(Boolean).join(" · ");
 }
 // A rival is top 4 or ahead of you in the standings, and gains more from the trade than you do
 function helpsRival(partnerSeed, mySeed, myGain, theirGain) {
@@ -1049,7 +1124,7 @@ function renderTrade(league, meta, td, state, rerender) {
 
   const secSum = el("section", "s-sum");
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
+  const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const best = td.ideas[0];
   [["Best idea", best ? signed(best.myGain) + " for you" : "None"], ["Ideas", String(mergeIdeas(td.ideas).length)], ["Teams", String(others.length)]].forEach(function (x) {
@@ -1061,9 +1136,9 @@ function renderTrade(league, meta, td, state, rerender) {
   head.appendChild(sm);
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
-  secSum.appendChild(el("p", "muted aside", !td.weeks.length ? "No weeks are left after this one, so trades show no change over the rest of the season. The this week number still counts." :
-    "Trades are scored by how much each team's best lineup changes over the rest of the season, " + weekSpan(td.weeks) +
-    ", with every week counted the same. That is the stretch run" + (stW.length ? " (" + weekSpan(stW) + ")" : "") + (poW.length ? " and the playoffs (" + weekSpan(poW) + ")" : "") + ". A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now."));
+  if (!td.weeks.length) secSum.appendChild(el("p", "muted aside", "No weeks are left after this one, so trades show no change over the rest of the season. The this week number still counts."));
+  else methods.push("Trades are scored by how much each team's best lineup changes over the rest of the season, " + weekSpan(td.weeks) +
+    ", with every week counted the same. That is the stretch run" + (stW.length ? " (" + weekSpan(stW) + ")" : "") + (poW.length ? " and the playoffs (" + weekSpan(poW) + ")" : "") + ". A week's rate is this week's projection for healthy players, and the season average for DEF, K and anyone hurt or on bye now.");
   if (td.dynasty) secSum.appendChild(el("div", "warn", "Dynasty league. Scores only cover the rest of this season. Ages are shown, and trades that send away a player 4 or more years younger are flagged."));
 
   // One idea entry. Tapping it opens the first variant in the builder
@@ -1239,25 +1314,58 @@ function renderTrade(league, meta, td, state, rerender) {
     pickList("You get from " + partner.name, needsNote(partner.needs, "Weakest spots: "), partner.players, theirPicks, state.get));
   secBuild.appendChild(lists);
 
-  return columns([secSum, sourcesSection(league, meta)], [secIdeas, secBuild]);
+  return withHow(columns([secSum, sourcesSection(league, meta)], [secIdeas, secBuild]), methods);
 }
 
 // ---------------------------------------------------------------- v4 standings and playoff odds
-function pct(x) { return isNum(x) ? (x >= 99.95 ? "100%" : x > 0 && x < 0.5 ? "under 1%" : Math.round(x) + "%") : "n/a"; }
+// Playoff and bye odds to 3 significant figures: "40.0%", "5.20%", "99.8%", "0.41%", "under 0.01%".
+// 100 and 0 show as "100%" and "0%" only when settled (a certain outcome). Otherwise "over 99.9%" and "under 0.01%".
+// compact is for narrow table cells: ">99.9%" and "<0.01%".
+function pct(x, settled, compact) {
+  if (!isNum(x)) return "n/a";
+  if (x >= 100) return settled ? "100%" : compact ? ">99.9%" : "over 99.9%";
+  if (x <= 0) return settled ? "0%" : compact ? "<0.01%" : "under 0.01%";
+  if (x < 1) return x < 0.005 ? (compact ? "<0.01%" : "under 0.01%") : String(Number(x.toFixed(2))) + "%";
+  const s = x.toPrecision(3);
+  return Number(s) >= 100 ? (compact ? ">99.9%" : "over 99.9%") : s + "%";
+}
+// The user's clinch status from the standings block: "clinched", "eliminated" or null. Old builds have no clinch key.
+function myClinch(standings) {
+  const me = myStanding(standings);
+  return me && me.clinch ? me.clinch : null;
+}
+// 100% is settled only when clinched, 0% only when eliminated. Old builds have no clinch key, so nothing is settled.
+function playoffSettled(x, clinch) {
+  return (x >= 100 && clinch === "clinched") || (x <= 0 && clinch === "eliminated");
+}
+// A bye is settled when the build proves it (byeStatus), or when the team is out of the playoffs, which means no bye.
+// Old builds have no byeStatus key, so only the playoff rule applies there.
+function byeSettled(r) {
+  return r.byeStatus === "clinched" || r.byeStatus === "eliminated" || r.clinch === "eliminated";
+}
+// Playoff column and summary: the berth status when the build has one, else the odds. compact is for the table
+function playoffStat(r, compact) {
+  if (r.clinch === "clinched") return "Clinched";
+  if (r.clinch === "eliminated") return "Out";
+  return pct(r.playoffPct, false, compact);
+}
 function record(t) { return t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : ""); }
 
 // The current-week game is the one that carries ifWin and ifLose. Null when no game has them.
 function currentGame(st) {
   return st.myGames.filter(function (g) { return isNum(g.ifWin) && isNum(g.ifLose); })[0] || null;
 }
-// "Playoff odds 81% with a win, 48% with a loss"
-function oddsLine(g) {
-  return "Playoff odds " + pct(g.ifWin) + " with a win, " + pct(g.ifLose) + " with a loss";
+// The current week's line in Standings, same wording as the Lineup card
+function oddsLine(g, clinch) {
+  return oddsText(g, clinch);
 }
-// "This week swings your odds by 33 points."
+// "This week moves your odds by 18.4 points." Same significant figures as pct, no % sign. The odds are stored
+// to 2 decimals, so a gap under 0.005 means they are equal.
 function swingLine(g) {
-  const n = Math.round(g.ifWin - g.ifLose);
-  return "This week swings your odds by " + n + (n === 1 ? " point." : " points.");
+  const d = Math.abs(g.ifWin - g.ifLose);
+  if (d < 0.005) return "This week does not change your odds.";
+  const v = d < 1 ? Number(d.toFixed(2)) : Number(d.toPrecision(3));
+  return "This week moves your odds by " + v + (v === 1 ? " point." : " points.");
 }
 
 function renderStandings(league, meta) {
@@ -1276,24 +1384,25 @@ function renderStandings(league, meta) {
   const me = st.teams.filter(function (t) { return t.isMine; })[0];
   const cur = currentGame(st);
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
+  const methods = [];   // explanations, folded at the bottom of the view
   const sm = el("div", "summary");
   const hasByes = st.byes > 0;   // a league with no playoff byes shows no Bye number or column
-  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? pct(me.playoffPct) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct) : "n/a"]] : []).forEach(function (x) {
+  // compact: the summary boxes are narrow on a phone, so ">99.9%" and "<0.01%" rather than the long words
+  [["Record", me ? record(me) : "n/a"], ["Playoffs", me ? playoffStat(me, true) : "n/a"]].concat(hasByes ? [["Bye", me ? pct(me.byePct, byeSettled(me), true) : "n/a"]] : []).forEach(function (x) {
     sm.appendChild(statBox(x[0], x[1]));
   });
   head.appendChild(sm);
   if (me) head.appendChild(el("div", "psub", "Seed " + me.seed + " now. Projected " + me.projWins.toFixed(1) + " wins, average finish seed " + me.avgSeed.toFixed(1) + "."));
-  if (cur) head.appendChild(el("div", "psub", swingLine(cur)));
+  if (cur && !myClinch(st)) head.appendChild(el("div", "psub", swingLine(cur)));   // the berth line already says the odds are settled
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
-  secSum.appendChild(el("p", "muted aside", (st.weeksLeft.length
+  methods.push((st.weeksLeft.length
     ? "Odds come from playing out the rest of the regular season (" + weekSpan(st.weeksLeft) + ") " + st.sims.toLocaleString("en-US") +
       " times. Each team's expected score is its own best lineup under the board's projections, with a spread of " + st.sd.toFixed(1) +
       " points, the typical week to week swing in this league. "
     : "The regular season is over, so the odds are the final standings. ") +
     "Top " + st.playoffTeams + " make the playoffs" + (hasByes ? " and top " + st.byes + " get a bye." : ". There are no byes.") +
-    (st.divisions ? " Assumes division winners take the top seeds." : "")));
+    (st.divisions ? " Assumes division winners take the top seeds." : ""));
 
   secGames.appendChild(el("h2", null, "Your games"));
   const gc = el("div", "card list");
@@ -1304,10 +1413,10 @@ function renderStandings(league, meta) {
     const body = el("div", "pbody");
     body.appendChild(el("div", "pname", "vs " + g.opp));
     body.appendChild(el("div", "psub", "You " + g.myMean.toFixed(1) + " · them " + g.oppMean.toFixed(1) + " expected"));
-    if (g === cur) body.appendChild(el("div", "psub", oddsLine(g)));
+    if (g === cur) body.appendChild(el("div", "psub", oddsLine(g, myClinch(st))));
     pr.appendChild(body);
     const nums = el("div", "pnums");
-    nums.appendChild(el("div", "pts " + (g.winPct >= 60 ? "good" : g.winPct <= 40 ? "bad" : ""), pct(g.winPct)));
+    nums.appendChild(el("div", "pts " + (g.winPct >= 60 ? "good" : g.winPct <= 40 ? "bad" : ""), wholePct(g.winPct)));
     nums.appendChild(el("div", "range", "to win"));
     pr.appendChild(nums);
     row.appendChild(pr);
@@ -1337,8 +1446,8 @@ function renderStandings(league, meta) {
     tr.appendChild(name);
     tr.appendChild(el("td", "num", record(r)));
     tr.appendChild(el("td", "num pf", r.pointsFor.toFixed(1)));
-    tr.appendChild(el("td", "num strong", pct(r.playoffPct)));
-    if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct)));
+    tr.appendChild(el("td", "num strong", playoffStat(r, true)));
+    if (hasByes) tr.appendChild(el("td", "num bye", pct(r.byePct, byeSettled(r), true)));
     tb.appendChild(tr);
   });
   t.appendChild(tb);
@@ -1346,7 +1455,7 @@ function renderStandings(league, meta) {
   secTable.appendChild(card);
   secTable.appendChild(el("div", "muted", "The line marks the last playoff spot today. Seeds use record, then points for."));
 
-  return columns([secSum, secGames, sourcesSection(league, meta)], [secTable]);
+  return withHow(columns([secSum, secGames, sourcesSection(league, meta)], [secTable]), methods);
 }
 
 // ---------------------------------------------------------------- shotguns (house rule, ESPN league)
@@ -1400,7 +1509,6 @@ function renderShotguns(league, meta) {
   const sm = shotgunSummary(sg);
 
   const head = el("div", "card");
-  head.appendChild(el("div", "muted", league.league.teamName + ", week " + league.week));
   const box = el("div", "summary");
   box.appendChild(statBox("League this season", String(sm.season)));
   if (sm.mine !== null) box.appendChild(statBox("You this season", String(sm.mine)));
@@ -1409,12 +1517,12 @@ function renderShotguns(league, meta) {
   if (sm.leader) head.appendChild(el("div", "psub", "Most this season: " + sm.leader.name + " with " + shotgunWord(sm.leader.total) + "."));
   secSum.appendChild(head);
   freshnessWarnings(league, meta, secSum);
-  secSum.appendChild(el("p", "muted aside", "The rule: anyone in your starting lineup, kicker and D/ST included, who scores 0 or less means one shotgun. Bench and IR do not count. Points are ESPN's league scoring. Shotguns not done by the end of Monday night football double, and the board does not track that, so these are raw counts for each week."));
+  const methods = ["The rule: anyone in your starting lineup, kicker and D/ST included, who scores 0 or less means one shotgun. Bench and IR do not count. Points are ESPN's league scoring. Shotguns not done by the end of Monday night football double, and the board does not track that, so these are raw counts for each week."];
 
   const weeks = sg.weeks || [];
   if (!weeks.length) {
     secLast.appendChild(el("div", "card", "No finished weeks yet."));
-    return columns([secSum, sourcesSection(league, meta)], [secLast]);
+    return withHow(columns([secSum, sourcesSection(league, meta)], [secLast]), methods);
   }
   const last = weeks[0];
   secLast.appendChild(el("h2", null, "Week " + last.week + ", " + shotgunWord(sm.lastTotal)));
@@ -1454,7 +1562,130 @@ function renderShotguns(league, meta) {
       secOlder.appendChild(d);
     });
   }
-  return columns([secSum, secTable, sourcesSection(league, meta)], [secLast, secOlder]);
+  return withHow(columns([secSum, secTable, sourcesSection(league, meta)], [secLast, secOlder]), methods);
+}
+
+// ---------------------------------------------------------------- Matchup: the opponent's side this week
+// Pure helpers first. tests/test_site_matchup.py runs them through node.
+// A gain at or over BETTER_GAIN is worth a line under Better options. Under SET_GAIN they have nothing to fix.
+const BETTER_GAIN = 2;
+const SET_GAIN = 0.05;
+// Why a starter cannot play, in the words the Lineup view uses. Anything else reads as ineligible.
+function missWord(p) {
+  if (hasFlag(p, "OUT")) return "out";
+  if (hasFlag(p, "BYE")) return "on bye";
+  if (hasFlag(p, "IR")) return "on IR";
+  return "ineligible";
+}
+// "Their lineup is set right." or "They are leaving 4.8 points on the bench."
+function opponentGainText(opp) {
+  if (!isNum(opp.gain) || opp.gain < SET_GAIN) return "Their lineup is set right.";
+  return "They are leaving " + opp.gain.toFixed(1) + " points on the bench.";
+}
+// The bold line for one mistake
+function opponentMistake(e) {
+  if (e.kind === "empty") return "Their " + e.slot + " slot is empty.";
+  if (!e.player) return "Their " + e.slot + " starter cannot play.";
+  return "Starting " + e.player.name + ", who is " + missWord(e.player) + ".";
+}
+// The fix line under a mistake
+// "Best fix: move Sam Bell to RB and start Tre Tucker, +7.1" when a starter changes slots on the way
+function opponentFix(e) {
+  if (!e.fix) return "No eligible fix left.";
+  const moves = (e.shift || []).map(function (x) { return "move " + x.player.name + " to " + x.slot; });
+  return "Best fix: " + moves.concat(["start " + e.fix.name]).join(" and ") + (isNum(e.gain) ? ", " + signed(e.gain) : "");
+}
+// Moves worth a line: at least BETTER_GAIN. The build's better list is what is left once the mistakes are fixed.
+// Builds without it fall back to all moves, minus the slots that already have a mistake.
+function opponentBetter(opp) {
+  const hit = new Set((opp.errors || []).map(function (e) { return e.slot; }));
+  const list = opp.better || (opp.moves || []).filter(function (m) { return !hit.has(m.slot); });
+  return list.filter(function (m) { return isNum(m.gain) && m.gain >= BETTER_GAIN; });
+}
+// The note under a changed slot: "Better: Sam Bell, 12.0"
+function opponentBetterText(s) { return "Better: " + s.recommended.name + ", " + num(s.recommended.points); }
+// One better option, in the third person: "They could start Justin Herbert over Matthew Stafford at QB, +2.2"
+function opponentMoveLine(m) {
+  if (m.in && m.out) return "They could start " + m.in.name + " over " + m.out.name + " at " + m.slot + ", " + signed(m.gain);
+  if (m.in) return "They could start " + m.in.name + " at " + m.slot + ", " + signed(m.gain);
+  return "They could remove " + m.out.name + " from " + m.slot + ". No eligible replacement. " + signed(m.gain);
+}
+
+// One slot of their lineup. A changed slot gets the better option as its opts.close line, like a close call on Lineup.
+function oppSlot(s) {
+  const wrap = el("div", "slot" + (s.changed ? " changed" : ""));
+  wrap.appendChild(playerRow(s.current, { chip: s.slot, detail: true, close: s.changed && s.recommended ? opponentBetterText(s) : "" }));
+  return wrap;
+}
+// Their bench: playable first, the rest folded away, as on the Lineup view
+function oppBenchCard(bench) {
+  const bc = el("div", "card list");
+  const split = benchSplit(bench);
+  split.playable.forEach(function (p) { bc.appendChild(benchRow(p)); });
+  if (split.out.length) {
+    const fold = el("details", "fold outs");
+    fold.appendChild(el("summary", null, "Show " + split.out.length + " out, on bye or on IR"));
+    split.out.forEach(function (p) { fold.appendChild(benchRow(p)); });
+    bc.appendChild(fold);
+  }
+  if (!bench.length) bc.appendChild(el("div", "slot muted", "Nobody on the bench."));
+  return bc;
+}
+
+// Their side of this week's game: the score they set, the best they could have set, their mistakes, their lineup and bench.
+// Reads league.opponent only. The view does not exist when that is null (VIEWS).
+function renderMatchup(league, meta) {
+  const opp = league.opponent;
+  const secSum = el("section", "s-sum");
+  const secMistakes = el("section", "s-moves");
+  const secBetter = el("section", "s-moves");
+  const secLineup = el("section", "s-lineup");
+  const secBench = el("section", "s-bench");
+
+  const card = el("div", "card");
+  card.appendChild(el("div", "muted", "Week " + opp.week + " vs " + (opp.name || "their team")));
+  const sum = el("div", "summary");
+  sum.append(statBox("As set", num(opp.currentPoints)), statBox("Best possible", num(opp.bestPoints)));
+  card.appendChild(sum);
+  card.appendChild(el("div", "opp-say", opponentGainText(opp)));
+  const errors = opp.errors || [];
+  const better = opponentBetter(opp);
+  if (!errors.length && !better.length) card.appendChild(el("div", "muted", "No clear mistakes."));
+  card.appendChild(el("div", "muted", "They can still change it until each game kicks off."));
+  secSum.appendChild(card);
+
+  // Clear errors only. The section exists only when there is one, so the heading never sits over an empty list.
+  const side = [secSum];
+  if (errors.length) {
+    secMistakes.appendChild(el("h2", null, "Their mistakes"));
+    errors.forEach(function (e) {
+      const box = el("div", "alert injury");
+      box.appendChild(el("div", "lead", opponentMistake(e)));
+      box.appendChild(el("div", "line", opponentFix(e)));
+      secMistakes.appendChild(box);
+    });
+    side.push(secMistakes);
+  }
+  if (better.length) {
+    secBetter.appendChild(el("h2", null, "Better options for them"));
+    const bet = el("div", "card");
+    better.forEach(function (m) { bet.appendChild(el("div", "move", opponentMoveLine(m))); });
+    secBetter.appendChild(bet);
+    side.push(secBetter);
+  }
+
+  secLineup.appendChild(el("h2", null, "Their lineup"));
+  const slots = el("div", "card list");
+  (opp.slots || []).forEach(function (s) { slots.appendChild(oppSlot(s)); });
+  secLineup.appendChild(slots);
+
+  secBench.appendChild(el("h2", null, "Their bench"));
+  secBench.appendChild(oppBenchCard(opp.bench || []));
+
+  return withHow(columns(side, [secLineup, secBench]), [
+    "Their lineup is the one the league shows. The best possible is the best legal lineup from the same roster and projections, the way your own Lineup view works.",
+    "Mistakes are clear ones only: a starter who is out, on bye or on IR, or a slot with nobody in it. Better options are moves worth at least 2.0 points.",
+  ]);
 }
 
 // ---------------------------------------------------------------- views and routing (docs/STATES.md)
@@ -1462,6 +1693,7 @@ function renderShotguns(league, meta) {
 // Standings is listed whenever the key exists, even when null, so the ESPN league can say why it is empty.
 const VIEWS = [
   ["lineup", "Lineup", function () { return true; }],
+  ["matchup", "Matchup", function (league) { return !!league.opponent; }],
   ["waivers", "Waivers", function (league) { return !!league.waivers; }],
   ["trade", "Trade", function (league) { return !!league.trade; }],
   ["standings", "Standings", function (league) { return "standings" in league; }],
@@ -1541,10 +1773,17 @@ function tabStatus(league) {
   if ((lu.watch || []).length) return { text: lu.watch.length + " Q", cls: "warn" };
   return { text: "✓ Set", cls: "muted" };
 }
-// The All tab: the total count of to-dos across leagues, or Set
+// The All tab: tabStatus's order across leagues, with totals. Any alert is Out (red dot), then moves (flag pill),
+// then watches (orange), else Set. A league with a gain but no move rows counts as one move.
 function allStatus(leagues) {
-  const n = leagues.reduce(function (a, lg) { return a + leagueTodos(lg).length; }, 0);
-  return n ? { text: n + " to do", cls: "warn" } : { text: "✓ Set", cls: "muted" };
+  const total = function (f) { return leagues.reduce(function (a, lg) { return a + f(lg.lineup); }, 0); };
+  const alerts = total(function (lu) { return (lu.alerts || []).length; });
+  if (alerts) return { text: alerts + " out", cls: "out" };
+  const moves = total(function (lu) { return (lu.moves || []).length || (lu.gain > 0 ? 1 : 0); });
+  if (moves) return { text: moves + (moves === 1 ? " move" : " moves"), cls: "good" };
+  const watches = total(function (lu) { return (lu.watch || []).length; });
+  if (watches) return { text: watches + " Q", cls: "warn" };
+  return { text: "✓ Set", cls: "muted" };
 }
 // Players recommended to start in 2 or more leagues. Matched by name and position, since ESPN and Sleeper ids differ.
 // Most leagues first, then the earliest kickoff, then name.
@@ -1607,8 +1846,15 @@ function tabStatusNode(st) {
   n.appendChild(document.createTextNode(st.text));
   return n;
 }
+// Alerts and watches get the Lineup injury box: ink text, bold first sentence, edge color as the signal only.
+// The first sentence ends where the kickoff or the backup line starts.
 function todoNode(it) {
-  return el("div", it.kind === "alert" ? "alert" : it.kind === "watch" ? "warn" : "move", it.text);
+  if (it.kind === "move") return el("div", "move", it.text);
+  const n = el("div", it.kind === "alert" ? "alert injury" : "warn injury");
+  const lead = it.text.split(/ (?=Kickoff |If he sits, )/)[0];
+  n.appendChild(el("span", "lead", lead));
+  n.appendChild(document.createTextNode(it.text.slice(lead.length)));
+  return n;
 }
 
 // The All view. Every to-do grouped by league (league names open that league's Lineup), players starting in
@@ -1717,10 +1963,19 @@ function shouldReload(loadedIso, freshIso) {
   if (isNaN(Date.parse(freshIso))) return false;
   return Date.parse(loadedIso) !== Date.parse(freshIso);
 }
-// Header line, or "" when the build has no nextRefresh (older builds, and the ESPN league until the field ships)
-function nextRefreshText(iso) {
+// "Next refresh 5:07 PM" on the same Central day as the build, "Next refresh Sun 10:47 AM" otherwise.
+// "" when the build has no nextRefresh (older builds, and the ESPN league until the field ships).
+function nextRefreshText(iso, buildIso) {
   const t = shortWhen(iso);
-  return t ? "Next refresh " + t : "";
+  if (!t) return "";
+  const d = new Date(iso), b = new Date(buildIso);
+  const sameDay = !isNaN(b) && CENTRAL_DAY.format(d) === CENTRAL_DAY.format(b);
+  return "Next refresh " + (sameDay ? clockOnly(iso) : t);
+}
+// The one header line: "Week 14. Built Fri 4:07 AM. Next refresh 5:07 PM."
+function headerLine(week, generatedIso, nextIso) {
+  const next = nextRefreshText(nextIso, generatedIso);
+  return "Week " + week + ". Built " + stamp(generatedIso) + "." + (next ? " " + next + "." : "");
 }
 // The sticky bar's height, so the builder scrolls to a spot below it (style.css, #builder)
 function setBarHeight() {
@@ -1738,11 +1993,7 @@ async function main() {
     return;
   }
   if (!leagues.length) { fail("The board has no leagues. Nothing to show."); return; }
-  document.getElementById("stamp").textContent = "Week " + meta.week + ", built " + when(meta.generatedAt);
-  const nextLine = nextRefreshText(meta.nextRefresh);
-  const nextEl = document.getElementById("next");
-  nextEl.textContent = nextLine;
-  nextEl.hidden = !nextLine;
+  document.getElementById("stamp").textContent = headerLine(meta.week, meta.generatedAt, meta.nextRefresh);
 
   const tabs = document.getElementById("tabs");
   const viewbar = document.getElementById("viewbar");
@@ -1790,15 +2041,15 @@ async function main() {
       : view === "standings" ? renderStandings(lg, meta)
       : view === "shotguns" ? renderShotguns(lg, meta)
       : view === "trade" ? tradeBody(i, lg)
+      : view === "matchup" ? renderMatchup(lg, meta)
       : renderLeague(lg, meta);
     const keepY = view === "trade" ? window.scrollY : 0;
     viewbar.replaceChildren();
-    if (!onAll) {
-      if (viewsFor(lg).length > 1) viewbar.appendChild(viewSwitch(lg, view, function (nv) { show(i, nv); }));
-      const app = appLink(lg);
-      if (app) viewbar.appendChild(app);
-    }
-    panel.replaceChildren(body);
+    if (!onAll && viewsFor(lg).length > 1) viewbar.appendChild(viewSwitch(lg, view, function (nv) { show(i, nv); }));
+    // The app link stays out of the sticky bar. Lineup puts it inside the scoreboard card, other views lead the panel with it.
+    const app = onAll ? null : appLink(lg);
+    const inCard = view === "lineup" && !!thisGame(lg);
+    panel.replaceChildren.apply(panel, app && !inCard ? [app, body] : [body]);
     setBarHeight();
     if (view === "trade") {
       const st = tradeState[lg.league.key];
@@ -1823,8 +2074,11 @@ async function main() {
     b.id = "tab-" + l.league.key;
     b.setAttribute("role", "tab");
     b.setAttribute("aria-controls", "panel");
-    b.appendChild(el("span", "tname", l.league.name));
-    b.appendChild(tabStatusNode(tabStatus(l)));
+    const status = tabStatus(l);
+    b.title = l.league.name;
+    b.setAttribute("aria-label", l.league.name + ". " + status.text);   // the full name, since the tab shows the short one
+    b.appendChild(el("span", "tname", l.league.shortName || l.league.name));
+    b.appendChild(tabStatusNode(status));
     b.addEventListener("click", function () { show(leagues.indexOf(l), leagueView); });
     tabs.appendChild(b);
   });

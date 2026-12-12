@@ -279,7 +279,23 @@ console.log(JSON.stringify({
     assert got["due"] == [False, True], "meta.json is refetched at most once a minute"
     assert got["reload"] == [False, True, False, True], "a changed generatedAt reloads, a missing one never does"
     assert got["none"] == ""
-    assert re.fullmatch(r"Next refresh Sun 10:47\s[AP]M", got["some"]), got["some"]
+    assert re.fullmatch(r"Next refresh Sun\s10:47\s[AP]M", got["some"]), got["some"]
+
+
+@needs_node
+def test_header_line_drops_the_day_only_when_the_next_refresh_is_on_the_build_day():
+    got = _node("""
+console.log(JSON.stringify({
+  sameDay: headerLine(14, "2026-12-11T10:07:00Z", "2026-12-11T23:07:00Z"),   // Fri 4:07 AM build, 5:07 PM refresh (Central, CST)
+  nextDay: headerLine(14, "2026-12-11T10:07:00Z", "2026-12-13T16:47:00Z"),   // Sun 10:47 AM refresh keeps its day
+  noNext: headerLine(14, "2026-12-11T10:07:00Z", undefined),
+}));""")
+    assert "4:07\u00a0AM" in got["sameDay"] and "5:07\u00a0PM" in got["sameDay"]   # times never break before AM/PM
+    got = {k: v.replace("\u00a0", " ") for k, v in got.items()}
+    assert got["sameDay"] == "Week 14. Built Fri 4:07 AM. Next refresh 5:07 PM.", got["sameDay"]
+    assert got["nextDay"] == "Week 14. Built Fri 4:07 AM. Next refresh Sun 10:47 AM.", got["nextDay"]
+    assert got["noNext"] == "Week 14. Built Fri 4:07 AM.", got["noNext"]
+    assert "\u2014" not in json.dumps(got) and ";" not in "".join(got.values())   # UI copy: no em dashes, no semicolons
 
 
 # ---------------------------------------------------------------- S5: All tab, league tab status, to-dos, exposure
@@ -308,14 +324,46 @@ def test_site_tab_status():
     got = _node(S5_LEAGUES_JS + """
 console.log(JSON.stringify({
   alpha: tabStatus(ALPHA), beta: tabStatus(BETA), gamma: tabStatus(GAMMA), delta: tabStatus(DELTA),
-  allStatus: allStatus(ALL4), allSet: allStatus([DELTA]),
+  allStatus: allStatus(ALL4), allSet: allStatus([DELTA]), allMoves: allStatus([ALPHA]),
 }));""")
     assert got["alpha"] == {"text": "+1.6", "cls": "good"}
     assert got["beta"] == {"text": "2 Q", "cls": "warn"}, "questionable count is the watch length"
     assert got["gamma"] == {"text": "Out", "cls": "out"}, "any alert means Out, even with a gain"
     assert got["delta"] == {"text": "\u2713 Set", "cls": "muted"}
-    assert got["allStatus"] == {"text": "4 to do", "cls": "warn"}   # alpha 1 move, beta 2 watch, gamma 1 alert
+    assert got["allStatus"] == {"text": "1 out", "cls": "out"}   # gamma has an alert, so it beats alpha's move and beta's watches
+    assert got["allMoves"] == {"text": "1 move", "cls": "good"}
     assert got["allSet"] == {"text": "\u2713 Set", "cls": "muted"}
+
+
+@needs_node
+def test_all_status_order_and_totals():
+    got = _node(S5_LEAGUES_JS + """
+const GAIN_ONLY = lg("g", "G", {gain: 2.0});
+const ALERT2 = lg("a2", "A2", {alerts: [{player: "Kyle Pitts", slot: "TE", flags: ["BYE"], backup: null},
+                                       {player: "Tony Pollard", slot: "RB", flags: ["OUT"], backup: null}]});
+const WATCH3 = lg("w3", "W3", {watch: [{player: "A", slot: "RB", flags: ["QUESTIONABLE"]},
+                                      {player: "B", slot: "WR", flags: ["QUESTIONABLE"]},
+                                      {player: "C", slot: "TE", flags: ["QUESTIONABLE"]}]});
+console.log(JSON.stringify({
+  alertsTotal: allStatus([GAMMA, ALERT2, BETA]),           // 1 + 2 alerts, moves and watches ignored
+  alertBeatsMove: allStatus([ALPHA, GAMMA]),
+  movesTotal: allStatus([ALPHA, ALPHA, BETA]),             // 1 + 1 moves, the watches do not count
+  gainOnly: allStatus([GAIN_ONLY, BETA]),                  // a gain with no move rows is one move
+  movesBeatWatches: allStatus([BETA, ALPHA]),
+  watchesTotal: allStatus([BETA, WATCH3]),                 // 2 + 3
+  watchOnly: allStatus([WATCH3]),
+  setAll: allStatus([DELTA, DELTA]),
+  empty: allStatus([]),
+}));""")
+    assert got["alertsTotal"] == {"text": "3 out", "cls": "out"}
+    assert got["alertBeatsMove"] == {"text": "1 out", "cls": "out"}
+    assert got["movesTotal"] == {"text": "2 moves", "cls": "good"}
+    assert got["gainOnly"] == {"text": "1 move", "cls": "good"}
+    assert got["movesBeatWatches"] == {"text": "1 move", "cls": "good"}
+    assert got["watchesTotal"] == {"text": "5 Q", "cls": "warn"}
+    assert got["watchOnly"] == {"text": "3 Q", "cls": "warn"}
+    assert got["setAll"] == {"text": "\u2713 Set", "cls": "muted"}
+    assert got["empty"] == {"text": "\u2713 Set", "cls": "muted"}
 
 
 @needs_node
@@ -325,8 +373,8 @@ console.log(JSON.stringify({
   alpha: leagueTodos(ALPHA), beta: leagueTodos(BETA), gamma: leagueTodos(GAMMA), delta: leagueTodos(DELTA),
 }));""")
     assert got["alpha"] == [{"kind": "move", "text": "Start Ann Cole over Bo Dean at FLEX. +1.6"}]
-    assert got["beta"][0] == {"kind": "watch", "text": "Ladd McConkey (FLEX) is questionable. Kickoff Sun 3:05 PM. If he sits, start Tre Tucker."}
-    assert got["beta"][1] == {"kind": "watch", "text": "Matt Gay (K) is questionable. Kickoff Sun 12:00 PM."}, "no backup, no swap line"
+    assert got["beta"][0] == {"kind": "watch", "text": "Ladd McConkey (FLEX) is questionable. Kickoff Sun\u00a03:05\u00a0PM. If he sits, start Tre Tucker."}
+    assert got["beta"][1] == {"kind": "watch", "text": "Matt Gay (K) is questionable. Kickoff Sun\u00a012:00\u00a0PM."}, "no backup, no swap line"
     assert got["gamma"] == [{"kind": "alert", "text": "Jordan Hart is starting at RB and is out, injured reserve. If he sits, start Sam Bell."}]
     assert got["delta"] == []
 

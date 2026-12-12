@@ -188,7 +188,7 @@ def _league_games(lc, norm, rosters, week, last_week):
                                    "pointsAgainst": r.get("pointsAgainst")} for r in rosters["standings"] if r["teamId"] in name}
     schedule = [(g["week"], name[g["homeTeamId"]], name[g["awayTeamId"]]) for g in rosters["schedule"]
                 if week <= g["week"] <= last_week and g["homeTeamId"] in name and g["awayTeamId"] in name]
-    return records, {}, 0, {}, schedule, rosters["settings"].get("playoffTeams") or 6
+    return records, {}, rosters["settings"].get("divisions"), {}, schedule, rosters["settings"].get("playoffTeams") or 6
 
 
 def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, plays, this_week):
@@ -206,12 +206,15 @@ def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, pl
             means[(w, n)] = this_week(players[n]) if w == week else trades.playoff_total(slots, [w], players[n], plays)[0]
     sd = odds.weekly_sd(history)
     byes = odds.playoff_byes(n_playoff)
-    sim = odds.simulate(teams, records, schedule, means, sd, n_playoff, division, n_div, byes, focus=team_name)
+    sim = odds.simulate(teams, records, schedule, means, sd, n_playoff, division, n_div or 0, byes, focus=team_name)
     mine_sim = sim.get(team_name, {})
     swing = {k: mine_sim.pop(k) for k in ("ifWin", "ifLose") if k in mine_sim}   # kept out of the team rows
     now = odds.seed_order(teams, {n: records[n]["wins"] + 0.5 * records[n]["ties"] for n in teams},
-                          {n: records[n]["pointsFor"] for n in teams}, division, n_div)
-    rows = [{"name": n, "isMine": n == team_name, "seed": i + 1, "division": division.get(n),
+                          {n: records[n]["pointsFor"] for n in teams}, division, n_div or 0)
+    clinch = odds.clinch_status(teams, records, schedule, division, n_div, n_playoff)
+    bye = odds.bye_status(teams, records, schedule, division, n_div, byes, playoff=clinch)
+    rows = [{"name": n, "isMine": n == team_name, "seed": i + 1, "division": division.get(n), "clinch": clinch[n],
+             "byeStatus": bye[n],
              **{k: records[n].get(k) for k in ("wins", "losses", "ties", "pointsFor", "pointsAgainst")}, **sim[n]}
             for i, n in enumerate(now)]
     mine = [{"week": w, "opp": b if a == team_name else a,
@@ -220,7 +223,9 @@ def standings_block(lc, norm, rosters, week, pw, slots, rosters_t, team_name, pl
              **(swing if w == week else {})}
             for w, a, b in sorted(schedule) if team_name in (a, b)]
     return {"teams": rows, "myGames": mine, "weeksLeft": sorted({g[0] for g in schedule}), "sd": sd, "sims": odds.SIMS,
-            "playoffTeams": n_playoff, "byes": byes, "divisions": n_div}
+            # the count only where division membership is known (Sleeper). ESPN gives a count without members,
+            # which the clinch check uses, but seeds and odds there ignore divisions, so the page must not say otherwise
+            "playoffTeams": n_playoff, "byes": byes, "divisions": (n_div or 0) if any(v is not None for v in division.values()) else 0}
 
 
 def trade_picks(norm: dict, season: int, rosters_t: list) -> dict:
@@ -406,30 +411,11 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
             slots = order
             cur = _sleeper_current(order, mine["starters"])
 
-        for p in my_players:   # IR and taxi players cannot start without a roster move. Only real IR gets the flag
-            if p["slot"] in ("IR", "TAXI"):
-                p["eligible"] = False
-                if p["slot"] == "IR" and "IR" not in p["flags"]:
-                    p["flags"].append("IR")
-        by_id = {p["id"]: p for p in my_players}
-        pos_of = {p["id"]: p["pos"] for p in my_players}
-        # locked starters stay where they are, bench players that are locked cannot be moved in
-        fixed = {i: c for i, c in enumerate(cur) if c is not None and by_id[c]["locked"]}
-        for p in my_players:
-            if p["locked"] and p["id"] not in fixed.values():
-                p["eligible"] = False
-        pts = {p["id"]: (p["points"] or 0.0) if p["eligible"] else 0.0 for p in my_players}   # a locked OUT starter scores 0 but keeps the slot
-        chosen = lineup.recommend(slots, [{"id": p["id"], "pos": p["pos"], "points": p["points"] or 0.0, "eligible": p["eligible"]} for p in my_players],
-                                  fixed=fixed)
-        rec_slots = lineup.arrange(slots, chosen, cur, pos_of, fixed=fixed)
-        mv = lineup.moves(slots, cur, rec_slots, pts, pos_of)
+        ev = evaluate_lineup(slots, cur, my_players)   # the same rules run for your team and for this week's opponent
+        by_id, pts, rec_slots, mv, fixed = ev["by_id"], ev["pts"], ev["rec"], ev["moves"], ev["fixed"]
 
         def brief(pid):
-            if pid is None:
-                return None
-            p = by_id[pid]
-            return {k: p[k] for k in ("id", "name", "pos", "team", "points", "espn", "rotowire", "floor", "ceiling", "flags",
-                                      "eligible", "game", "injuryNotes", "locked", "ppg", "games", "newsUpdated", "recent")}
+            return None if pid is None else _brief_of(by_id[pid])
 
         # ---- lineup context: next best per slot, backups for flagged starters, late risk
         cur_ids = [c for c in cur if c]
@@ -450,8 +436,7 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
                               "injuryNotes": p["injuryNotes"], "backup": lineup.backup_for(cands, p["points"]),
                               "lateRisk": lineup.late_risk(kick, cands)})
 
-        cur_total = round(sum(pts.get(c, 0.0) for c in cur if c), 1)
-        rec_total = round(sum(pts.get(r, 0.0) for r in rec_slots if r), 1)
+        cur_total, rec_total = ev["cur_total"], ev["rec_total"]
         if rec_total < cur_total:
             raise BuildError(f"{lc['key']}: recommended {rec_total} below current {cur_total}, optimizer bug")
         for p in my_players:
@@ -462,9 +447,11 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
             app_name, app_url = "ESPN", f"https://fantasy.espn.com/football/team?leagueId={lc['id']}&teamId={cfg['espnTeamId']}"
         else:
             app_name, app_url = "Sleeper", f"https://sleeper.com/leagues/{lc['id']}/team"
+        # ---- this week's opponent, judged by the same rules as your lineup. Read-only on the shared records
+        opp = opponent_block(lc, week, entry[2] if len(entry) > 2 else None, rosters, cfg["espnTeamId"], slots, team_recs)
         out = {
             "generatedAt": generated, "season": season, "week": week,
-            "league": {"key": lc["key"], "name": lg.name, "platform": lg.platform, "teamName": team_name,
+            "league": {"key": lc["key"], "name": lg.name, "shortName": lc.get("shortName"), "platform": lg.platform, "teamName": team_name,
                        "appName": app_name, "appUrl": app_url},
             "sources": {k: sources[k] for k in src_used if k in sources},
             "lineup": {
@@ -476,6 +463,7 @@ def build(season: int, week: int, raw_root=RAW, out_dir=BUILD, rosters_path=None
                 "alerts": alerts,
                 "watch": watch,
             },
+            "opponent": opp,
             "roster": sorted(my_players, key=lambda p: (-(p["points"] or 0), p["name"])),
             "scoringNotes": lg.notes,
         }
@@ -686,6 +674,132 @@ def _sleeper_current(order: list[str], starters: list[str]) -> list:
     for i, pid in enumerate(starters[:len(order)]):
         cur[i] = None if pid in ("0", 0, None) else pid
     return cur
+
+
+BRIEF_KEYS = ("id", "name", "pos", "team", "points", "espn", "rotowire", "floor", "ceiling", "flags",
+              "eligible", "game", "injuryNotes", "locked", "ppg", "games", "newsUpdated", "recent")
+
+
+def _brief_of(p: dict) -> dict:
+    return {k: p[k] for k in BRIEF_KEYS}
+
+
+def evaluate_lineup(slots: list[str], cur: list, players: list[dict]) -> dict:
+    """The lineup rules for one team. IR and taxi players are ineligible, locked starters keep their slot, locked
+    bench players cannot come in, and an ineligible starter scores 0. Returns the best legal lineup and the moves
+    to reach it. Sets eligible and the IR flag on the dicts it is given, so pass copies for any other team."""
+    for p in players:   # IR and taxi players cannot start without a roster move. Only real IR gets the flag
+        if p["slot"] in ("IR", "TAXI"):
+            p["eligible"] = False
+            if p["slot"] == "IR" and "IR" not in p["flags"]:
+                p["flags"].append("IR")
+    by_id = {p["id"]: p for p in players}
+    pos_of = {p["id"]: p["pos"] for p in players}
+    # locked starters stay where they are, bench players that are locked cannot be moved in
+    fixed = {i: c for i, c in enumerate(cur) if c is not None and by_id[c]["locked"]}
+    for p in players:
+        if p["locked"] and p["id"] not in fixed.values():
+            p["eligible"] = False
+    pts = {p["id"]: (p["points"] or 0.0) if p["eligible"] else 0.0 for p in players}   # a locked OUT starter scores 0 but keeps the slot
+    chosen = lineup.recommend(slots, [{"id": p["id"], "pos": p["pos"], "points": p["points"] or 0.0, "eligible": p["eligible"]} for p in players],
+                              fixed=fixed)
+    rec = lineup.arrange(slots, chosen, cur, pos_of, fixed=fixed)
+    return {"by_id": by_id, "pos_of": pos_of, "fixed": fixed, "pts": pts, "rec": rec,
+            "moves": lineup.moves(slots, cur, rec, pts, pos_of),
+            "cur_total": round(sum(pts.get(c, 0.0) for c in cur if c), 1),
+            "rec_total": round(sum(pts.get(r, 0.0) for r in rec if r), 1)}
+
+
+def opponent_summary(name: str, week: int, slots: list[str], cur: list, players: list[dict]) -> dict:
+    """This week's opponent: their lineup as set, their best legal lineup, and the mistakes in between.
+    Works on copies of the records, so the trade analyzer reads the same data with or without this."""
+    ev = evaluate_lineup(slots, cur, [dict(p, flags=list(p["flags"])) for p in players])
+    by_id, pts, rec = ev["by_id"], ev["pts"], ev["rec"]
+
+    def brief(pid):
+        return None if pid is None else _brief_of(by_id[pid])
+
+    starters = {c for c in cur if c}
+    errors = []
+    after_fixes = list(cur)   # their lineup with only the mistakes fixed, the base for the other better options
+    for i, s in enumerate(slots):
+        c = cur[i]
+        if c is not None and by_id[c]["eligible"]:
+            continue
+        # The best lineup can fill this slot by moving a starter over (a FLEX RB to RB) and filling that starter's
+        # slot in turn. Follow the shuffle to the bench player who comes in: that player is the fix and the gain.
+        # A locked starter who is out keeps the slot (rec[i] == c), so there is no fix.
+        chain, k = [i], i
+        while rec[k] is not None and rec[k] != cur[k] and rec[k] in starters:
+            k = cur.index(rec[k])
+            if k in chain:
+                break
+            chain.append(k)
+        fix = rec[k] if rec[k] is not None and rec[k] != cur[k] and rec[k] not in starters else None
+        if fix is not None:
+            for j in chain:
+                after_fixes[j] = rec[j]
+        errors.append({"kind": "empty" if c is None else "out", "slot": s, "player": brief(c), "fix": brief(fix),
+                       "gain": round(pts.get(fix, 0.0), 1) if fix is not None else 0.0,
+                       # starters who change slots on the way, so "start a TE" reads right for an RB slot
+                       "shift": [{"player": brief(rec[j]), "slot": slots[j]} for j in chain[:-1]] if fix is not None else []})
+    better = lineup.moves(slots, after_fixes, rec, pts, ev["pos_of"])
+    bench = sorted((p for p in by_id.values() if p["id"] not in starters),
+                   key=lambda p: (not p["eligible"], -(p["points"] or 0.0), p["name"]))
+    return {"name": name, "week": week, "currentPoints": ev["cur_total"], "bestPoints": ev["rec_total"],
+            "gain": round(ev["rec_total"] - ev["cur_total"], 1),
+            "slots": [{"slot": slots[i], "current": brief(cur[i]), "recommended": brief(rec[i]), "changed": cur[i] != rec[i]}
+                      for i in range(len(slots))],
+            "moves": [{"in": brief(m["in"]), "out": brief(m["out"]), "slot": m["slot"], "gain": m["gain"]} for m in ev["moves"]],
+            "errors": errors,
+            # moves left once the mistakes are fixed, so a gain is never counted under both
+            "better": [{"in": brief(m["in"]), "out": brief(m["out"]), "slot": m["slot"], "gain": m["gain"]} for m in better],
+            "bench": [brief(p["id"]) for p in bench]}
+
+
+def opponent_block(lc: dict, week: int, norm: dict | None, rosters: dict | None, espn_team_id, slots: list[str],
+                   team_recs: dict) -> dict | None:
+    """league.opponent for the build, or None when there is no game this week. The Matchup view is extra, so any
+    failure here (a starter id with no record, a schedule row of an odd shape) logs a line and gives None. It never
+    stops the build."""
+    try:
+        opp_name = find_opponent(lc, week, norm, rosters, espn_team_id)
+        if opp_name is None or not team_recs.get(opp_name):
+            return None
+        if lc["platform"] == "espn":
+            opp_cur = _espn_current(slots, team_recs[opp_name])
+        else:
+            opp_starters = next(t["starters"] for t in norm["teams"] if t["teamName"] == opp_name)
+            opp_cur = _sleeper_current(slots, opp_starters)
+        opp = opponent_summary(opp_name, week, slots, opp_cur, team_recs[opp_name])
+    except Exception as e:   # noqa: BLE001 - see the docstring
+        print(f"[build] {lc['key']}: opponent skipped, {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+    if opp["bestPoints"] < opp["currentPoints"]:
+        print(f"[build] {lc['key']}: opponent {opp_name!r} best lineup {opp['bestPoints']} below current {opp['currentPoints']}",
+              file=sys.stderr)
+    return opp
+
+
+def find_opponent(lc: dict, week: int, norm: dict | None, rosters: dict | None, espn_team_id) -> str | None:
+    """Team name of this week's opponent, as the standings name it. None when there is no game: a bye, playoffs
+    over, or no schedule data. Sleeper: the other roster with your matchupId. ESPN: the other side of your schedule row."""
+    if lc["platform"] == "sleeper":
+        if not norm:
+            return None
+        mine = next((t for t in norm["teams"] if t["isMine"]), None)
+        rows = (norm.get("matchups") or {}).get(str(week)) or []
+        me = next((r for r in rows if mine is not None and r["rosterId"] == mine["rosterId"]), None)
+        if me is None or me["matchupId"] is None:
+            return None
+        others = [r["rosterId"] for r in rows if r["matchupId"] == me["matchupId"] and r["rosterId"] != me["rosterId"]]
+        names = {t["rosterId"]: t["teamName"] for t in norm["teams"]}
+        return names.get(others[0]) if len(others) == 1 else None
+    names = {t["teamId"]: t["name"] for t in (rosters or {}).get("teams") or []}
+    for g in (rosters or {}).get("schedule") or []:
+        if g["week"] == week and espn_team_id in (g["homeTeamId"], g["awayTeamId"]):
+            return names.get(g["awayTeamId"] if g["homeTeamId"] == espn_team_id else g["homeTeamId"])
+    return None
 
 
 def main(argv=None) -> int:

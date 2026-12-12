@@ -9,14 +9,17 @@ leagues:
     platform: espn
     id: 125685129
     name: Fantasizing 2026
+    shortName: Fantasizing
     playoffWeeks: [15, 16, 17]   # confirmed by the owner 11/18/26. The public league settings also give 15 to 17 (8 teams, one week a round)
     shotguns: true               # house rule for this ESPN league only: a starter, K or D/ST at 0 or less owes a shotgun. Adds the Shotguns view
   - key: hwh
     platform: sleeper
     id: "1389389185361653760"
     name: "HWH: The League"
+    shortName: HWH
   - key: chicago-dynasty
     platform: sleeper
     id: "1335703355086893056"
     name: Chicago Dynasty
+    shortName: Dynasty
     dynasty: true   # waivers page skips the drop idea. Weekly points ignore dynasty value

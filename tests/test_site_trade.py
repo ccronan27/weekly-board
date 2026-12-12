@@ -65,8 +65,8 @@ console.log(JSON.stringify([
   playoffText(null), playoffText(99.99), playoffText(0),
 ]));""")
     assert got == [
-        "Olav é Trois · seed 3 · 100% playoffs", "Low · seed 12 · under 1% playoffs", "Mid · seed 7 · 38% playoffs",
-        "Nobody", "Olav é Trois", None, "100% playoffs", "0% playoffs",
+        "Olav é Trois · seed 3 · over 99.9% playoffs", "Low · seed 12 · 0.2% playoffs", "Mid · seed 7 · 38.4% playoffs",
+        "Nobody", "Olav é Trois", None, "over 99.9% playoffs", "under 0.01% playoffs",   # no clinch key: 100 and 0 not settled
     ]
 
 
