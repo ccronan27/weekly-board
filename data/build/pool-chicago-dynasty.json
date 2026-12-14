@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T08:34:23Z",
+ "generatedAt": "2026-12-14T11:02:31Z",
  "league": "chicago-dynasty",
  "players": [
   {
@@ -128,7 +128,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Josh Allen",
-   "newsUpdated": "2026-12-14T05:55:06Z",
+   "newsUpdated": "2026-12-14T10:25:09Z",
    "points": 20.7,
    "pos": "QB",
    "ppg": 22.7,
@@ -1012,7 +1012,7 @@
    "teamName": null
   },
   {
-   "ceiling": 23.8,
+   "ceiling": 23.9,
    "eligible": true,
    "espn": 16.4,
    "flags": [],
@@ -1054,7 +1054,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 17.9,
+   "rotowire": 18.0,
    "sd": 6.67,
    "sources": [
     "espn",
@@ -1243,7 +1243,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "James Cook III",
-   "newsUpdated": "2026-12-14T06:20:06Z",
+   "newsUpdated": "2026-12-14T10:25:09Z",
    "points": 16.7,
    "pos": "RB",
    "ppg": 17.8,
@@ -3423,7 +3423,7 @@
     }
    ],
    "rostered": false,
-   "rotowire": 11.7,
+   "rotowire": 11.8,
    "sd": 6.71,
    "sources": [
     "espn",
@@ -4401,7 +4401,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "DJ Moore",
-   "newsUpdated": "2026-12-14T05:25:06Z",
+   "newsUpdated": "2026-12-14T10:35:09Z",
    "points": 10.4,
    "pos": "WR",
    "ppg": 9.4,
@@ -5287,7 +5287,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Tucker Kraft",
-   "newsUpdated": "2026-12-14T06:35:06Z",
+   "newsUpdated": "2026-12-14T08:35:09Z",
    "points": 9.2,
    "pos": "TE",
    "ppg": 8.4,
@@ -7185,7 +7185,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Khalil Shakir",
-   "newsUpdated": "2026-12-14T05:30:06Z",
+   "newsUpdated": "2026-12-14T10:35:09Z",
    "points": 7.9,
    "pos": "WR",
    "ppg": 8.6,
@@ -10528,7 +10528,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Keon Coleman",
-   "newsUpdated": "2026-12-09T15:20:45Z",
+   "newsUpdated": "2026-12-14T10:35:09Z",
    "points": 6.4,
    "pos": "WR",
    "ppg": 6.4,
@@ -12358,7 +12358,7 @@
    "teamName": "The Texans RB Room"
   },
   {
-   "ceiling": 10.8,
+   "ceiling": 10.9,
    "eligible": true,
    "espn": 4.7,
    "flags": [],
@@ -13037,7 +13037,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Jack Bech",
-   "newsUpdated": "2026-12-14T00:35:04Z",
+   "newsUpdated": "2026-12-14T08:35:09Z",
    "points": 4.5,
    "pos": "WR",
    "ppg": 6.1,
@@ -13337,7 +13337,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Ty Johnson",
-   "newsUpdated": "2026-12-08T17:10:34Z",
+   "newsUpdated": "2026-12-14T10:25:09Z",
    "points": 4.4,
    "pos": "RB",
    "ppg": 4.5,
@@ -16564,7 +16564,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Tyrell Shavers",
-   "newsUpdated": "2026-12-08T02:50:19Z",
+   "newsUpdated": "2026-12-14T10:40:09Z",
    "points": 2.0,
    "pos": "WR",
    "ppg": 1.5,
@@ -17310,6 +17310,59 @@
    "teamName": null
   },
   {
+   "ceiling": 2.5,
+   "eligible": true,
+   "espn": 1.5,
+   "flags": [],
+   "floor": 0.4,
+   "game": {
+    "home": true,
+    "implied": 21.8,
+    "kickoff": "2026-12-15T01:15Z",
+    "opp": "PIT",
+    "oppImplied": 15.8,
+    "spread": -6.0,
+    "total": 37.5
+   },
+   "games": 4,
+   "id": "13408",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Tanner Koziol",
+   "newsUpdated": "2026-12-08T03:50:18Z",
+   "points": 1.5,
+   "pos": "TE",
+   "ppg": 2.7,
+   "recent": [
+    {
+     "pts": 1.8,
+     "week": 8
+    },
+    {
+     "pts": 3.5,
+     "week": 9
+    },
+    {
+     "pts": 1.8,
+     "week": 10
+    },
+    {
+     "pts": 3.8,
+     "week": 13
+    }
+   ],
+   "rostered": false,
+   "rotowire": 1.4,
+   "sd": 1.08,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "JAX",
+   "teamName": null
+  },
+  {
    "ceiling": 4.8,
    "eligible": true,
    "espn": 0.9,
@@ -17621,59 +17674,6 @@
    ],
    "status": null,
    "team": "ATL",
-   "teamName": null
-  },
-  {
-   "ceiling": 2.5,
-   "eligible": true,
-   "espn": 1.5,
-   "flags": [],
-   "floor": 0.4,
-   "game": {
-    "home": true,
-    "implied": 21.8,
-    "kickoff": "2026-12-15T01:15Z",
-    "opp": "PIT",
-    "oppImplied": 15.8,
-    "spread": -6.0,
-    "total": 37.5
-   },
-   "games": 4,
-   "id": "13408",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Tanner Koziol",
-   "newsUpdated": "2026-12-08T03:50:18Z",
-   "points": 1.4,
-   "pos": "TE",
-   "ppg": 2.7,
-   "recent": [
-    {
-     "pts": 1.8,
-     "week": 8
-    },
-    {
-     "pts": 3.5,
-     "week": 9
-    },
-    {
-     "pts": 1.8,
-     "week": 10
-    },
-    {
-     "pts": 3.8,
-     "week": 13
-    }
-   ],
-   "rostered": false,
-   "rotowire": 1.4,
-   "sd": 1.08,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "JAX",
    "teamName": null
   },
   {
@@ -22397,35 +22397,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:22Z",
+   "lastUpdated": "2026-12-14T11:02:30Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:22Z",
+   "lastUpdated": "2026-12-14T11:02:30Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:20Z",
+   "lastUpdated": "2026-12-14T11:02:27Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:21Z",
+   "lastUpdated": "2026-12-14T11:02:28Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:21Z",
+   "lastUpdated": "2026-12-14T11:02:28Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

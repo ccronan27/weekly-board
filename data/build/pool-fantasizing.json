@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T08:34:23Z",
+ "generatedAt": "2026-12-14T11:02:31Z",
  "league": "fantasizing",
  "players": [
   {
@@ -340,7 +340,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Josh Allen",
-   "newsUpdated": "2026-12-14T05:55:06Z",
+   "newsUpdated": "2026-12-14T10:25:09Z",
    "points": 19.6,
    "pos": "QB",
    "ppg": 21.7,
@@ -1084,7 +1084,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "James Cook III",
-   "newsUpdated": "2026-12-14T06:20:06Z",
+   "newsUpdated": "2026-12-14T10:25:09Z",
    "points": 17.3,
    "pos": "RB",
    "ppg": 18.4,
@@ -3665,7 +3665,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "DJ Moore",
-   "newsUpdated": "2026-12-14T05:25:06Z",
+   "newsUpdated": "2026-12-14T10:35:09Z",
    "points": 12.3,
    "pos": "WR",
    "ppg": 11.3,
@@ -4229,7 +4229,7 @@
    "teamName": "3rd and Likely"
   },
   {
-   "ceiling": 18.9,
+   "ceiling": 18.8,
    "eligible": true,
    "espn": 12.3,
    "flags": [
@@ -4273,7 +4273,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 10.8,
+   "rotowire": 10.7,
    "sd": 7.31,
    "sources": [
     "espn",
@@ -5499,7 +5499,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Khalil Shakir",
-   "newsUpdated": "2026-12-14T05:30:06Z",
+   "newsUpdated": "2026-12-14T10:35:09Z",
    "points": 9.7,
    "pos": "WR",
    "ppg": 10.4,
@@ -6139,7 +6139,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Tucker Kraft",
-   "newsUpdated": "2026-12-14T06:35:06Z",
+   "newsUpdated": "2026-12-14T08:35:09Z",
    "points": 9.2,
    "pos": "TE",
    "ppg": 8.4,
@@ -8247,7 +8247,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Keon Coleman",
-   "newsUpdated": "2026-12-09T15:20:45Z",
+   "newsUpdated": "2026-12-14T10:35:09Z",
    "points": 7.7,
    "pos": "WR",
    "ppg": 7.7,
@@ -12201,7 +12201,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Jack Bech",
-   "newsUpdated": "2026-12-14T00:35:04Z",
+   "newsUpdated": "2026-12-14T08:35:09Z",
    "points": 5.5,
    "pos": "WR",
    "ppg": 7.5,
@@ -12307,7 +12307,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Ty Johnson",
-   "newsUpdated": "2026-12-08T17:10:34Z",
+   "newsUpdated": "2026-12-14T10:25:09Z",
    "points": 5.5,
    "pos": "RB",
    "ppg": 5.9,
@@ -12451,7 +12451,7 @@
    "eligible": true,
    "espn": 4.5,
    "flags": [],
-   "floor": 2.7,
+   "floor": 2.8,
    "game": {
     "home": false,
     "implied": 15.8,
@@ -15082,6 +15082,59 @@
    "teamName": null
   },
   {
+   "ceiling": 6.5,
+   "eligible": true,
+   "espn": 3.4,
+   "flags": [],
+   "floor": 0.0,
+   "game": {
+    "home": true,
+    "implied": 21.8,
+    "kickoff": "2026-12-15T01:15Z",
+    "opp": "PIT",
+    "oppImplied": 15.8,
+    "spread": -6.0,
+    "total": 37.5
+   },
+   "games": 9,
+   "id": "13299",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Nate Boerkircher",
+   "newsUpdated": "2026-12-08T18:50:35Z",
+   "points": 3.2,
+   "pos": "TE",
+   "ppg": 4.7,
+   "recent": [
+    {
+     "pts": 8.1,
+     "week": 9
+    },
+    {
+     "pts": 2.2,
+     "week": 10
+    },
+    {
+     "pts": 1.3,
+     "week": 12
+    },
+    {
+     "pts": 3.0,
+     "week": 13
+    }
+   ],
+   "rostered": false,
+   "rotowire": 2.9,
+   "sd": 3.38,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "JAX",
+   "teamName": null
+  },
+  {
    "ceiling": 6.6,
    "eligible": true,
    "espn": 2.4,
@@ -15126,59 +15179,6 @@
    "rostered": false,
    "rotowire": 3.9,
    "sd": 3.41,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "JAX",
-   "teamName": null
-  },
-  {
-   "ceiling": 6.5,
-   "eligible": true,
-   "espn": 3.4,
-   "flags": [],
-   "floor": 0.0,
-   "game": {
-    "home": true,
-    "implied": 21.8,
-    "kickoff": "2026-12-15T01:15Z",
-    "opp": "PIT",
-    "oppImplied": 15.8,
-    "spread": -6.0,
-    "total": 37.5
-   },
-   "games": 9,
-   "id": "13299",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Nate Boerkircher",
-   "newsUpdated": "2026-12-08T18:50:35Z",
-   "points": 3.1,
-   "pos": "TE",
-   "ppg": 4.7,
-   "recent": [
-    {
-     "pts": 8.1,
-     "week": 9
-    },
-    {
-     "pts": 2.2,
-     "week": 10
-    },
-    {
-     "pts": 1.3,
-     "week": 12
-    },
-    {
-     "pts": 3.0,
-     "week": 13
-    }
-   ],
-   "rostered": false,
-   "rotowire": 2.9,
-   "sd": 3.38,
    "sources": [
     "espn",
     "rotowire"
@@ -16221,7 +16221,7 @@
    "injuryNotes": null,
    "locked": true,
    "name": "Tyrell Shavers",
-   "newsUpdated": "2026-12-08T02:50:19Z",
+   "newsUpdated": "2026-12-14T10:40:09Z",
    "points": 2.3,
    "pos": "WR",
    "ppg": 2.0,
@@ -22397,28 +22397,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:22Z",
+   "lastUpdated": "2026-12-14T11:02:30Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:23.000Z",
+   "lastUpdated": "2026-12-14T11:02:30.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:22Z",
+   "lastUpdated": "2026-12-14T11:02:30Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-14T08:34:21Z",
+   "lastUpdated": "2026-12-14T11:02:28Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
