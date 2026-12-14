@@ -4432,7 +4432,7 @@
     "9": 1.9
    },
    "espnId": 4572680,
-   "injuryStatus": "OUT",
+   "injuryStatus": "QUESTIONABLE",
    "name": "Tucker Kraft",
    "pos": "TE",
    "proTeamId": 9,
@@ -11968,24 +11968,6 @@
   },
   {
    "actuals": {
-    "1": 9.0,
-    "13": 1.8,
-    "3": 3.9,
-    "4": 1.9,
-    "5": 9.0,
-    "6": 9.0,
-    "7": 5.8
-   },
-   "espnId": 4599739,
-   "injuryStatus": "ACTIVE",
-   "name": "Kendre Miller",
-   "pos": "RB",
-   "proTeamId": 6,
-   "projection": null,
-   "team": "DAL"
-  },
-  {
-   "actuals": {
     "10": 0.98,
     "12": 9.68,
     "13": 13.64,
@@ -12051,6 +12033,24 @@
     }
    },
    "team": "PIT"
+  },
+  {
+   "actuals": {
+    "1": 9.0,
+    "13": 1.8,
+    "3": 3.9,
+    "4": 1.9,
+    "5": 9.0,
+    "6": 9.0,
+    "7": 5.8
+   },
+   "espnId": 4599739,
+   "injuryStatus": "ACTIVE",
+   "name": "Kendre Miller",
+   "pos": "RB",
+   "proTeamId": 6,
+   "projection": null,
+   "team": "DAL"
   },
   {
    "actuals": {
@@ -31123,6 +31123,6 @@
    "team": null
   }
  ],
- "fetchedAt": "2026-12-14T05:35:50Z",
+ "fetchedAt": "2026-12-14T06:48:51Z",
  "source": "espn_defaults"
 }
