@@ -972,7 +972,7 @@
     "wins": 6
    }
   ],
-  "syncedAt": "2026-12-15T17:04:43.000Z",
+  "syncedAt": "2026-12-16T13:15:28.000Z",
   "teams": [
    {
     "name": "JSN Lover",
@@ -1340,14 +1340,6 @@
       "slot": "WR"
      },
      {
-      "espnId": 4572680,
-      "injuryStatus": "NORMAL",
-      "name": "Tucker Kraft",
-      "pos": "TE",
-      "proTeamId": 9,
-      "slot": "TE"
-     },
-     {
       "espnId": 3139477,
       "injuryStatus": "NORMAL",
       "name": "Patrick Mahomes",
@@ -1372,14 +1364,6 @@
       "slot": "FLEX"
      },
      {
-      "espnId": 4427095,
-      "injuryStatus": "NORMAL",
-      "name": "DeMario Douglas",
-      "pos": "WR",
-      "proTeamId": 17,
-      "slot": "BN"
-     },
-     {
       "espnId": 4870653,
       "injuryStatus": "NORMAL",
       "name": "KC Concepcion",
@@ -1388,27 +1372,43 @@
       "slot": "FLEX"
      },
      {
-      "espnId": -16030,
-      "injuryStatus": "NORMAL",
-      "name": "Jaguars D/ST",
-      "pos": "D/ST",
-      "proTeamId": 30,
-      "slot": "D/ST"
-     },
-     {
-      "espnId": 2576925,
-      "injuryStatus": "NORMAL",
-      "name": "Darren Waller",
-      "pos": "TE",
-      "proTeamId": 29,
-      "slot": "BN"
-     },
-     {
       "espnId": 3046439,
       "injuryStatus": "NORMAL",
       "name": "Hunter Henry",
       "pos": "TE",
       "proTeamId": 17,
+      "slot": "TE"
+     },
+     {
+      "espnId": -16027,
+      "injuryStatus": "NORMAL",
+      "name": "Buccaneers D/ST",
+      "pos": "D/ST",
+      "proTeamId": 27,
+      "slot": "D/ST"
+     },
+     {
+      "espnId": 4372780,
+      "injuryStatus": "NORMAL",
+      "name": "Tommy Tremble",
+      "pos": "TE",
+      "proTeamId": 29,
+      "slot": "BN"
+     },
+     {
+      "espnId": 5220680,
+      "injuryStatus": "NORMAL",
+      "name": "Ted Hurst III",
+      "pos": "WR",
+      "proTeamId": 27,
+      "slot": "BN"
+     },
+     {
+      "espnId": 4426338,
+      "injuryStatus": "NORMAL",
+      "name": "Bo Nix",
+      "pos": "QB",
+      "proTeamId": 7,
       "slot": "BN"
      }
     ],
@@ -1490,22 +1490,6 @@
       "slot": "FLEX"
      },
      {
-      "espnId": 4723820,
-      "injuryStatus": "NORMAL",
-      "name": "Omar Cooper Jr.",
-      "pos": "WR",
-      "proTeamId": 20,
-      "slot": "IR"
-     },
-     {
-      "espnId": -16034,
-      "injuryStatus": "NORMAL",
-      "name": "Texans D/ST",
-      "pos": "D/ST",
-      "proTeamId": 34,
-      "slot": "D/ST"
-     },
-     {
       "espnId": 4832955,
       "injuryStatus": "NORMAL",
       "name": "Emmett Johnson",
@@ -1514,19 +1498,27 @@
       "slot": "BN"
      },
      {
-      "espnId": 4569559,
-      "injuryStatus": "NORMAL",
-      "name": "Devaughn Vele",
-      "pos": "WR",
-      "proTeamId": 18,
-      "slot": "BN"
-     },
-     {
       "espnId": 4372016,
       "injuryStatus": "NORMAL",
       "name": "Jaylen Waddle",
       "pos": "WR",
       "proTeamId": 7,
+      "slot": "BN"
+     },
+     {
+      "espnId": -16012,
+      "injuryStatus": "NORMAL",
+      "name": "Chiefs D/ST",
+      "pos": "D/ST",
+      "proTeamId": 12,
+      "slot": "D/ST"
+     },
+     {
+      "espnId": 4429084,
+      "injuryStatus": "NORMAL",
+      "name": "Anthony Richardson Sr.",
+      "pos": "QB",
+      "proTeamId": 11,
       "slot": "BN"
      }
     ],
@@ -1549,7 +1541,7 @@
       "name": "George Pickens",
       "pos": "WR",
       "proTeamId": 6,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4361579,
@@ -1557,7 +1549,7 @@
       "name": "Javonte Williams",
       "pos": "RB",
       "proTeamId": 6,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4431299,
@@ -1597,7 +1589,7 @@
       "name": "Jalen Coker",
       "pos": "WR",
       "proTeamId": 29,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4880281,
@@ -1605,7 +1597,7 @@
       "name": "Jordyn Tyson",
       "pos": "WR",
       "proTeamId": 18,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4685720,
@@ -2367,7 +2359,7 @@
       "name": "Omarion Hampton",
       "pos": "RB",
       "proTeamId": 24,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 3043078,
@@ -2471,7 +2463,7 @@
       "name": "Pat Bryant",
       "pos": "WR",
       "proTeamId": 7,
-      "slot": "BN"
+      "slot": "FLEX"
      }
     ],
     "teamId": 13
@@ -2493,7 +2485,7 @@
       "name": "Rashee Rice",
       "pos": "WR",
       "proTeamId": 12,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 4569618,
@@ -2573,7 +2565,7 @@
       "name": "RJ Harvey",
       "pos": "RB",
       "proTeamId": 7,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 17427,
@@ -2597,6 +2589,6 @@
   ],
   "week": 15
  },
- "fetchedAt": "2026-12-15T17:04:43.000Z",
+ "fetchedAt": "2026-12-16T13:15:28.000Z",
  "source": "espn_rosters"
 }
