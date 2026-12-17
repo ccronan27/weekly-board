@@ -971,7 +971,7 @@
    "wins": 6
   }
  ],
- "syncedAt": "2026-12-16T14:10:03.000Z",
+ "syncedAt": "2026-12-17T23:30:48.000Z",
  "teams": [
   {
    "name": "JSN Lover",
@@ -1108,7 +1108,7 @@
      "name": "Nico Collins",
      "pos": "WR",
      "proTeamId": 34,
-     "slot": "WR"
+     "slot": "FLEX"
     },
     {
      "espnId": 4361370,
@@ -1124,7 +1124,7 @@
      "name": "Luther Burden III",
      "pos": "WR",
      "proTeamId": 3,
-     "slot": "FLEX"
+     "slot": "WR"
     },
     {
      "espnId": 4431611,
@@ -1156,7 +1156,7 @@
      "name": "Brenton Strange",
      "pos": "TE",
      "proTeamId": 30,
-     "slot": "FLEX"
+     "slot": "BN"
     },
     {
      "espnId": 4371733,
@@ -1175,20 +1175,20 @@
      "slot": "BN"
     },
     {
-     "espnId": 3150744,
-     "injuryStatus": "NORMAL",
-     "name": "Chase McLaughlin",
-     "pos": "K",
-     "proTeamId": 27,
-     "slot": "K"
-    },
-    {
      "espnId": 4361411,
      "injuryStatus": "NORMAL",
      "name": "Pat Freiermuth",
      "pos": "TE",
      "proTeamId": 23,
-     "slot": "BN"
+     "slot": "FLEX"
+    },
+    {
+     "espnId": 5081335,
+     "injuryStatus": "NORMAL",
+     "name": "Drew Stevens",
+     "pos": "K",
+     "proTeamId": 28,
+     "slot": "K"
     }
    ],
    "teamId": 2
@@ -1344,7 +1344,7 @@
      "name": "Patrick Mahomes",
      "pos": "QB",
      "proTeamId": 12,
-     "slot": "QB"
+     "slot": "BN"
     },
     {
      "espnId": 4567104,
@@ -1408,7 +1408,7 @@
      "name": "Bo Nix",
      "pos": "QB",
      "proTeamId": 7,
-     "slot": "BN"
+     "slot": "QB"
     }
    ],
    "teamId": 4
@@ -1422,7 +1422,7 @@
      "name": "Jeremiyah Love",
      "pos": "RB",
      "proTeamId": 22,
-     "slot": "FLEX"
+     "slot": "IR"
     },
     {
      "espnId": 4429615,
@@ -1438,7 +1438,7 @@
      "name": "Jayden Daniels",
      "pos": "QB",
      "proTeamId": 28,
-     "slot": "QB"
+     "slot": "BN"
     },
     {
      "espnId": 4361050,
@@ -1463,14 +1463,6 @@
      "pos": "K",
      "proTeamId": 34,
      "slot": "K"
-    },
-    {
-     "espnId": 4360569,
-     "injuryStatus": "NORMAL",
-     "name": "Jordan Mason",
-     "pos": "RB",
-     "proTeamId": 16,
-     "slot": "BN"
     },
     {
      "espnId": 4832800,
@@ -1518,7 +1510,15 @@
      "name": "Anthony Richardson Sr.",
      "pos": "QB",
      "proTeamId": 11,
-     "slot": "BN"
+     "slot": "QB"
+    },
+    {
+     "espnId": 4430871,
+     "injuryStatus": "NORMAL",
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "proTeamId": 27,
+     "slot": "FLEX"
     }
    ],
    "teamId": 5
@@ -1548,7 +1548,7 @@
      "name": "Javonte Williams",
      "pos": "RB",
      "proTeamId": 6,
-     "slot": "FLEX"
+     "slot": "RB"
     },
     {
      "espnId": 4431299,
@@ -1564,7 +1564,7 @@
      "name": "Bucky Irving",
      "pos": "RB",
      "proTeamId": 27,
-     "slot": "RB"
+     "slot": "BN"
     },
     {
      "espnId": 4360761,
@@ -1588,7 +1588,7 @@
      "name": "Jalen Coker",
      "pos": "WR",
      "proTeamId": 29,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 4880281,
@@ -2068,7 +2068,7 @@
      "name": "Jakobi Meyers",
      "pos": "WR",
      "proTeamId": 30,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 4837248,
@@ -2077,14 +2077,6 @@
      "pos": "QB",
      "proTeamId": 13,
      "slot": "BN"
-    },
-    {
-     "espnId": -16021,
-     "injuryStatus": "NORMAL",
-     "name": "Eagles D/ST",
-     "pos": "D/ST",
-     "proTeamId": 21,
-     "slot": "D/ST"
     },
     {
      "espnId": 3117256,
@@ -2100,7 +2092,15 @@
      "name": "Emanuel Wilson",
      "pos": "RB",
      "proTeamId": 26,
-     "slot": "FLEX"
+     "slot": "BN"
+    },
+    {
+     "espnId": -16020,
+     "injuryStatus": "NORMAL",
+     "name": "Jets D/ST",
+     "pos": "D/ST",
+     "proTeamId": 20,
+     "slot": "D/ST"
     }
    ],
    "teamId": 10
@@ -2162,7 +2162,7 @@
      "name": "Keenan Allen",
      "pos": "WR",
      "proTeamId": 25,
-     "slot": "WR"
+     "slot": "BN"
     },
     {
      "espnId": 4426388,
@@ -2202,7 +2202,7 @@
      "name": "Marvin Harrison Jr.",
      "pos": "WR",
      "proTeamId": 34,
-     "slot": "BN"
+     "slot": "WR"
     },
     {
      "espnId": 5081397,
@@ -2401,14 +2401,6 @@
      "slot": "RB"
     },
     {
-     "espnId": 4688813,
-     "injuryStatus": "NORMAL",
-     "name": "Josh Downs",
-     "pos": "WR",
-     "proTeamId": 12,
-     "slot": "BN"
-    },
-    {
      "espnId": 4686361,
      "injuryStatus": "NORMAL",
      "name": "Cam Little",
@@ -2463,6 +2455,14 @@
      "pos": "WR",
      "proTeamId": 7,
      "slot": "FLEX"
+    },
+    {
+     "espnId": 3912547,
+     "injuryStatus": "NORMAL",
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "proTeamId": 26,
+     "slot": "BN"
     }
    ],
    "teamId": 13
