@@ -972,7 +972,7 @@
     "wins": 6
    }
   ],
-  "syncedAt": "2026-12-17T23:30:48.000Z",
+  "syncedAt": "2026-12-19T01:57:45.000Z",
   "teams": [
    {
     "name": "JSN Lover",
@@ -1377,7 +1377,7 @@
       "name": "Hunter Henry",
       "pos": "TE",
       "proTeamId": 17,
-      "slot": "TE"
+      "slot": "BN"
      },
      {
       "espnId": -16027,
@@ -1393,7 +1393,7 @@
       "name": "Tommy Tremble",
       "pos": "TE",
       "proTeamId": 29,
-      "slot": "BN"
+      "slot": "TE"
      },
      {
       "espnId": 5220680,
@@ -1471,7 +1471,7 @@
       "name": "Denzel Boston",
       "pos": "WR",
       "proTeamId": 5,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4047365,
@@ -1495,7 +1495,7 @@
       "name": "Jaylen Waddle",
       "pos": "WR",
       "proTeamId": 7,
-      "slot": "BN"
+      "slot": "WR"
      },
      {
       "espnId": -16012,
@@ -1624,20 +1624,20 @@
       "slot": "TE"
      },
      {
-      "espnId": -16004,
-      "injuryStatus": "NORMAL",
-      "name": "Bengals D/ST",
-      "pos": "D/ST",
-      "proTeamId": 4,
-      "slot": "D/ST"
-     },
-     {
       "espnId": 4596334,
       "injuryStatus": "NORMAL",
       "name": "Keaton Mitchell",
       "pos": "RB",
       "proTeamId": 24,
       "slot": "BN"
+     },
+     {
+      "espnId": -16028,
+      "injuryStatus": "NORMAL",
+      "name": "Commanders D/ST",
+      "pos": "D/ST",
+      "proTeamId": 28,
+      "slot": "D/ST"
      }
     ],
     "teamId": 6
@@ -2032,14 +2032,6 @@
       "slot": "FLEX"
      },
      {
-      "espnId": 4038815,
-      "injuryStatus": "NORMAL",
-      "name": "Rico Dowdle",
-      "pos": "RB",
-      "proTeamId": 23,
-      "slot": "BN"
-     },
-     {
       "espnId": 4689936,
       "injuryStatus": "NORMAL",
       "name": "Jake Bates",
@@ -2102,6 +2094,14 @@
       "pos": "D/ST",
       "proTeamId": 20,
       "slot": "D/ST"
+     },
+     {
+      "espnId": 4360569,
+      "injuryStatus": "NORMAL",
+      "name": "Jordan Mason",
+      "pos": "RB",
+      "proTeamId": 16,
+      "slot": "BN"
      }
     ],
     "teamId": 10
@@ -2131,7 +2131,7 @@
       "name": "Travis Etienne Jr.",
       "pos": "RB",
       "proTeamId": 18,
-      "slot": "FLEX"
+      "slot": "RB"
      },
      {
       "espnId": 16800,
@@ -2174,28 +2174,12 @@
       "slot": "WR"
      },
      {
-      "espnId": 2991662,
-      "injuryStatus": "NORMAL",
-      "name": "Mack Hollins",
-      "pos": "WR",
-      "proTeamId": 17,
-      "slot": "BN"
-     },
-     {
       "espnId": 4569173,
       "injuryStatus": "NORMAL",
       "name": "Rhamondre Stevenson",
       "pos": "RB",
       "proTeamId": 17,
-      "slot": "RB"
-     },
-     {
-      "espnId": 4038441,
-      "injuryStatus": "NORMAL",
-      "name": "Justice Hill",
-      "pos": "RB",
-      "proTeamId": 33,
-      "slot": "BN"
+      "slot": "FLEX"
      },
      {
       "espnId": 4432708,
@@ -2203,7 +2187,7 @@
       "name": "Marvin Harrison Jr.",
       "pos": "WR",
       "proTeamId": 34,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 5081397,
@@ -2228,6 +2212,22 @@
       "pos": "K",
       "proTeamId": 11,
       "slot": "K"
+     },
+     {
+      "espnId": 4688813,
+      "injuryStatus": "NORMAL",
+      "name": "Josh Downs",
+      "pos": "WR",
+      "proTeamId": 12,
+      "slot": "WR"
+     },
+     {
+      "espnId": 4601080,
+      "injuryStatus": "NORMAL",
+      "name": "Raheim Sanders",
+      "pos": "RB",
+      "proTeamId": 5,
+      "slot": "BN"
      }
     ],
     "teamId": 11
@@ -2589,6 +2589,6 @@
   ],
   "week": 15
  },
- "fetchedAt": "2026-12-17T23:30:48Z",
+ "fetchedAt": "2026-12-19T01:57:45Z",
  "source": "espn_league"
 }
