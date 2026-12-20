@@ -2857,7 +2857,7 @@
     "7": 9.9
    },
    "espnId": 4871023,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "OUT",
    "name": "Carnell Tate",
    "pos": "WR",
    "proTeamId": 10,
@@ -5775,78 +5775,6 @@
   },
   {
    "actuals": {
-    "1": 4.1,
-    "10": 19.76,
-    "12": 3.6,
-    "13": 10.24,
-    "14": 5.04,
-    "2": 26.98,
-    "3": 20.9,
-    "4": 9.68,
-    "5": 27.32,
-    "6": 16.88,
-    "7": 17.5,
-    "8": 8.28,
-    "9": 11.22
-   },
-   "espnId": 12483,
-   "injuryStatus": "ACTIVE",
-   "name": "Matthew Stafford",
-   "pos": "QB",
-   "proTeamId": 14,
-   "projection": {
-    "appliedTotal": 15.6254452,
-    "stats": {
-     "0": 32.05598372,
-     "1": 21.87243446,
-     "10": 2.0,
-     "11": 4.0,
-     "12": 2.0,
-     "15": 0.211825421,
-     "16": 0.138427913,
-     "17": 0.226044527,
-     "18": 0.030532689,
-     "19": 0.068432705,
-     "2": 10.18354926,
-     "20": 0.8104246,
-     "21": 0.682319864,
-     "210": 1.0,
-     "211": 12.06855349,
-     "212": 0.377117078,
-     "22": 250.8826009,
-     "23": 1.673973155,
-     "24": 3.671532562,
-     "25": 0.039658719,
-     "26": 0.00116,
-     "3": 250.8826009,
-     "35": 0.003117439,
-     "36": 0.002182207,
-     "37": 0.000564,
-     "38": 1.93e-05,
-     "39": 2.193304325,
-     "4": 1.700275912,
-     "40": 3.671532562,
-     "5": 50.0,
-     "6": 25.0,
-     "62": 0.069595085,
-     "63": 0.00158,
-     "64": 1.933384124,
-     "65": 0.342067908,
-     "66": 0.016846812,
-     "68": 0.358914721,
-     "69": 0.164192596,
-     "7": 12.0,
-     "70": 0.007749534,
-     "72": 0.17194213,
-     "73": 0.98236673,
-     "8": 10.0,
-     "9": 5.0
-    }
-   },
-   "team": "LAR"
-  },
-  {
-   "actuals": {
     "1": 5.44,
     "11": 11.5,
     "12": 1.46,
@@ -5918,6 +5846,78 @@
     }
    },
    "team": "DEN"
+  },
+  {
+   "actuals": {
+    "1": 4.1,
+    "10": 19.76,
+    "12": 3.6,
+    "13": 10.24,
+    "14": 5.04,
+    "2": 26.98,
+    "3": 20.9,
+    "4": 9.68,
+    "5": 27.32,
+    "6": 16.88,
+    "7": 17.5,
+    "8": 8.28,
+    "9": 11.22
+   },
+   "espnId": 12483,
+   "injuryStatus": "ACTIVE",
+   "name": "Matthew Stafford",
+   "pos": "QB",
+   "proTeamId": 14,
+   "projection": {
+    "appliedTotal": 15.6254452,
+    "stats": {
+     "0": 32.05598372,
+     "1": 21.87243446,
+     "10": 2.0,
+     "11": 4.0,
+     "12": 2.0,
+     "15": 0.211825421,
+     "16": 0.138427913,
+     "17": 0.226044527,
+     "18": 0.030532689,
+     "19": 0.068432705,
+     "2": 10.18354926,
+     "20": 0.8104246,
+     "21": 0.682319864,
+     "210": 1.0,
+     "211": 12.06855349,
+     "212": 0.377117078,
+     "22": 250.8826009,
+     "23": 1.673973155,
+     "24": 3.671532562,
+     "25": 0.039658719,
+     "26": 0.00116,
+     "3": 250.8826009,
+     "35": 0.003117439,
+     "36": 0.002182207,
+     "37": 0.000564,
+     "38": 1.93e-05,
+     "39": 2.193304325,
+     "4": 1.700275912,
+     "40": 3.671532562,
+     "5": 50.0,
+     "6": 25.0,
+     "62": 0.069595085,
+     "63": 0.00158,
+     "64": 1.933384124,
+     "65": 0.342067908,
+     "66": 0.016846812,
+     "68": 0.358914721,
+     "69": 0.164192596,
+     "7": 12.0,
+     "70": 0.007749534,
+     "72": 0.17194213,
+     "73": 0.98236673,
+     "8": 10.0,
+     "9": 5.0
+    }
+   },
+   "team": "LAR"
   },
   {
    "actuals": {
@@ -9496,7 +9496,7 @@
     "9": 10.1
    },
    "espnId": 4242355,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "OUT",
    "name": "Jake Ferguson",
    "pos": "TE",
    "proTeamId": 6,
@@ -10254,7 +10254,7 @@
     "8": 0.5
    },
    "espnId": 4682745,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "ACTIVE",
    "name": "Jaylen Wright",
    "pos": "RB",
    "proTeamId": 15,
@@ -14266,7 +14266,7 @@
     "9": 1.9
    },
    "espnId": 4603186,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "OUT",
    "name": "Jack Bech",
    "pos": "WR",
    "proTeamId": 13,
@@ -14562,7 +14562,7 @@
     "6": 0.0
    },
    "espnId": 3676833,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "ACTIVE",
    "name": "KaVontae Turpin",
    "pos": "WR",
    "proTeamId": 6,
@@ -15725,7 +15725,7 @@
     "10": 0.42
    },
    "espnId": 4430841,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "ACTIVE",
    "name": "Carson Beck",
    "pos": "QB",
    "proTeamId": 22,
@@ -17195,7 +17195,7 @@
   {
    "actuals": {},
    "espnId": 4685522,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Ty Simpson",
    "pos": "QB",
    "proTeamId": 14,
@@ -17432,28 +17432,6 @@
   },
   {
    "actuals": {
-    "1": 0.3,
-    "10": 0.0,
-    "11": 0.0,
-    "12": 0.2,
-    "13": 0.0,
-    "2": 0.0,
-    "4": -0.5,
-    "5": 0.0,
-    "6": 1.5,
-    "7": 8.7,
-    "9": 4.2
-   },
-   "espnId": 4698597,
-   "injuryStatus": "OUT",
-   "name": "Barion Brown",
-   "pos": "WR",
-   "proTeamId": 18,
-   "projection": null,
-   "team": "NO"
-  },
-  {
-   "actuals": {
     "10": 1.7,
     "11": 0.0,
     "12": 2.2,
@@ -17497,6 +17475,28 @@
     }
    },
    "team": "MIN"
+  },
+  {
+   "actuals": {
+    "1": 0.3,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.2,
+    "13": 0.0,
+    "2": 0.0,
+    "4": -0.5,
+    "5": 0.0,
+    "6": 1.5,
+    "7": 8.7,
+    "9": 4.2
+   },
+   "espnId": 4698597,
+   "injuryStatus": "OUT",
+   "name": "Barion Brown",
+   "pos": "WR",
+   "proTeamId": 18,
+   "projection": null,
+   "team": "NO"
   },
   {
    "actuals": {
@@ -18372,7 +18372,7 @@
     "13": 0.24
    },
    "espnId": 11394,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Josh Johnson",
    "pos": "QB",
    "proTeamId": 22,
@@ -18735,7 +18735,7 @@
     "9": 0.0
    },
    "espnId": 4808759,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Camden Brown",
    "pos": "WR",
    "proTeamId": 6,
@@ -19311,7 +19311,7 @@
     "8": 2.0
    },
    "espnId": 4039057,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Lil'Jordan Humphrey",
    "pos": "WR",
    "proTeamId": 7,
@@ -21240,7 +21240,7 @@
   {
    "actuals": {},
    "espnId": 4432775,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Dont'e Thornton Jr.",
    "pos": "WR",
    "proTeamId": 13,
@@ -21994,7 +21994,7 @@
     "7": 0.0
    },
    "espnId": 3134353,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Tim Patrick",
    "pos": "WR",
    "proTeamId": 20,
@@ -22912,7 +22912,7 @@
     "13": 0.0
    },
    "espnId": 4431342,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Brennan Presley",
    "pos": "WR",
    "proTeamId": 14,
@@ -23004,7 +23004,7 @@
     "9": 1.8
    },
    "espnId": 4374045,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "OUT",
    "name": "Teagan Quitoriano",
    "pos": "TE",
    "proTeamId": 22,
@@ -24096,7 +24096,7 @@
   {
    "actuals": {},
    "espnId": 4685110,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Anthony Smith",
    "pos": "WR",
    "proTeamId": 6,
@@ -24856,7 +24856,7 @@
     "9": 0.0
    },
    "espnId": 4241410,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Jelani Woods",
    "pos": "TE",
    "proTeamId": 20,
@@ -25153,16 +25153,6 @@
    "injuryStatus": "ACTIVE",
    "name": "Bub Means",
    "pos": "WR",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
-   "actuals": {},
-   "espnId": 4362452,
-   "injuryStatus": "ACTIVE",
-   "name": "Jaret Patterson",
-   "pos": "RB",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -25686,7 +25676,7 @@
   {
    "actuals": {},
    "espnId": 4241820,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Sam Ehlinger",
    "pos": "QB",
    "proTeamId": 7,
@@ -26090,7 +26080,7 @@
   {
    "actuals": {},
    "espnId": 5159802,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Dallen Bentley",
    "pos": "TE",
    "proTeamId": 7,
@@ -26322,7 +26312,7 @@
     "12": 0.0
    },
    "espnId": 5155825,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Carter Runyon",
    "pos": "TE",
    "proTeamId": 13,
@@ -27429,6 +27419,16 @@
    "injuryStatus": "ACTIVE",
    "name": "Jason Brownlee",
    "pos": "WR",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
+  },
+  {
+   "actuals": {},
+   "espnId": 4362452,
+   "injuryStatus": "ACTIVE",
+   "name": "Jaret Patterson",
+   "pos": "RB",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -32375,6 +32375,6 @@
    "team": null
   }
  ],
- "fetchedAt": "2026-12-20T19:15:13Z",
+ "fetchedAt": "2026-12-20T20:19:38Z",
  "source": "espn_defaults"
 }

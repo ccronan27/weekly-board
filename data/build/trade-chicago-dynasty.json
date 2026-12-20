@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-20T19:15:14Z",
+ "generatedAt": "2026-12-20T20:19:39Z",
  "ideas": [],
  "league": "chicago-dynasty",
  "minIdeaGain": 2.0,
@@ -191,7 +191,9 @@
     {
      "age": 26,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 11,
      "id": "11566",
      "name": "Jayden Daniels",
@@ -1605,7 +1607,9 @@
     {
      "age": 23,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 11,
      "id": "11643",
      "name": "Jaylen Wright",
@@ -4858,9 +4862,9 @@
     },
     {
      "age": 21,
-     "eligible": true,
+     "eligible": false,
      "flags": [
-      "QUESTIONABLE"
+      "OUT"
      ],
      "games": 11,
      "id": "13279",
@@ -4868,8 +4872,8 @@
      "points": 13.8,
      "pos": "WR",
      "ppg": 12.8,
-     "rate": 13.8,
-     "rateFrom": "projection",
+     "rate": 12.8,
+     "rateFrom": "season",
      "slot": "START",
      "team": "TEN",
      "yearsExp": 0
@@ -4877,7 +4881,9 @@
     {
      "age": 25,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 9,
      "id": "12533",
      "name": "Jacory Croskey-Merritt",
@@ -4989,6 +4995,24 @@
      "yearsExp": 1
     },
     {
+     "age": 27,
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
+     "games": 7,
+     "id": "8110",
+     "name": "Jake Ferguson",
+     "points": 4.6,
+     "pos": "TE",
+     "ppg": 7.8,
+     "rate": 7.8,
+     "rateFrom": "season",
+     "slot": "BN",
+     "team": "DAL",
+     "yearsExp": 4
+    },
+    {
      "age": 28,
      "eligible": true,
      "flags": [],
@@ -5019,24 +5043,6 @@
      "slot": "BN",
      "team": "NE",
      "yearsExp": 10
-    },
-    {
-     "age": 27,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 7,
-     "id": "8110",
-     "name": "Jake Ferguson",
-     "points": 6.5,
-     "pos": "TE",
-     "ppg": 7.8,
-     "rate": 6.5,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "DAL",
-     "yearsExp": 4
     },
     {
      "age": 23,
@@ -5157,35 +5163,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:13Z",
+   "lastUpdated": "2026-12-20T20:19:38Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:13Z",
+   "lastUpdated": "2026-12-20T20:19:39Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:10Z",
+   "lastUpdated": "2026-12-20T20:19:36Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:11Z",
+   "lastUpdated": "2026-12-20T20:19:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:11Z",
+   "lastUpdated": "2026-12-20T20:19:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

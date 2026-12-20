@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-20T19:15:14Z",
+ "generatedAt": "2026-12-20T20:19:39Z",
  "ideas": [
   {
    "get": [
@@ -312,7 +312,9 @@
     {
      "age": 25,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 9,
      "id": "12533",
      "name": "Jacory Croskey-Merritt",
@@ -534,9 +536,9 @@
     },
     {
      "age": 21,
-     "eligible": true,
+     "eligible": false,
      "flags": [
-      "QUESTIONABLE"
+      "OUT"
      ],
      "games": 11,
      "id": "13279",
@@ -544,8 +546,8 @@
      "points": 16.6,
      "pos": "WR",
      "ppg": 15.2,
-     "rate": 16.6,
-     "rateFrom": "projection",
+     "rate": 15.2,
+     "rateFrom": "season",
      "slot": "START",
      "team": "TEN",
      "yearsExp": 0
@@ -2601,7 +2603,9 @@
     {
      "age": 26,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 11,
      "id": "11566",
      "name": "Jayden Daniels",
@@ -3304,18 +3308,18 @@
     },
     {
      "age": 27,
-     "eligible": true,
+     "eligible": false,
      "flags": [
-      "QUESTIONABLE"
+      "OUT"
      ],
      "games": 7,
      "id": "8110",
      "name": "Jake Ferguson",
-     "points": 6.5,
+     "points": 4.6,
      "pos": "TE",
      "ppg": 7.8,
-     "rate": 6.5,
-     "rateFrom": "projection",
+     "rate": 7.8,
+     "rateFrom": "season",
      "slot": "BN",
      "team": "DAL",
      "yearsExp": 4
@@ -3407,35 +3411,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:13Z",
+   "lastUpdated": "2026-12-20T20:19:38Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:13Z",
+   "lastUpdated": "2026-12-20T20:19:39Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:10Z",
+   "lastUpdated": "2026-12-20T20:19:36Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:11Z",
+   "lastUpdated": "2026-12-20T20:19:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-20T19:15:11Z",
+   "lastUpdated": "2026-12-20T20:19:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
