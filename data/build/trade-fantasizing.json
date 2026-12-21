@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-20T22:16:15Z",
+ "generatedAt": "2026-12-21T02:43:34Z",
  "ideas": [
   {
    "get": [
@@ -30,12 +30,12 @@
    "give": [
     "12489"
    ],
-   "myGain": 4.8,
-   "playoffGain": 4.8,
+   "myGain": 4.4,
+   "playoffGain": 4.4,
    "stretchGain": 0,
    "team": "I Aint Brown",
    "theirGain": 4.4,
-   "thisWeek": 1.8,
+   "thisWeek": 1.6,
    "youthFlag": false
   },
   {
@@ -45,12 +45,27 @@
    "give": [
     "4199"
    ],
-   "myGain": 6.2,
-   "playoffGain": 6.2,
+   "myGain": 5.8,
+   "playoffGain": 5.8,
    "stretchGain": 0,
    "team": "I Aint Brown",
    "theirGain": 3.0,
-   "thisWeek": 2.5,
+   "thisWeek": 2.3,
+   "youthFlag": false
+  },
+  {
+   "get": [
+    "4984"
+   ],
+   "give": [
+    "8146"
+   ],
+   "myGain": 6.2,
+   "playoffGain": 6.2,
+   "stretchGain": 0,
+   "team": "QWOP",
+   "theirGain": 2.4,
+   "thisWeek": 3.1,
    "youthFlag": false
   },
   {
@@ -60,42 +75,12 @@
    "give": [
     "10213"
    ],
-   "myGain": 2.8,
-   "playoffGain": 2.8,
+   "myGain": 2.4,
+   "playoffGain": 2.4,
    "stretchGain": 0,
    "team": "QWOP",
    "theirGain": 3.0,
-   "thisWeek": 1.4,
-   "youthFlag": false
-  },
-  {
-   "get": [
-    "421"
-   ],
-   "give": [
-    "10229"
-   ],
-   "myGain": 2.8,
-   "playoffGain": 2.8,
-   "stretchGain": 0,
-   "team": "QWOP",
-   "theirGain": 6.2,
-   "thisWeek": 1.4,
-   "youthFlag": false
-  },
-  {
-   "get": [
-    "11563"
-   ],
-   "give": [
-    "8132"
-   ],
-   "myGain": 2.0,
-   "playoffGain": 2.0,
-   "stretchGain": 0,
-   "team": "Fantasy Virgin",
-   "theirGain": 0.8,
-   "thisWeek": 2.8,
+   "thisWeek": 1.2,
    "youthFlag": false
   },
   {
@@ -105,12 +90,12 @@
    "give": [
     "8132"
    ],
-   "myGain": 2.4,
-   "playoffGain": 2.4,
+   "myGain": 2.0,
+   "playoffGain": 2.0,
    "stretchGain": 0,
    "team": "Fantasy Virgin",
    "theirGain": 0.4,
-   "thisWeek": 3.0,
+   "thisWeek": 2.8,
    "youthFlag": false
   }
  ],
@@ -195,8 +180,8 @@
    "isMine": false,
    "name": "JSN Lover",
    "needs": [
-    "QB",
-    "RB"
+    "RB",
+    "QB"
    ],
    "players": [
     {
@@ -222,10 +207,10 @@
      "games": 14,
      "id": "1166",
      "name": "Kirk Cousins",
-     "points": 15.7,
+     "points": 16.0,
      "pos": "QB",
      "ppg": 16.5,
-     "rate": 15.7,
+     "rate": 16.0,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "MIN",
@@ -338,10 +323,10 @@
      "games": 8,
      "id": "9756",
      "name": "Jordan Addison",
-     "points": 9.4,
+     "points": 9.5,
      "pos": "WR",
      "ppg": 8.8,
-     "rate": 9.4,
+     "rate": 9.5,
      "rateFrom": "projection",
      "slot": "FLEX",
      "team": "MIN",
@@ -889,10 +874,10 @@
      "games": 12,
      "id": "6794",
      "name": "Justin Jefferson",
-     "points": 19.7,
+     "points": 19.8,
      "pos": "WR",
      "ppg": 16.4,
-     "rate": 19.7,
+     "rate": 19.8,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "MIN",
@@ -1584,14 +1569,16 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "7547",
      "name": "Amon-Ra St. Brown",
-     "points": 18.1,
+     "points": 18.2,
      "pos": "WR",
      "ppg": 19.8,
-     "rate": 18.1,
+     "rate": 18.2,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "DET",
@@ -2096,16 +2083,14 @@
     {
      "age": 29,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 12,
      "id": "5844",
      "name": "T.J. Hockenson",
-     "points": 11.7,
+     "points": 11.8,
      "pos": "TE",
      "ppg": 11.3,
-     "rate": 11.7,
+     "rate": 11.8,
      "rateFrom": "projection",
      "slot": "TE",
      "team": "MIN",
@@ -2344,10 +2329,10 @@
      "games": 9,
      "id": "8408",
      "name": "Jordan Mason",
-     "points": 9.4,
+     "points": 9.5,
      "pos": "RB",
      "ppg": 8.2,
-     "rate": 9.4,
+     "rate": 9.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "MIN",
@@ -2360,7 +2345,7 @@
      "games": 13,
      "id": "11539",
      "name": "Jake Bates",
-     "points": 8.0,
+     "points": 8.1,
      "pos": "K",
      "ppg": 9.1,
      "rate": 9.1,
@@ -2565,10 +2550,10 @@
      "games": 13,
      "id": "8148",
      "name": "Jameson Williams",
-     "points": 12.3,
+     "points": 12.4,
      "pos": "WR",
      "ppg": 14.1,
-     "rate": 12.3,
+     "rate": 12.4,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "DET",
@@ -3262,10 +3247,10 @@
      "games": 13,
      "id": "3163",
      "name": "Jared Goff",
-     "points": 14.7,
+     "points": 14.9,
      "pos": "QB",
      "ppg": 18.9,
-     "rate": 14.7,
+     "rate": 14.9,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "DET",
@@ -3467,28 +3452,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:14Z",
+   "lastUpdated": "2026-12-21T02:43:33Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:15.000Z",
+   "lastUpdated": "2026-12-21T02:43:33.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:15Z",
+   "lastUpdated": "2026-12-21T02:43:33Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:13Z",
+   "lastUpdated": "2026-12-21T02:43:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

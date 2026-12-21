@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-20T22:16:15Z",
+ "generatedAt": "2026-12-21T02:43:34Z",
  "ideas": [
   {
    "get": [
@@ -252,10 +252,10 @@
      "games": 12,
      "id": "6794",
      "name": "Justin Jefferson",
-     "points": 19.7,
+     "points": 19.8,
      "pos": "WR",
      "ppg": 16.4,
-     "rate": 19.7,
+     "rate": 19.8,
      "rateFrom": "projection",
      "slot": "START",
      "team": "MIN",
@@ -587,16 +587,14 @@
     {
      "age": 29,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 12,
      "id": "5844",
      "name": "T.J. Hockenson",
-     "points": 11.7,
+     "points": 11.8,
      "pos": "TE",
      "ppg": 11.3,
-     "rate": 11.7,
+     "rate": 11.8,
      "rateFrom": "projection",
      "slot": "START",
      "team": "MIN",
@@ -1324,10 +1322,10 @@
      "games": 14,
      "id": "1166",
      "name": "Kirk Cousins",
-     "points": 16.6,
+     "points": 16.8,
      "pos": "QB",
      "ppg": 17.5,
-     "rate": 16.6,
+     "rate": 16.8,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "MIN",
@@ -1420,10 +1418,10 @@
      "games": 13,
      "id": "8148",
      "name": "Jameson Williams",
-     "points": 12.3,
+     "points": 12.4,
      "pos": "WR",
      "ppg": 14.1,
-     "rate": 12.3,
+     "rate": 12.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DET",
@@ -1468,10 +1466,10 @@
      "games": 8,
      "id": "9756",
      "name": "Jordan Addison",
-     "points": 9.4,
+     "points": 9.5,
      "pos": "WR",
      "ppg": 8.8,
-     "rate": 9.4,
+     "rate": 9.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "MIN",
@@ -1585,15 +1583,15 @@
     },
     {
      "age": 32,
-     "eligible": true,
+     "eligible": false,
      "flags": [],
      "games": 13,
      "id": "3163",
      "name": "Jared Goff",
-     "points": 15.3,
+     "points": 15.5,
      "pos": "QB",
      "ppg": 19.2,
-     "rate": 15.3,
+     "rate": 15.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "DET",
@@ -2173,6 +2171,22 @@
      "yearsExp": 1
     },
     {
+     "age": 27,
+     "eligible": true,
+     "flags": [],
+     "games": 9,
+     "id": "8408",
+     "name": "Jordan Mason",
+     "points": 9.5,
+     "pos": "RB",
+     "ppg": 8.2,
+     "rate": 9.5,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "MIN",
+     "yearsExp": 4
+    },
+    {
      "age": 34,
      "eligible": false,
      "flags": [
@@ -2205,22 +2219,6 @@
      "slot": "START",
      "team": "WAS",
      "yearsExp": 0
-    },
-    {
-     "age": 27,
-     "eligible": true,
-     "flags": [],
-     "games": 9,
-     "id": "8408",
-     "name": "Jordan Mason",
-     "points": 9.4,
-     "pos": "RB",
-     "ppg": 8.2,
-     "rate": 9.4,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "MIN",
-     "yearsExp": 4
     },
     {
      "age": 30,
@@ -2419,7 +2417,7 @@
      "games": 12,
      "id": "MIN",
      "name": "Minnesota Vikings",
-     "points": 7.0,
+     "points": 7.1,
      "pos": "DEF",
      "ppg": 11.9,
      "rate": 11.9,
@@ -2877,14 +2875,16 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "7547",
      "name": "Amon-Ra St. Brown",
-     "points": 18.1,
+     "points": 18.2,
      "pos": "WR",
      "ppg": 19.8,
-     "rate": 18.1,
+     "rate": 18.2,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DET",
@@ -2981,7 +2981,7 @@
      "games": 12,
      "id": "11792",
      "name": "Will Reichard",
-     "points": 9.5,
+     "points": 9.6,
      "pos": "K",
      "ppg": 10.6,
      "rate": 10.6,
@@ -3419,35 +3419,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:14Z",
+   "lastUpdated": "2026-12-21T02:43:33Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:15Z",
+   "lastUpdated": "2026-12-21T02:43:33Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:13Z",
+   "lastUpdated": "2026-12-21T02:43:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:13Z",
+   "lastUpdated": "2026-12-21T02:43:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-20T22:16:13Z",
+   "lastUpdated": "2026-12-21T02:43:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
