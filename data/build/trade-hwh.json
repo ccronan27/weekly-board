@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-21T02:43:34Z",
+ "generatedAt": "2026-12-22T04:18:32Z",
  "ideas": [
   {
    "get": [
@@ -79,7 +79,7 @@
    "playoffGain": 3.4,
    "stretchGain": 0,
    "team": "Jamflowmen",
-   "theirGain": 3.4,
+   "theirGain": 3.8,
    "thisWeek": 1.7,
    "youthFlag": false
   },
@@ -225,8 +225,8 @@
    "isMine": false,
    "name": "Kirkboi Charlies",
    "needs": [
-    "TE",
-    "RB"
+    "RB",
+    "TE"
    ],
    "players": [
     {
@@ -1853,10 +1853,10 @@
      "games": 13,
      "id": "4046",
      "name": "Patrick Mahomes",
-     "points": 18.3,
+     "points": 18.0,
      "pos": "QB",
      "ppg": 18.8,
-     "rate": 18.3,
+     "rate": 18.0,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "KC",
@@ -1919,10 +1919,10 @@
      "games": 13,
      "id": "1466",
      "name": "Travis Kelce",
-     "points": 11.7,
+     "points": 11.4,
      "pos": "TE",
      "ppg": 13.1,
-     "rate": 11.7,
+     "rate": 11.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "KC",
@@ -2205,22 +2205,6 @@
      "yearsExp": 11
     },
     {
-     "age": 23,
-     "eligible": true,
-     "flags": [],
-     "games": 13,
-     "id": "13968",
-     "name": "Drew Stevens",
-     "points": 9.5,
-     "pos": "K",
-     "ppg": 9.4,
-     "rate": 9.4,
-     "rateFrom": "season",
-     "slot": "START",
-     "team": "WAS",
-     "yearsExp": 0
-    },
-    {
      "age": 30,
      "eligible": true,
      "flags": [],
@@ -2299,6 +2283,24 @@
      "slot": "BN",
      "team": "BAL",
      "yearsExp": 8
+    },
+    {
+     "age": 23,
+     "eligible": false,
+     "flags": [
+      "IR"
+     ],
+     "games": 13,
+     "id": "13968",
+     "name": "Drew Stevens",
+     "points": 9.5,
+     "pos": "K",
+     "ppg": 9.4,
+     "rate": 0.0,
+     "rateFrom": null,
+     "slot": "START",
+     "team": "WAS",
+     "yearsExp": 0
     },
     {
      "age": 29,
@@ -2493,7 +2495,9 @@
     {
      "age": 26,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "10218",
      "name": "Xavier Hutchinson",
@@ -2755,10 +2759,10 @@
      "games": 10,
      "id": "10229",
      "name": "Rashee Rice",
-     "points": 9.9,
+     "points": 9.7,
      "pos": "WR",
      "ppg": 10.9,
-     "rate": 9.9,
+     "rate": 9.7,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "KC",
@@ -2771,10 +2775,10 @@
      "games": 14,
      "id": "9500",
      "name": "Josh Downs",
-     "points": 9.4,
+     "points": 9.2,
      "pos": "WR",
      "ppg": 8.8,
-     "rate": 9.4,
+     "rate": 9.2,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "KC",
@@ -2787,10 +2791,10 @@
      "games": 13,
      "id": "3214",
      "name": "Hunter Henry",
-     "points": 6.6,
+     "points": 6.4,
      "pos": "TE",
      "ppg": 8.6,
-     "rate": 6.6,
+     "rate": 6.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "NE",
@@ -2852,8 +2856,8 @@
    "isMine": false,
    "name": "Gay tier ball knowledge",
    "needs": [
-    "WR",
-    "TE"
+    "TE",
+    "WR"
    ],
    "players": [
     {
@@ -2863,10 +2867,10 @@
      "games": 10,
      "id": "8151",
      "name": "Kenneth Walker III",
-     "points": 22.4,
+     "points": 22.5,
      "pos": "RB",
      "ppg": 22.6,
-     "rate": 22.4,
+     "rate": 22.5,
      "rateFrom": "projection",
      "slot": "START",
      "team": "KC",
@@ -2874,9 +2878,9 @@
     },
     {
      "age": 27,
-     "eligible": true,
+     "eligible": false,
      "flags": [
-      "QUESTIONABLE"
+      "OUT"
      ],
      "games": 13,
      "id": "7547",
@@ -2884,8 +2888,8 @@
      "points": 18.2,
      "pos": "WR",
      "ppg": 19.8,
-     "rate": 18.2,
-     "rateFrom": "projection",
+     "rate": 19.8,
+     "rateFrom": "season",
      "slot": "START",
      "team": "DET",
      "yearsExp": 5
@@ -3095,10 +3099,10 @@
      "games": 13,
      "id": "13337",
      "name": "Emmett Johnson",
-     "points": 6.5,
+     "points": 6.4,
      "pos": "RB",
      "ppg": 11.2,
-     "rate": 6.5,
+     "rate": 6.4,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "KC",
@@ -3221,10 +3225,10 @@
      "games": 13,
      "id": "7611",
      "name": "Rhamondre Stevenson",
-     "points": 13.4,
+     "points": 13.5,
      "pos": "RB",
      "ppg": 13.9,
-     "rate": 13.4,
+     "rate": 13.5,
      "rateFrom": "projection",
      "slot": "START",
      "team": "NE",
@@ -3419,35 +3423,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:33Z",
+   "lastUpdated": "2026-12-22T04:18:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:33Z",
+   "lastUpdated": "2026-12-22T04:18:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:31Z",
+   "lastUpdated": "2026-12-22T04:18:29Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:31Z",
+   "lastUpdated": "2026-12-22T04:18:29Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:31Z",
+   "lastUpdated": "2026-12-22T04:18:29Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

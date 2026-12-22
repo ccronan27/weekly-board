@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-21T02:43:34Z",
+ "generatedAt": "2026-12-22T04:18:32Z",
  "ideas": [
   {
    "get": [
@@ -35,7 +35,7 @@
    "stretchGain": 0,
    "team": "I Aint Brown",
    "theirGain": 4.4,
-   "thisWeek": 1.6,
+   "thisWeek": -8.3,
    "youthFlag": false
   },
   {
@@ -50,7 +50,7 @@
    "stretchGain": 0,
    "team": "I Aint Brown",
    "theirGain": 3.0,
-   "thisWeek": 2.3,
+   "thisWeek": -7.6,
    "youthFlag": false
   },
   {
@@ -60,12 +60,12 @@
    "give": [
     "8146"
    ],
-   "myGain": 6.2,
-   "playoffGain": 6.2,
+   "myGain": 5.8,
+   "playoffGain": 5.8,
    "stretchGain": 0,
    "team": "QWOP",
    "theirGain": 2.4,
-   "thisWeek": 3.1,
+   "thisWeek": -6.8,
    "youthFlag": false
   },
   {
@@ -81,21 +81,6 @@
    "team": "QWOP",
    "theirGain": 3.0,
    "thisWeek": 1.2,
-   "youthFlag": false
-  },
-  {
-   "get": [
-    "4046"
-   ],
-   "give": [
-    "8132"
-   ],
-   "myGain": 2.0,
-   "playoffGain": 2.0,
-   "stretchGain": 0,
-   "team": "Fantasy Virgin",
-   "theirGain": 0.4,
-   "thisWeek": 2.8,
    "youthFlag": false
   }
  ],
@@ -505,22 +490,6 @@
      "yearsExp": 1
     },
     {
-     "age": 23,
-     "eligible": true,
-     "flags": [],
-     "games": 13,
-     "id": "13968",
-     "name": "Drew Stevens",
-     "points": 9.6,
-     "pos": "K",
-     "ppg": 9.7,
-     "rate": 9.7,
-     "rateFrom": "season",
-     "slot": "K",
-     "team": "WAS",
-     "yearsExp": 0
-    },
-    {
      "age": 27,
      "eligible": true,
      "flags": [],
@@ -601,6 +570,24 @@
      "yearsExp": null
     },
     {
+     "age": 23,
+     "eligible": false,
+     "flags": [
+      "IR"
+     ],
+     "games": 13,
+     "id": "13968",
+     "name": "Drew Stevens",
+     "points": 9.6,
+     "pos": "K",
+     "ppg": 9.7,
+     "rate": 0.0,
+     "rateFrom": null,
+     "slot": "K",
+     "team": "WAS",
+     "yearsExp": 0
+    },
+    {
      "age": 27,
      "eligible": false,
      "flags": [
@@ -677,22 +664,6 @@
      "yearsExp": 4
     },
     {
-     "age": 37,
-     "eligible": true,
-     "flags": [],
-     "games": 13,
-     "id": "1466",
-     "name": "Travis Kelce",
-     "points": 11.7,
-     "pos": "TE",
-     "ppg": 13.1,
-     "rate": 11.7,
-     "rateFrom": "projection",
-     "slot": "TE",
-     "team": "KC",
-     "yearsExp": 13
-    },
-    {
      "age": 33,
      "eligible": true,
      "flags": [],
@@ -707,6 +678,22 @@
      "slot": "WR",
      "team": "WAS",
      "yearsExp": 11
+    },
+    {
+     "age": 37,
+     "eligible": true,
+     "flags": [],
+     "games": 13,
+     "id": "1466",
+     "name": "Travis Kelce",
+     "points": 11.4,
+     "pos": "TE",
+     "ppg": 13.1,
+     "rate": 11.4,
+     "rateFrom": "projection",
+     "slot": "TE",
+     "team": "KC",
+     "yearsExp": 13
     },
     {
      "age": 29,
@@ -848,7 +835,8 @@
    "isMine": false,
    "name": "Fantasy Virgin",
    "needs": [
-    "TE"
+    "TE",
+    "QB"
    ],
    "players": [
     {
@@ -858,10 +846,10 @@
      "games": 10,
      "id": "8151",
      "name": "Kenneth Walker III",
-     "points": 22.4,
+     "points": 22.5,
      "pos": "RB",
      "ppg": 22.6,
-     "rate": 22.4,
+     "rate": 22.5,
      "rateFrom": "projection",
      "slot": "RB",
      "team": "KC",
@@ -884,22 +872,6 @@
      "yearsExp": 6
     },
     {
-     "age": 31,
-     "eligible": true,
-     "flags": [],
-     "games": 13,
-     "id": "4046",
-     "name": "Patrick Mahomes",
-     "points": 17.7,
-     "pos": "QB",
-     "ppg": 18.2,
-     "rate": 17.7,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "KC",
-     "yearsExp": 9
-    },
-    {
      "age": 26,
      "eligible": true,
      "flags": [],
@@ -914,6 +886,22 @@
      "slot": "QB",
      "team": "DEN",
      "yearsExp": 2
+    },
+    {
+     "age": 31,
+     "eligible": true,
+     "flags": [],
+     "games": 13,
+     "id": "4046",
+     "name": "Patrick Mahomes",
+     "points": 17.4,
+     "pos": "QB",
+     "ppg": 18.2,
+     "rate": 17.4,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "KC",
+     "yearsExp": 9
     },
     {
      "age": 23,
@@ -1052,10 +1040,10 @@
      "games": 13,
      "id": "3214",
      "name": "Hunter Henry",
-     "points": 6.6,
+     "points": 6.4,
      "pos": "TE",
      "ppg": 8.6,
-     "rate": 6.6,
+     "rate": 6.4,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "NE",
@@ -1257,10 +1245,10 @@
      "games": 13,
      "id": "13337",
      "name": "Emmett Johnson",
-     "points": 6.5,
+     "points": 6.4,
      "pos": "RB",
      "ppg": 11.2,
-     "rate": 6.5,
+     "rate": 6.4,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "KC",
@@ -1551,6 +1539,24 @@
      "yearsExp": 8
     },
     {
+     "age": 27,
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
+     "games": 13,
+     "id": "7547",
+     "name": "Amon-Ra St. Brown",
+     "points": 18.2,
+     "pos": "WR",
+     "ppg": 19.8,
+     "rate": 19.8,
+     "rateFrom": "season",
+     "slot": "WR",
+     "team": "DET",
+     "yearsExp": 5
+    },
+    {
      "age": 29,
      "eligible": true,
      "flags": [],
@@ -1565,24 +1571,6 @@
      "slot": "RB",
      "team": "TEN",
      "yearsExp": 7
-    },
-    {
-     "age": 27,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 13,
-     "id": "7547",
-     "name": "Amon-Ra St. Brown",
-     "points": 18.2,
-     "pos": "WR",
-     "ppg": 19.8,
-     "rate": 18.2,
-     "rateFrom": "projection",
-     "slot": "WR",
-     "team": "DET",
-     "yearsExp": 5
     },
     {
      "age": 38,
@@ -1911,7 +1899,9 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 7,
      "id": "9502",
      "name": "Tank Dell",
@@ -1963,10 +1953,10 @@
      "games": 10,
      "id": "11624",
      "name": "Xavier Worthy",
-     "points": 4.8,
+     "points": 4.7,
      "pos": "WR",
      "ppg": 8.7,
-     "rate": 4.8,
+     "rate": 4.7,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "KC",
@@ -2167,7 +2157,9 @@
     {
      "age": 26,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "10218",
      "name": "Xavier Hutchinson",
@@ -2534,10 +2526,10 @@
      "games": 13,
      "id": "7611",
      "name": "Rhamondre Stevenson",
-     "points": 13.4,
+     "points": 13.5,
      "pos": "RB",
      "ppg": 13.9,
-     "rate": 13.4,
+     "rate": 13.5,
      "rateFrom": "projection",
      "slot": "FLEX",
      "team": "NE",
@@ -2630,10 +2622,10 @@
      "games": 14,
      "id": "9500",
      "name": "Josh Downs",
-     "points": 9.4,
+     "points": 9.2,
      "pos": "WR",
      "ppg": 8.8,
-     "rate": 9.4,
+     "rate": 9.2,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "KC",
@@ -2728,7 +2720,9 @@
   {
    "isMine": false,
    "name": "Honorary Brown",
-   "needs": [],
+   "needs": [
+    "WR"
+   ],
    "players": [
     {
      "age": 23,
@@ -3353,22 +3347,6 @@
      "yearsExp": null
     },
     {
-     "age": 26,
-     "eligible": true,
-     "flags": [],
-     "games": 10,
-     "id": "10229",
-     "name": "Rashee Rice",
-     "points": 9.9,
-     "pos": "WR",
-     "ppg": 10.9,
-     "rate": 9.9,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "KC",
-     "yearsExp": 3
-    },
-    {
      "age": 35,
      "eligible": true,
      "flags": [],
@@ -3383,6 +3361,22 @@
      "slot": "K",
      "team": "CHI",
      "yearsExp": 12
+    },
+    {
+     "age": 26,
+     "eligible": false,
+     "flags": [],
+     "games": 10,
+     "id": "10229",
+     "name": "Rashee Rice",
+     "points": 9.7,
+     "pos": "WR",
+     "ppg": 10.9,
+     "rate": 9.7,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "KC",
+     "yearsExp": 3
     },
     {
      "age": 25,
@@ -3425,7 +3419,7 @@
      "games": 7,
      "id": "8121",
      "name": "Romeo Doubs",
-     "points": 7.8,
+     "points": 7.7,
      "pos": "WR",
      "ppg": 10.2,
      "rate": 0.0,
@@ -3452,28 +3446,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:33Z",
+   "lastUpdated": "2026-12-22T04:18:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:33.000Z",
+   "lastUpdated": "2026-12-22T04:18:32.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:33Z",
+   "lastUpdated": "2026-12-22T04:18:31Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-21T02:43:31Z",
+   "lastUpdated": "2026-12-22T04:18:29Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
