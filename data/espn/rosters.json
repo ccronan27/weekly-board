@@ -690,39 +690,88 @@
    "week": 14
   },
   {
+   "awayPoints": 117.7,
    "awayTeamId": 13,
+   "homePoints": 139.64,
    "homeTeamId": 4,
    "week": 15
   },
   {
+   "awayPoints": 130.04,
    "awayTeamId": 2,
+   "homePoints": 105.68,
    "homeTeamId": 11,
    "week": 15
   },
   {
+   "awayPoints": 101.7,
    "awayTeamId": 10,
+   "homePoints": 117.48,
    "homeTeamId": 9,
    "week": 15
   },
   {
+   "awayPoints": 107.6,
    "awayTeamId": 5,
+   "homePoints": 121.3,
    "homeTeamId": 6,
    "week": 15
   },
   {
+   "awayPoints": 115.48,
    "awayTeamId": 14,
+   "homePoints": 108.24,
    "homeTeamId": 7,
    "week": 15
   },
   {
+   "awayPoints": 80.96,
    "awayTeamId": 12,
+   "homePoints": 116.18,
    "homeTeamId": 1,
    "week": 15
   },
   {
+   "awayPoints": 64.32,
    "awayTeamId": 3,
+   "homePoints": 140.9,
    "homeTeamId": 8,
    "week": 15
+  },
+  {
+   "awayTeamId": 2,
+   "homeTeamId": 4,
+   "week": 16
+  },
+  {
+   "awayTeamId": 9,
+   "homeTeamId": 6,
+   "week": 16
+  },
+  {
+   "awayTeamId": 10,
+   "homeTeamId": 11,
+   "week": 16
+  },
+  {
+   "awayTeamId": 13,
+   "homeTeamId": 5,
+   "week": 16
+  },
+  {
+   "awayTeamId": 1,
+   "homeTeamId": 14,
+   "week": 16
+  },
+  {
+   "awayTeamId": 8,
+   "homeTeamId": 7,
+   "week": 16
+  },
+  {
+   "awayTeamId": 3,
+   "homeTeamId": 12,
+   "week": 16
   }
  ],
  "season": 2026,
@@ -971,7 +1020,7 @@
    "wins": 6
   }
  ],
- "syncedAt": "2026-12-22T04:18:32.000Z",
+ "syncedAt": "2026-12-23T09:47:14.000Z",
  "teams": [
   {
    "name": "JSN Lover",
@@ -1108,7 +1157,7 @@
      "name": "Nico Collins",
      "pos": "WR",
      "proTeamId": 34,
-     "slot": "FLEX"
+     "slot": "WR"
     },
     {
      "espnId": 4361370,
@@ -1116,7 +1165,7 @@
      "name": "Chris Olave",
      "pos": "WR",
      "proTeamId": 18,
-     "slot": "WR"
+     "slot": "FLEX"
     },
     {
      "espnId": 4685278,
@@ -1148,7 +1197,7 @@
      "name": "Broncos D/ST",
      "pos": "D/ST",
      "proTeamId": 7,
-     "slot": "D/ST"
+     "slot": "BN"
     },
     {
      "espnId": 4430539,
@@ -1172,7 +1221,7 @@
      "name": "Bills D/ST",
      "pos": "D/ST",
      "proTeamId": 2,
-     "slot": "BN"
+     "slot": "D/ST"
     },
     {
      "espnId": 4361411,
@@ -1189,6 +1238,14 @@
      "pos": "K",
      "proTeamId": 28,
      "slot": "K"
+    },
+    {
+     "espnId": 4699354,
+     "injuryStatus": "NORMAL",
+     "name": "Harrison Wallace III",
+     "pos": "WR",
+     "proTeamId": 22,
+     "slot": "BN"
     }
    ],
    "teamId": 2
@@ -2240,7 +2297,7 @@
      "name": "Chase Brown",
      "pos": "RB",
      "proTeamId": 4,
-     "slot": "RB"
+     "slot": "BN"
     },
     {
      "espnId": 4361307,
@@ -2264,7 +2321,7 @@
      "name": "Bhayshul Tuten",
      "pos": "RB",
      "proTeamId": 30,
-     "slot": "FLEX"
+     "slot": "RB"
     },
     {
      "espnId": 2577417,
@@ -2296,7 +2353,7 @@
      "name": "Konata Mumpfield",
      "pos": "WR",
      "proTeamId": 14,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 4362081,
@@ -2358,7 +2415,7 @@
      "name": "Omarion Hampton",
      "pos": "RB",
      "proTeamId": 24,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 3043078,
@@ -2430,7 +2487,7 @@
      "name": "Packers D/ST",
      "pos": "D/ST",
      "proTeamId": 9,
-     "slot": "D/ST"
+     "slot": "BN"
     },
     {
      "espnId": 4597500,
@@ -2446,7 +2503,7 @@
      "name": "Bears D/ST",
      "pos": "D/ST",
      "proTeamId": 3,
-     "slot": "BN"
+     "slot": "D/ST"
     },
     {
      "espnId": 4600981,
@@ -2454,7 +2511,7 @@
      "name": "Pat Bryant",
      "pos": "WR",
      "proTeamId": 7,
-     "slot": "FLEX"
+     "slot": "BN"
     },
     {
      "espnId": 3912547,
@@ -2586,5 +2643,5 @@
    "teamId": 14
   }
  ],
- "week": 15
+ "week": 16
 }
