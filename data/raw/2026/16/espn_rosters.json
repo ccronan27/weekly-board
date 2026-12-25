@@ -1021,7 +1021,7 @@
     "wins": 6
    }
   ],
-  "syncedAt": "2026-12-23T13:16:00.000Z",
+  "syncedAt": "2026-12-25T00:02:56.000Z",
   "teams": [
    {
     "name": "JSN Lover",
@@ -1230,7 +1230,7 @@
       "name": "Pat Freiermuth",
       "pos": "TE",
       "proTeamId": 23,
-      "slot": "FLEX"
+      "slot": "BN"
      },
      {
       "espnId": 5081335,
@@ -1238,7 +1238,7 @@
       "name": "Drew Stevens",
       "pos": "K",
       "proTeamId": 28,
-      "slot": "K"
+      "slot": "IR"
      },
      {
       "espnId": 4699354,
@@ -1246,7 +1246,15 @@
       "name": "Harrison Wallace III",
       "pos": "WR",
       "proTeamId": 22,
-      "slot": "BN"
+      "slot": "FLEX"
+     },
+     {
+      "espnId": 4249087,
+      "injuryStatus": "NORMAL",
+      "name": "Matt Gay",
+      "pos": "K",
+      "proTeamId": 13,
+      "slot": "K"
      }
     ],
     "teamId": 2
@@ -1560,7 +1568,7 @@
       "name": "Chiefs D/ST",
       "pos": "D/ST",
       "proTeamId": 12,
-      "slot": "D/ST"
+      "slot": "BN"
      },
      {
       "espnId": 4429084,
@@ -1577,6 +1585,14 @@
       "pos": "RB",
       "proTeamId": 27,
       "slot": "FLEX"
+     },
+     {
+      "espnId": -16018,
+      "injuryStatus": "NORMAL",
+      "name": "Saints D/ST",
+      "pos": "D/ST",
+      "proTeamId": 18,
+      "slot": "D/ST"
      }
     ],
     "teamId": 5
@@ -1673,14 +1689,6 @@
       "slot": "K"
      },
      {
-      "espnId": 4360635,
-      "injuryStatus": "NORMAL",
-      "name": "Chig Okonkwo",
-      "pos": "TE",
-      "proTeamId": 28,
-      "slot": "TE"
-     },
-     {
       "espnId": 4596334,
       "injuryStatus": "NORMAL",
       "name": "Keaton Mitchell",
@@ -1689,11 +1697,19 @@
       "slot": "BN"
      },
      {
-      "espnId": -16028,
+      "espnId": 4686728,
       "injuryStatus": "NORMAL",
-      "name": "Commanders D/ST",
+      "name": "Gunnar Helm",
+      "pos": "TE",
+      "proTeamId": 10,
+      "slot": "TE"
+     },
+     {
+      "espnId": -16034,
+      "injuryStatus": "NORMAL",
+      "name": "Texans D/ST",
       "pos": "D/ST",
-      "proTeamId": 28,
+      "proTeamId": 34,
       "slot": "D/ST"
      }
     ],
@@ -2188,7 +2204,7 @@
       "name": "Travis Etienne Jr.",
       "pos": "RB",
       "proTeamId": 18,
-      "slot": "RB"
+      "slot": "FLEX"
      },
      {
       "espnId": 16800,
@@ -2236,7 +2252,7 @@
       "name": "Rhamondre Stevenson",
       "pos": "RB",
       "proTeamId": 17,
-      "slot": "FLEX"
+      "slot": "RB"
      },
      {
       "espnId": 4432708,
@@ -2276,15 +2292,15 @@
       "name": "Josh Downs",
       "pos": "WR",
       "proTeamId": 12,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
-      "espnId": 4601080,
+      "espnId": 4883647,
       "injuryStatus": "NORMAL",
-      "name": "Raheim Sanders",
-      "pos": "RB",
-      "proTeamId": 5,
-      "slot": "BN"
+      "name": "Elic Ayomanor",
+      "pos": "WR",
+      "proTeamId": 10,
+      "slot": "WR"
      }
     ],
     "teamId": 11
@@ -2432,7 +2448,7 @@
       "name": "Emeka Egbuka",
       "pos": "WR",
       "proTeamId": 27,
-      "slot": "WR"
+      "slot": "BN"
      },
      {
       "espnId": 4430027,
@@ -2512,7 +2528,7 @@
       "name": "Pat Bryant",
       "pos": "WR",
       "proTeamId": 7,
-      "slot": "BN"
+      "slot": "WR"
      },
      {
       "espnId": 3912547,
@@ -2646,6 +2662,6 @@
   ],
   "week": 16
  },
- "fetchedAt": "2026-12-23T13:16:00.000Z",
+ "fetchedAt": "2026-12-25T00:02:56.000Z",
  "source": "espn_rosters"
 }

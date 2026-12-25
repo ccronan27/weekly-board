@@ -21,8 +21,38 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-23T13:16:00Z",
+ "generatedAt": "2026-12-25T00:02:56Z",
  "ideas": [
+  {
+   "get": [
+    "5967"
+   ],
+   "give": [
+    "3163"
+   ],
+   "myGain": 6.3,
+   "playoffGain": 6.3,
+   "stretchGain": 0,
+   "team": "Adam4Arbutus",
+   "theirGain": 6.4,
+   "thisWeek": 6.3,
+   "youthFlag": false
+  },
+  {
+   "get": [
+    "12527"
+   ],
+   "give": [
+    "1373"
+   ],
+   "myGain": 5.6,
+   "playoffGain": 5.6,
+   "stretchGain": 0,
+   "team": "Adam4Arbutus",
+   "theirGain": 7.1,
+   "thisWeek": 5.6,
+   "youthFlag": false
+  },
   {
    "get": [
     "11632"
@@ -30,12 +60,12 @@
    "give": [
     "12506"
    ],
-   "myGain": 3.7,
-   "playoffGain": 3.7,
+   "myGain": 3.6,
+   "playoffGain": 3.6,
    "stretchGain": 0,
    "team": "The Zoo",
-   "theirGain": 3.8,
-   "thisWeek": 3.7,
+   "theirGain": 3.6,
+   "thisWeek": 3.6,
    "youthFlag": false
   },
   {
@@ -45,27 +75,12 @@
    "give": [
     "12506"
    ],
-   "myGain": 4.3,
-   "playoffGain": 4.3,
+   "myGain": 4.2,
+   "playoffGain": 4.2,
    "stretchGain": 0,
    "team": "The Zoo",
-   "theirGain": 3.2,
-   "thisWeek": 4.3,
-   "youthFlag": false
-  },
-  {
-   "get": [
-    "13269"
-   ],
-   "give": [
-    "11576"
-   ],
-   "myGain": 2.3,
-   "playoffGain": 2.3,
-   "stretchGain": 0,
-   "team": "Gay tier ball knowledge",
-   "theirGain": 0.9,
-   "thisWeek": 2.3,
+   "theirGain": 3.0,
+   "thisWeek": 4.2,
    "youthFlag": false
   },
   {
@@ -75,12 +90,27 @@
    "give": [
     "11576"
    ],
-   "myGain": 2.4,
-   "playoffGain": 2.4,
+   "myGain": 2.6,
+   "playoffGain": 2.6,
    "stretchGain": 0,
    "team": "Gay tier ball knowledge",
-   "theirGain": 0.8,
-   "thisWeek": 2.4,
+   "theirGain": 2.5,
+   "thisWeek": 2.6,
+   "youthFlag": false
+  },
+  {
+   "get": [
+    "7523"
+   ],
+   "give": [
+    "12489"
+   ],
+   "myGain": 2.6,
+   "playoffGain": 2.6,
+   "stretchGain": 0,
+   "team": "Gay tier ball knowledge",
+   "theirGain": 2.5,
+   "thisWeek": 2.6,
    "youthFlag": false
   }
  ],
@@ -141,10 +171,10 @@
      "games": 14,
      "id": "7564",
      "name": "Ja'Marr Chase",
-     "points": 19.7,
+     "points": 19.9,
      "pos": "WR",
      "ppg": 19.7,
-     "rate": 19.7,
+     "rate": 19.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CIN",
@@ -173,10 +203,10 @@
      "games": 14,
      "id": "9758",
      "name": "C.J. Stroud",
-     "points": 18.0,
+     "points": 17.5,
      "pos": "QB",
      "ppg": 19.4,
-     "rate": 18.0,
+     "rate": 17.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "HOU",
@@ -217,14 +247,16 @@
     {
      "age": 22,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 14,
      "id": "13298",
      "name": "KC Concepcion Jr.",
-     "points": 11.7,
+     "points": 11.6,
      "pos": "WR",
      "ppg": 10.8,
-     "rate": 11.7,
+     "rate": 11.6,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CLE",
@@ -269,10 +301,10 @@
      "games": 14,
      "id": "8150",
      "name": "Kyren Williams",
-     "points": 9.1,
+     "points": 9.2,
      "pos": "RB",
      "ppg": 14.3,
-     "rate": 9.1,
+     "rate": 9.2,
      "rateFrom": "projection",
      "slot": "START",
      "team": "LAR",
@@ -301,10 +333,10 @@
      "games": 8,
      "id": "11625",
      "name": "Adonai Mitchell",
-     "points": 8.4,
+     "points": 8.5,
      "pos": "WR",
      "ppg": 11.5,
-     "rate": 8.4,
+     "rate": 8.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "NYJ",
@@ -349,10 +381,10 @@
      "games": 9,
      "id": "5022",
      "name": "Dallas Goedert",
-     "points": 7.4,
+     "points": 6.8,
      "pos": "TE",
      "ppg": 9.0,
-     "rate": 7.4,
+     "rate": 6.8,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "PHI",
@@ -409,10 +441,10 @@
      "games": 14,
      "id": "3294",
      "name": "Dak Prescott",
-     "points": 19.0,
+     "points": 19.2,
      "pos": "QB",
      "ppg": 22.0,
-     "rate": 19.0,
+     "rate": 19.2,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "DAL",
@@ -425,10 +457,10 @@
      "games": 14,
      "id": "6804",
      "name": "Jordan Love",
-     "points": 19.0,
+     "points": 18.9,
      "pos": "QB",
      "ppg": 21.1,
-     "rate": 19.0,
+     "rate": 18.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "GB",
@@ -487,9 +519,7 @@
     {
      "age": 29,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 13,
      "id": "5844",
      "name": "T.J. Hockenson",
@@ -523,20 +553,34 @@
     {
      "age": 33,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 13,
      "id": "2449",
      "name": "Stefon Diggs",
-     "points": 10.9,
+     "points": 10.8,
      "pos": "WR",
      "ppg": 12.3,
-     "rate": 10.9,
+     "rate": 10.8,
      "rateFrom": "projection",
      "slot": "START",
      "team": "WAS",
      "yearsExp": 11
+    },
+    {
+     "age": 25,
+     "eligible": true,
+     "flags": [],
+     "games": 13,
+     "id": "12474",
+     "name": "Woody Marks",
+     "points": 10.6,
+     "pos": "RB",
+     "ppg": 8.3,
+     "rate": 10.6,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "HOU",
+     "yearsExp": 1
     },
     {
      "age": 32,
@@ -558,29 +602,13 @@
      "age": 25,
      "eligible": true,
      "flags": [],
-     "games": 13,
-     "id": "12474",
-     "name": "Woody Marks",
-     "points": 9.7,
-     "pos": "RB",
-     "ppg": 8.3,
-     "rate": 9.7,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "HOU",
-     "yearsExp": 1
-    },
-    {
-     "age": 25,
-     "eligible": true,
-     "flags": [],
      "games": 12,
      "id": "9480",
      "name": "Brenton Strange",
-     "points": 8.9,
+     "points": 9.0,
      "pos": "TE",
      "ppg": 8.3,
-     "rate": 8.9,
+     "rate": 9.0,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "JAX",
@@ -735,10 +763,10 @@
      "games": 8,
      "id": "7525",
      "name": "DeVonta Smith",
-     "points": 14.6,
+     "points": 13.8,
      "pos": "WR",
      "ppg": 19.6,
-     "rate": 14.6,
+     "rate": 13.8,
      "rateFrom": "projection",
      "slot": "START",
      "team": "PHI",
@@ -751,10 +779,10 @@
      "games": 14,
      "id": "11620",
      "name": "Rome Odunze",
-     "points": 13.6,
+     "points": 13.1,
      "pos": "WR",
      "ppg": 12.8,
-     "rate": 13.6,
+     "rate": 13.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CHI",
@@ -779,7 +807,9 @@
     {
      "age": 25,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "11646",
      "name": "Jalen Coker",
@@ -799,7 +829,7 @@
      "games": 14,
      "id": "2747",
      "name": "Jason Myers",
-     "points": 8.6,
+     "points": 8.5,
      "pos": "K",
      "ppg": 8.3,
      "rate": 8.3,
@@ -815,7 +845,7 @@
      "games": 14,
      "id": "WAS",
      "name": "Washington Commanders",
-     "points": 7.0,
+     "points": 6.9,
      "pos": "DEF",
      "ppg": 7.5,
      "rate": 7.5,
@@ -952,10 +982,10 @@
      "games": 14,
      "id": "12522",
      "name": "Cam Ward",
-     "points": 20.0,
+     "points": 19.9,
      "pos": "QB",
      "ppg": 17.1,
-     "rate": 20.0,
+     "rate": 19.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "TEN",
@@ -968,14 +998,32 @@
      "games": 14,
      "id": "7594",
      "name": "Chuba Hubbard",
-     "points": 18.9,
+     "points": 19.2,
      "pos": "RB",
      "ppg": 23.5,
-     "rate": 18.9,
+     "rate": 19.2,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CAR",
      "yearsExp": 5
+    },
+    {
+     "age": 24,
+     "eligible": true,
+     "flags": [
+      "DOUBTFUL"
+     ],
+     "games": 13,
+     "id": "11584",
+     "name": "Bucky Irving",
+     "points": null,
+     "pos": "RB",
+     "ppg": 18.3,
+     "rate": 18.3,
+     "rateFrom": "season",
+     "slot": "BN",
+     "team": "TB",
+     "yearsExp": 2
     },
     {
      "age": 24,
@@ -992,24 +1040,6 @@
      "slot": "BN",
      "team": "IND",
      "yearsExp": 3
-    },
-    {
-     "age": 24,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 13,
-     "id": "11584",
-     "name": "Bucky Irving",
-     "points": 16.7,
-     "pos": "RB",
-     "ppg": 18.3,
-     "rate": 16.7,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "TB",
-     "yearsExp": 2
     },
     {
      "age": 25,
@@ -1062,22 +1092,6 @@
      "yearsExp": 1
     },
     {
-     "age": 23,
-     "eligible": true,
-     "flags": [],
-     "games": 11,
-     "id": "13296",
-     "name": "Caleb Douglas",
-     "points": 11.1,
-     "pos": "WR",
-     "ppg": 10.1,
-     "rate": 11.1,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "MIA",
-     "yearsExp": 0
-    },
-    {
      "age": 24,
      "eligible": true,
      "flags": [],
@@ -1110,22 +1124,6 @@
      "yearsExp": 3
     },
     {
-     "age": null,
-     "eligible": true,
-     "flags": [],
-     "games": 14,
-     "id": "PIT",
-     "name": "Pittsburgh Steelers",
-     "points": 7.9,
-     "pos": "DEF",
-     "ppg": 9.9,
-     "rate": 9.9,
-     "rateFrom": "season",
-     "slot": "BN",
-     "team": "PIT",
-     "yearsExp": null
-    },
-    {
      "age": 27,
      "eligible": true,
      "flags": [],
@@ -1148,14 +1146,30 @@
      "games": 14,
      "id": "SEA",
      "name": "Seattle Seahawks",
-     "points": 8.9,
+     "points": 8.8,
      "pos": "DEF",
      "ppg": 8.9,
      "rate": 8.9,
      "rateFrom": "season",
-     "slot": "START",
+     "slot": "BN",
      "team": "SEA",
      "yearsExp": null
+    },
+    {
+     "age": 24,
+     "eligible": true,
+     "flags": [],
+     "games": 11,
+     "id": "12502",
+     "name": "Gunnar Helm",
+     "points": 8.8,
+     "pos": "TE",
+     "ppg": 7.5,
+     "rate": 8.8,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "TEN",
+     "yearsExp": 1
     },
     {
      "age": 26,
@@ -1172,6 +1186,22 @@
      "slot": "BN",
      "team": "CAR",
      "yearsExp": 5
+    },
+    {
+     "age": null,
+     "eligible": true,
+     "flags": [],
+     "games": 14,
+     "id": "NO",
+     "name": "New Orleans Saints",
+     "points": 9.6,
+     "pos": "DEF",
+     "ppg": 5.6,
+     "rate": 5.6,
+     "rateFrom": "season",
+     "slot": "START",
+     "team": "NO",
+     "yearsExp": null
     }
    ]
   },
@@ -1189,10 +1219,10 @@
      "games": 13,
      "id": "9221",
      "name": "Jahmyr Gibbs",
-     "points": 26.8,
+     "points": 26.9,
      "pos": "RB",
      "ppg": 29.5,
-     "rate": 26.8,
+     "rate": 26.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DET",
@@ -1215,16 +1245,34 @@
      "yearsExp": 2
     },
     {
-     "age": 23,
+     "age": 25,
      "eligible": true,
      "flags": [],
+     "games": 6,
+     "id": "9506",
+     "name": "Sean Tucker",
+     "points": 17.5,
+     "pos": "RB",
+     "ppg": 7.6,
+     "rate": 17.5,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "TB",
+     "yearsExp": 3
+    },
+    {
+     "age": 23,
+     "eligible": true,
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 12,
      "id": "12490",
      "name": "Bhayshul Tuten",
-     "points": 17.2,
+     "points": 17.3,
      "pos": "RB",
      "ppg": 15.3,
-     "rate": 17.2,
+     "rate": 17.3,
      "rateFrom": "projection",
      "slot": "START",
      "team": "JAX",
@@ -1253,10 +1301,10 @@
      "games": 14,
      "id": "7588",
      "name": "Javonte Williams",
-     "points": 15.6,
+     "points": 15.8,
      "pos": "RB",
      "ppg": 17.3,
-     "rate": 15.6,
+     "rate": 15.8,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DAL",
@@ -1285,10 +1333,10 @@
      "games": 14,
      "id": "12526",
      "name": "Tetairoa McMillan",
-     "points": 14.3,
+     "points": 14.4,
      "pos": "WR",
      "ppg": 17.0,
-     "rate": 14.3,
+     "rate": 14.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CAR",
@@ -1311,40 +1359,6 @@
      "yearsExp": 4
     },
     {
-     "age": 31,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 14,
-     "id": "4147",
-     "name": "Samaje Perine",
-     "points": 12.8,
-     "pos": "RB",
-     "ppg": 6.5,
-     "rate": 12.8,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "CIN",
-     "yearsExp": 9
-    },
-    {
-     "age": 25,
-     "eligible": true,
-     "flags": [],
-     "games": 6,
-     "id": "9506",
-     "name": "Sean Tucker",
-     "points": 12.8,
-     "pos": "RB",
-     "ppg": 7.6,
-     "rate": 12.8,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "TB",
-     "yearsExp": 3
-    },
-    {
      "age": 23,
      "eligible": true,
      "flags": [],
@@ -1356,7 +1370,7 @@
      "ppg": 11.7,
      "rate": 10.9,
      "rateFrom": "projection",
-     "slot": "START",
+     "slot": "BN",
      "team": "ARI",
      "yearsExp": 0
     },
@@ -1377,6 +1391,22 @@
      "yearsExp": 3
     },
     {
+     "age": 22,
+     "eligible": true,
+     "flags": [],
+     "games": 12,
+     "id": "13301",
+     "name": "Antonio Williams",
+     "points": 9.3,
+     "pos": "WR",
+     "ppg": 9.6,
+     "rate": 9.3,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "WAS",
+     "yearsExp": 0
+    },
+    {
      "age": 35,
      "eligible": true,
      "flags": [],
@@ -1393,37 +1423,35 @@
      "yearsExp": 12
     },
     {
-     "age": 22,
+     "age": 31,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 12,
-     "id": "13301",
-     "name": "Antonio Williams",
-     "points": 9.0,
-     "pos": "WR",
-     "ppg": 9.6,
-     "rate": 9.0,
+     "flags": [],
+     "games": 14,
+     "id": "4147",
+     "name": "Samaje Perine",
+     "points": 8.8,
+     "pos": "RB",
+     "ppg": 6.5,
+     "rate": 8.8,
      "rateFrom": "projection",
      "slot": "BN",
-     "team": "WAS",
-     "yearsExp": 0
+     "team": "CIN",
+     "yearsExp": 9
     },
     {
      "age": null,
      "eligible": true,
      "flags": [],
      "games": 14,
-     "id": "KC",
-     "name": "Kansas City Chiefs",
-     "points": 6.2,
+     "id": "CAR",
+     "name": "Carolina Panthers",
+     "points": 8.5,
      "pos": "DEF",
-     "ppg": 7.6,
-     "rate": 7.6,
+     "ppg": 5.9,
+     "rate": 5.9,
      "rateFrom": "season",
      "slot": "START",
-     "team": "KC",
+     "team": "CAR",
      "yearsExp": null
     }
    ]
@@ -1448,7 +1476,7 @@
      "ppg": 18.3,
      "rate": 18.1,
      "rateFrom": "projection",
-     "slot": "BN",
+     "slot": "START",
      "team": "DET",
      "yearsExp": 10
     },
@@ -1471,16 +1499,14 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 14,
      "id": "8167",
      "name": "Christian Watson",
-     "points": 16.4,
+     "points": 16.5,
      "pos": "WR",
      "ppg": 18.2,
-     "rate": 16.4,
+     "rate": 16.5,
      "rateFrom": "projection",
      "slot": "START",
      "team": "GB",
@@ -1493,12 +1519,12 @@
      "games": 14,
      "id": "1373",
      "name": "Geno Smith",
-     "points": 16.2,
+     "points": 16.3,
      "pos": "QB",
      "ppg": 14.2,
-     "rate": 16.2,
+     "rate": 16.3,
      "rateFrom": "projection",
-     "slot": "START",
+     "slot": "BN",
      "team": "NYJ",
      "yearsExp": 13
     },
@@ -1541,10 +1567,10 @@
      "games": 10,
      "id": "11635",
      "name": "Ladd McConkey",
-     "points": 14.0,
+     "points": 13.9,
      "pos": "WR",
      "ppg": 11.8,
-     "rate": 14.0,
+     "rate": 13.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "LAC",
@@ -1557,10 +1583,10 @@
      "games": 9,
      "id": "8155",
      "name": "Breece Hall",
-     "points": 12.1,
+     "points": 12.2,
      "pos": "RB",
      "ppg": 11.6,
-     "rate": 12.1,
+     "rate": 12.2,
      "rateFrom": "projection",
      "slot": "START",
      "team": "NYJ",
@@ -1573,10 +1599,10 @@
      "games": 14,
      "id": "12506",
      "name": "Harold Fannin Jr.",
-     "points": 12.0,
+     "points": 12.1,
      "pos": "TE",
      "ppg": 12.5,
-     "rate": 12.0,
+     "rate": 12.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CLE",
@@ -1605,10 +1631,10 @@
      "games": 9,
      "id": "12489",
      "name": "RJ Harvey",
-     "points": 10.9,
+     "points": 11.3,
      "pos": "RB",
      "ppg": 12.4,
-     "rate": 10.9,
+     "rate": 11.3,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "DEN",
@@ -1637,7 +1663,7 @@
      "games": 12,
      "id": "TB",
      "name": "Tampa Bay Buccaneers",
-     "points": 9.1,
+     "points": 9.2,
      "pos": "DEF",
      "ppg": 10.1,
      "rate": 10.1,
@@ -1706,16 +1732,14 @@
     {
      "age": 30,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 14,
      "id": "6770",
      "name": "Joe Burrow",
-     "points": 21.7,
+     "points": 21.9,
      "pos": "QB",
      "ppg": 22.9,
-     "rate": 21.7,
+     "rate": 21.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CIN",
@@ -1728,10 +1752,10 @@
      "games": 14,
      "id": "6786",
      "name": "CeeDee Lamb",
-     "points": 19.7,
+     "points": 19.9,
      "pos": "WR",
      "ppg": 21.3,
-     "rate": 19.7,
+     "rate": 19.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DAL",
@@ -1786,38 +1810,38 @@
      "yearsExp": 4
     },
     {
-     "age": 25,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 7,
-     "id": "9753",
-     "name": "Zach Charbonnet",
-     "points": 13.8,
-     "pos": "RB",
-     "ppg": 12.3,
-     "rate": 13.8,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "SEA",
-     "yearsExp": 3
-    },
-    {
      "age": 28,
      "eligible": true,
      "flags": [],
      "games": 14,
      "id": "8228",
      "name": "Jaylen Warren",
-     "points": 13.5,
+     "points": 13.4,
      "pos": "RB",
      "ppg": 13.3,
-     "rate": 13.5,
+     "rate": 13.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "PIT",
      "yearsExp": 4
+    },
+    {
+     "age": 25,
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
+     "games": 7,
+     "id": "9753",
+     "name": "Zach Charbonnet",
+     "points": null,
+     "pos": "RB",
+     "ppg": 12.3,
+     "rate": 12.3,
+     "rateFrom": "season",
+     "slot": "START",
+     "team": "SEA",
+     "yearsExp": 3
     },
     {
      "age": 37,
@@ -1842,10 +1866,10 @@
      "games": 14,
      "id": "8134",
      "name": "Khalil Shakir",
-     "points": 11.4,
+     "points": 11.5,
      "pos": "WR",
      "ppg": 12.3,
-     "rate": 11.4,
+     "rate": 11.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "BUF",
@@ -1854,9 +1878,7 @@
     {
      "age": 32,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 14,
      "id": "4199",
      "name": "Aaron Jones Sr.",
@@ -1876,30 +1898,46 @@
      "games": 11,
      "id": "7021",
      "name": "Rico Dowdle",
-     "points": 10.3,
+     "points": 10.2,
      "pos": "RB",
      "ppg": 6.9,
-     "rate": 10.3,
+     "rate": 10.2,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "PIT",
      "yearsExp": 6
     },
     {
-     "age": 23,
+     "age": 22,
      "eligible": true,
      "flags": [],
-     "games": 13,
-     "id": "13833",
-     "name": "Dominic Zvada",
-     "points": null,
+     "games": 10,
+     "id": "12517",
+     "name": "Colston Loveland",
+     "points": 10.0,
+     "pos": "TE",
+     "ppg": 9.5,
+     "rate": 10.0,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "CHI",
+     "yearsExp": 1
+    },
+    {
+     "age": 27,
+     "eligible": true,
+     "flags": [],
+     "games": 14,
+     "id": "11539",
+     "name": "Jake Bates",
+     "points": 9.4,
      "pos": "K",
-     "ppg": 8.3,
-     "rate": 8.3,
+     "ppg": 9.1,
+     "rate": 9.1,
      "rateFrom": "season",
      "slot": "START",
-     "team": "NYG",
-     "yearsExp": 0
+     "team": "DET",
+     "yearsExp": 3
     },
     {
      "age": 29,
@@ -1932,40 +1970,6 @@
      "slot": "START",
      "team": "BUF",
      "yearsExp": null
-    },
-    {
-     "age": 29,
-     "eligible": true,
-     "flags": [],
-     "games": 10,
-     "id": "6130",
-     "name": "Devin Singletary",
-     "points": 1.4,
-     "pos": "RB",
-     "ppg": 5.7,
-     "rate": 1.4,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "NYG",
-     "yearsExp": 7
-    },
-    {
-     "age": 22,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 10,
-     "id": "12517",
-     "name": "Colston Loveland",
-     "points": 10.1,
-     "pos": "TE",
-     "ppg": 9.5,
-     "rate": 0.0,
-     "rateFrom": null,
-     "slot": "IR",
-     "team": "CHI",
-     "yearsExp": 1
     }
    ]
   },
@@ -1973,8 +1977,8 @@
    "isMine": false,
    "name": "Adam4Arbutus",
    "needs": [
-    "WR",
-    "QB"
+    "QB",
+    "WR"
    ],
    "players": [
     {
@@ -2016,31 +2020,13 @@
      "games": 14,
      "id": "11586",
      "name": "Blake Corum",
-     "points": 14.8,
+     "points": 15.1,
      "pos": "RB",
      "ppg": 13.8,
-     "rate": 14.8,
+     "rate": 15.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "LAR",
-     "yearsExp": 2
-    },
-    {
-     "age": 26,
-     "eligible": true,
-     "flags": [
-      "DOUBTFUL"
-     ],
-     "games": 6,
-     "id": "11557",
-     "name": "Joe Milton",
-     "points": null,
-     "pos": "QB",
-     "ppg": 14.8,
-     "rate": 14.8,
-     "rateFrom": "season",
-     "slot": "START",
-     "team": "PHI",
      "yearsExp": 2
     },
     {
@@ -2208,6 +2194,24 @@
      "yearsExp": 0
     },
     {
+     "age": 26,
+     "eligible": false,
+     "flags": [
+      "IR"
+     ],
+     "games": 6,
+     "id": "11557",
+     "name": "Joe Milton",
+     "points": null,
+     "pos": "QB",
+     "ppg": 14.8,
+     "rate": 0.0,
+     "rateFrom": null,
+     "slot": "START",
+     "team": "PHI",
+     "yearsExp": 2
+    },
+    {
      "age": 29,
      "eligible": false,
      "flags": [
@@ -2249,8 +2253,8 @@
    "isMine": false,
    "name": "The Zoo",
    "needs": [
-    "RB",
-    "TE"
+    "TE",
+    "RB"
    ],
    "players": [
     {
@@ -2318,16 +2322,32 @@
      "yearsExp": 3
     },
     {
+     "age": 27,
+     "eligible": true,
+     "flags": [],
+     "games": 10,
+     "id": "11435",
+     "name": "Emanuel Wilson",
+     "points": 12.7,
+     "pos": "RB",
+     "ppg": 10.5,
+     "rate": 12.7,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "SEA",
+     "yearsExp": 3
+    },
+    {
      "age": 23,
      "eligible": true,
      "flags": [],
      "games": 13,
      "id": "13346",
      "name": "Denzel Boston",
-     "points": 11.3,
+     "points": 11.1,
      "pos": "WR",
      "ppg": 8.8,
-     "rate": 11.3,
+     "rate": 11.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CLE",
@@ -2340,7 +2360,7 @@
      "games": 13,
      "id": "MIN",
      "name": "Minnesota Vikings",
-     "points": 9.3,
+     "points": 9.2,
      "pos": "DEF",
      "ppg": 11.1,
      "rate": 11.1,
@@ -2372,10 +2392,10 @@
      "games": 9,
      "id": "12534",
      "name": "Kyle Monangai",
-     "points": 10.0,
+     "points": 9.7,
      "pos": "RB",
      "ppg": 12.7,
-     "rate": 10.0,
+     "rate": 9.7,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CHI",
@@ -2404,46 +2424,14 @@
      "games": 14,
      "id": "10218",
      "name": "Xavier Hutchinson",
-     "points": 7.7,
+     "points": 7.2,
      "pos": "WR",
      "ppg": 8.8,
-     "rate": 7.7,
+     "rate": 7.2,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "HOU",
      "yearsExp": 3
-    },
-    {
-     "age": 27,
-     "eligible": true,
-     "flags": [],
-     "games": 10,
-     "id": "11435",
-     "name": "Emanuel Wilson",
-     "points": 7.5,
-     "pos": "RB",
-     "ppg": 10.5,
-     "rate": 7.5,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "SEA",
-     "yearsExp": 3
-    },
-    {
-     "age": 22,
-     "eligible": true,
-     "flags": [],
-     "games": 14,
-     "id": "13294",
-     "name": "Makai Lemon",
-     "points": 7.3,
-     "pos": "WR",
-     "ppg": 8.2,
-     "rate": 7.3,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "PHI",
-     "yearsExp": 0
     },
     {
      "age": 23,
@@ -2460,6 +2448,22 @@
      "slot": "BN",
      "team": "NO",
      "yearsExp": 2
+    },
+    {
+     "age": 22,
+     "eligible": true,
+     "flags": [],
+     "games": 14,
+     "id": "13294",
+     "name": "Makai Lemon",
+     "points": 6.8,
+     "pos": "WR",
+     "ppg": 8.2,
+     "rate": 6.8,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "PHI",
+     "yearsExp": 0
     },
     {
      "age": 23,
@@ -2504,7 +2508,7 @@
    "name": "Jamflowmen",
    "needs": [
     "QB",
-    "RB"
+    "TE"
    ],
    "players": [
     {
@@ -2542,9 +2546,7 @@
     {
      "age": 28,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 6,
      "id": "5850",
      "name": "Josh Jacobs",
@@ -2580,10 +2582,10 @@
      "games": 14,
      "id": "12507",
      "name": "Omarion Hampton",
-     "points": 13.6,
+     "points": 14.3,
      "pos": "RB",
      "ppg": 10.2,
-     "rate": 13.6,
+     "rate": 14.3,
      "rateFrom": "projection",
      "slot": "START",
      "team": "LAC",
@@ -2622,22 +2624,6 @@
      "yearsExp": 4
     },
     {
-     "age": 28,
-     "eligible": true,
-     "flags": [],
-     "games": 14,
-     "id": "7526",
-     "name": "Jaylen Waddle",
-     "points": 9.9,
-     "pos": "WR",
-     "ppg": 9.4,
-     "rate": 9.9,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "DEN",
-     "yearsExp": 5
-    },
-    {
      "age": 29,
      "eligible": true,
      "flags": [],
@@ -2652,6 +2638,22 @@
      "slot": "START",
      "team": "PIT",
      "yearsExp": 7
+    },
+    {
+     "age": 28,
+     "eligible": true,
+     "flags": [],
+     "games": 14,
+     "id": "7526",
+     "name": "Jaylen Waddle",
+     "points": 9.8,
+     "pos": "WR",
+     "ppg": 9.4,
+     "rate": 9.8,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "DEN",
+     "yearsExp": 5
     },
     {
      "age": 26,
@@ -2708,7 +2710,7 @@
      "games": 14,
      "id": "BAL",
      "name": "Baltimore Ravens",
-     "points": 8.5,
+     "points": 8.6,
      "pos": "DEF",
      "ppg": 5.9,
      "rate": 5.9,
@@ -2757,25 +2759,23 @@
    "isMine": false,
    "name": "Gay tier ball knowledge",
    "needs": [
-    "WR",
-    "TE"
+    "TE",
+    "WR"
    ],
    "players": [
     {
      "age": 27,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 13,
      "id": "7523",
      "name": "Trevor Lawrence",
-     "points": 20.5,
+     "points": 20.7,
      "pos": "QB",
      "ppg": 17.8,
-     "rate": 20.5,
+     "rate": 20.7,
      "rateFrom": "projection",
-     "slot": "BN",
+     "slot": "START",
      "team": "JAX",
      "yearsExp": 5
     },
@@ -2786,10 +2786,10 @@
      "games": 6,
      "id": "13269",
      "name": "Fernando Mendoza",
-     "points": 20.4,
+     "points": 20.5,
      "pos": "QB",
      "ppg": 15.2,
-     "rate": 20.4,
+     "rate": 20.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "LV",
@@ -2854,10 +2854,10 @@
      "games": 14,
      "id": "9224",
      "name": "Chase Brown",
-     "points": 14.0,
+     "points": 14.5,
      "pos": "RB",
      "ppg": 13.2,
-     "rate": 14.0,
+     "rate": 14.5,
      "rateFrom": "projection",
      "slot": "START",
      "team": "CIN",
@@ -2870,32 +2870,14 @@
      "games": 12,
      "id": "7569",
      "name": "Nico Collins",
-     "points": 13.3,
+     "points": 12.6,
      "pos": "WR",
      "ppg": 14.6,
-     "rate": 13.3,
+     "rate": 12.6,
      "rateFrom": "projection",
      "slot": "START",
      "team": "HOU",
      "yearsExp": 5
-    },
-    {
-     "age": 29,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 12,
-     "id": "4866",
-     "name": "Saquon Barkley",
-     "points": 10.4,
-     "pos": "RB",
-     "ppg": 9.2,
-     "rate": 10.4,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "PHI",
-     "yearsExp": 8
     },
     {
      "age": 25,
@@ -2930,6 +2912,22 @@
      "yearsExp": null
     },
     {
+     "age": 25,
+     "eligible": true,
+     "flags": [],
+     "games": 13,
+     "id": "9754",
+     "name": "Quentin Johnston",
+     "points": 8.6,
+     "pos": "WR",
+     "ppg": 7.2,
+     "rate": 8.6,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "LAC",
+     "yearsExp": 3
+    },
+    {
      "age": 23,
      "eligible": true,
      "flags": [],
@@ -2946,32 +2944,18 @@
      "yearsExp": 0
     },
     {
-     "age": 25,
-     "eligible": true,
-     "flags": [],
-     "games": 13,
-     "id": "9754",
-     "name": "Quentin Johnston",
-     "points": 8.3,
-     "pos": "WR",
-     "ppg": 7.2,
-     "rate": 8.3,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "LAC",
-     "yearsExp": 3
-    },
-    {
      "age": 26,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "7553",
      "name": "Kyle Pitts Sr.",
-     "points": 8.2,
+     "points": 8.1,
      "pos": "TE",
      "ppg": 8.8,
-     "rate": 8.2,
+     "rate": 8.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "ATL",
@@ -3010,10 +2994,26 @@
      "yearsExp": 0
     },
     {
+     "age": 27,
+     "eligible": true,
+     "flags": [],
+     "games": 7,
+     "id": "8154",
+     "name": "Brian Robinson Jr.",
+     "points": 5.5,
+     "pos": "RB",
+     "ppg": 8.6,
+     "rate": 5.5,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "ATL",
+     "yearsExp": 4
+    },
+    {
      "age": 21,
-     "eligible": false,
+     "eligible": true,
      "flags": [
-      "IR"
+      "QUESTIONABLE"
      ],
      "games": 6,
      "id": "13287",
@@ -3078,19 +3078,37 @@
      "games": 14,
      "id": "9509",
      "name": "Bijan Robinson",
-     "points": 17.3,
+     "points": 17.4,
      "pos": "RB",
      "ppg": 18.9,
-     "rate": 17.3,
+     "rate": 17.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "ATL",
      "yearsExp": 3
     },
     {
-     "age": 28,
+     "age": 27,
      "eligible": true,
      "flags": [],
+     "games": 12,
+     "id": "6801",
+     "name": "Tee Higgins",
+     "points": 15.6,
+     "pos": "WR",
+     "ppg": 17.7,
+     "rate": 15.6,
+     "rateFrom": "projection",
+     "slot": "START",
+     "team": "CIN",
+     "yearsExp": 6
+    },
+    {
+     "age": 28,
+     "eligible": true,
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 14,
      "id": "7611",
      "name": "Rhamondre Stevenson",
@@ -3102,22 +3120,6 @@
      "slot": "START",
      "team": "NE",
      "yearsExp": 5
-    },
-    {
-     "age": 27,
-     "eligible": true,
-     "flags": [],
-     "games": 12,
-     "id": "6801",
-     "name": "Tee Higgins",
-     "points": 15.3,
-     "pos": "WR",
-     "ppg": 17.7,
-     "rate": 15.3,
-     "rateFrom": "projection",
-     "slot": "START",
-     "team": "CIN",
-     "yearsExp": 6
     },
     {
      "age": 27,
@@ -3176,7 +3178,7 @@
      "games": 14,
      "id": "3451",
      "name": "Ka'imi Fairbairn",
-     "points": 9.2,
+     "points": 8.7,
      "pos": "K",
      "ppg": 10.4,
      "rate": 10.4,
@@ -3194,10 +3196,10 @@
      "games": 10,
      "id": "5872",
      "name": "Deebo Samuel Sr.",
-     "points": 10.1,
+     "points": 10.2,
      "pos": "WR",
      "ppg": 13.5,
-     "rate": 10.1,
+     "rate": 10.2,
      "rateFrom": "projection",
      "slot": "START",
      "team": "SF",
@@ -3206,7 +3208,9 @@
     {
      "age": 28,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 14,
      "id": "7600",
      "name": "Pat Freiermuth",
@@ -3218,6 +3222,22 @@
      "slot": "BN",
      "team": "PIT",
      "yearsExp": 5
+    },
+    {
+     "age": 28,
+     "eligible": true,
+     "flags": [],
+     "games": 11,
+     "id": "6806",
+     "name": "J.K. Dobbins",
+     "points": 6.4,
+     "pos": "RB",
+     "ppg": 7.3,
+     "rate": 6.4,
+     "rateFrom": "projection",
+     "slot": "BN",
+     "team": "JAX",
+     "yearsExp": 6
     },
     {
      "age": null,
@@ -3234,40 +3254,6 @@
      "slot": "START",
      "team": "NYG",
      "yearsExp": null
-    },
-    {
-     "age": 28,
-     "eligible": true,
-     "flags": [],
-     "games": 11,
-     "id": "6806",
-     "name": "J.K. Dobbins",
-     "points": 6.3,
-     "pos": "RB",
-     "ppg": 7.3,
-     "rate": 6.3,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "JAX",
-     "yearsExp": 6
-    },
-    {
-     "age": 27,
-     "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 7,
-     "id": "8110",
-     "name": "Jake Ferguson",
-     "points": 6.3,
-     "pos": "TE",
-     "ppg": 7.8,
-     "rate": 6.3,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "DAL",
-     "yearsExp": 4
     },
     {
      "age": 25,
@@ -3288,7 +3274,7 @@
      "yearsExp": 1
     },
     {
-     "age": 33,
+     "age": 34,
      "eligible": false,
      "flags": [
       "IR"
@@ -3296,7 +3282,7 @@
      "games": 6,
      "id": "2133",
      "name": "Davante Adams",
-     "points": 13.0,
+     "points": null,
      "pos": "WR",
      "ppg": 17.0,
      "rate": 0.0,
@@ -3304,6 +3290,24 @@
      "slot": "IR",
      "team": "LAR",
      "yearsExp": 12
+    },
+    {
+     "age": 27,
+     "eligible": false,
+     "flags": [
+      "IR"
+     ],
+     "games": 7,
+     "id": "8110",
+     "name": "Jake Ferguson",
+     "points": null,
+     "pos": "TE",
+     "ppg": 7.8,
+     "rate": 0.0,
+     "rateFrom": null,
+     "slot": "BN",
+     "team": "DAL",
+     "yearsExp": 4
     }
    ]
   }
@@ -3324,35 +3328,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-23T13:15:59Z",
+   "lastUpdated": "2026-12-25T00:02:55Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-23T13:15:59Z",
+   "lastUpdated": "2026-12-25T00:02:56Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-23T13:15:57Z",
+   "lastUpdated": "2026-12-25T00:02:53Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-23T13:15:57Z",
+   "lastUpdated": "2026-12-25T00:02:53Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-23T13:15:57Z",
+   "lastUpdated": "2026-12-25T00:02:53Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
