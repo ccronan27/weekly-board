@@ -21,23 +21,8 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-27T19:37:29Z",
+ "generatedAt": "2026-12-27T21:06:41Z",
  "ideas": [
-  {
-   "get": [
-    "5967"
-   ],
-   "give": [
-    "3163"
-   ],
-   "myGain": 6.2,
-   "playoffGain": 6.2,
-   "stretchGain": 0,
-   "team": "Adam4Arbutus",
-   "theirGain": 7.3,
-   "thisWeek": -10.1,
-   "youthFlag": false
-  },
   {
    "get": [
     "12527"
@@ -49,8 +34,23 @@
    "playoffGain": 6.0,
    "stretchGain": 0,
    "team": "Adam4Arbutus",
-   "theirGain": 7.5,
+   "theirGain": 5.4,
    "thisWeek": 6.0,
+   "youthFlag": false
+  },
+  {
+   "get": [
+    "5967"
+   ],
+   "give": [
+    "3163"
+   ],
+   "myGain": 4.1,
+   "playoffGain": 4.1,
+   "stretchGain": 0,
+   "team": "Adam4Arbutus",
+   "theirGain": 7.3,
+   "thisWeek": -10.1,
    "youthFlag": false
   },
   {
@@ -504,7 +504,9 @@
     {
      "age": 26,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "8146",
      "name": "Garrett Wilson",
@@ -590,7 +592,7 @@
      "games": 14,
      "id": "6083",
      "name": "Matt Gay",
-     "points": 10.2,
+     "points": 10.3,
      "pos": "K",
      "ppg": 10.1,
      "rate": 10.1,
@@ -979,10 +981,10 @@
      "games": 14,
      "id": "12522",
      "name": "Cam Ward",
-     "points": 19.9,
+     "points": 20.1,
      "pos": "QB",
      "ppg": 17.1,
-     "rate": 19.9,
+     "rate": 20.1,
      "rateFrom": "projection",
      "slot": "START",
      "team": "TEN",
@@ -1511,24 +1513,6 @@
      "yearsExp": 4
     },
     {
-     "age": 36,
-     "eligible": false,
-     "flags": [
-      "QUESTIONABLE"
-     ],
-     "games": 14,
-     "id": "1373",
-     "name": "Geno Smith",
-     "points": 16.3,
-     "pos": "QB",
-     "ppg": 14.2,
-     "rate": 16.3,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "NYJ",
-     "yearsExp": 13
-    },
-    {
      "age": 25,
      "eligible": true,
      "flags": [],
@@ -1559,6 +1543,24 @@
      "slot": "START",
      "team": "NYG",
      "yearsExp": 4
+    },
+    {
+     "age": 36,
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
+     "games": 14,
+     "id": "1373",
+     "name": "Geno Smith",
+     "points": 16.3,
+     "pos": "QB",
+     "ppg": 14.2,
+     "rate": 14.2,
+     "rateFrom": "season",
+     "slot": "BN",
+     "team": "NYJ",
+     "yearsExp": 13
     },
     {
      "age": 25,
@@ -1674,7 +1676,7 @@
     },
     {
      "age": 25,
-     "eligible": true,
+     "eligible": false,
      "flags": [],
      "games": 13,
      "id": "10213",
@@ -2036,10 +2038,10 @@
      "games": 14,
      "id": "12499",
      "name": "Elic Ayomanor",
-     "points": 12.4,
+     "points": 12.5,
      "pos": "WR",
      "ppg": 7.6,
-     "rate": 12.4,
+     "rate": 12.5,
      "rateFrom": "projection",
      "slot": "START",
      "team": "TEN",
@@ -2358,7 +2360,9 @@
     {
      "age": 23,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 13,
      "id": "13346",
      "name": "Denzel Boston",
@@ -2788,10 +2792,10 @@
      "games": 6,
      "id": "13269",
      "name": "Fernando Mendoza",
-     "points": 20.4,
+     "points": 20.5,
      "pos": "QB",
      "ppg": 15.2,
-     "rate": 20.4,
+     "rate": 20.5,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "LV",
@@ -3076,10 +3080,10 @@
      "games": 10,
      "id": "11604",
      "name": "Brock Bowers",
-     "points": 17.8,
+     "points": 17.9,
      "pos": "TE",
      "ppg": 17.8,
-     "rate": 17.8,
+     "rate": 17.9,
      "rateFrom": "projection",
      "slot": "START",
      "team": "LV",
@@ -3320,35 +3324,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-27T19:37:28Z",
+   "lastUpdated": "2026-12-27T21:06:39Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-27T19:37:28Z",
+   "lastUpdated": "2026-12-27T21:06:40Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-27T19:37:26Z",
+   "lastUpdated": "2026-12-27T21:06:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-27T19:37:26Z",
+   "lastUpdated": "2026-12-27T21:06:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-27T19:37:26Z",
+   "lastUpdated": "2026-12-27T21:06:37Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
