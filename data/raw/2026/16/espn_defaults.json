@@ -268,6 +268,60 @@
   },
   {
    "actuals": {
+    "1": 15.4,
+    "10": 20.2,
+    "11": 30.2,
+    "12": 20.4,
+    "13": 20.9,
+    "15": 4.1,
+    "2": 35.3,
+    "3": 20.2,
+    "4": 41.3,
+    "5": 2.9,
+    "6": 16.0,
+    "7": 24.4,
+    "8": 12.8,
+    "9": 33.5
+   },
+   "espnId": 4241389,
+   "injuryStatus": "QUESTIONABLE",
+   "name": "CeeDee Lamb",
+   "pos": "WR",
+   "proTeamId": 6,
+   "projection": {
+    "appliedTotal": 19.61085541,
+    "stats": {
+     "210": 1.0,
+     "213": 4.238047319,
+     "42": 89.27005415,
+     "43": 0.618555466,
+     "44": 0.04815806,
+     "45": 0.011932771,
+     "46": 0.007798066,
+     "47": 17.0,
+     "48": 8.0,
+     "49": 4.0,
+     "50": 3.0,
+     "51": 1.0,
+     "53": 6.980220296,
+     "56": 0.366359736,
+     "57": 0.0113,
+     "58": 10.92133542,
+     "60": 12.7890024,
+     "61": 89.27005415,
+     "62": 0.04815806,
+     "63": 0.000419,
+     "67": 0.095118941,
+     "68": 0.095118941,
+     "71": 0.053266607,
+     "72": 0.053266607,
+     "73": 0.053266607
+    }
+   },
+   "team": "DAL"
+  },
+  {
+   "actuals": {
     "1": 35.66,
     "10": 22.34,
     "11": 12.16,
@@ -343,60 +397,6 @@
     }
    },
    "team": "BUF"
-  },
-  {
-   "actuals": {
-    "1": 15.4,
-    "10": 20.2,
-    "11": 30.2,
-    "12": 20.4,
-    "13": 20.9,
-    "15": 4.1,
-    "2": 35.3,
-    "3": 20.2,
-    "4": 41.3,
-    "5": 2.9,
-    "6": 16.0,
-    "7": 24.4,
-    "8": 12.8,
-    "9": 33.5
-   },
-   "espnId": 4241389,
-   "injuryStatus": "ACTIVE",
-   "name": "CeeDee Lamb",
-   "pos": "WR",
-   "proTeamId": 6,
-   "projection": {
-    "appliedTotal": 19.61085541,
-    "stats": {
-     "210": 1.0,
-     "213": 4.238047319,
-     "42": 89.27005415,
-     "43": 0.618555466,
-     "44": 0.04815806,
-     "45": 0.011932771,
-     "46": 0.007798066,
-     "47": 17.0,
-     "48": 8.0,
-     "49": 4.0,
-     "50": 3.0,
-     "51": 1.0,
-     "53": 6.980220296,
-     "56": 0.366359736,
-     "57": 0.0113,
-     "58": 10.92133542,
-     "60": 12.7890024,
-     "61": 89.27005415,
-     "62": 0.04815806,
-     "63": 0.000419,
-     "67": 0.095118941,
-     "68": 0.095118941,
-     "71": 0.053266607,
-     "72": 0.053266607,
-     "73": 0.053266607
-    }
-   },
-   "team": "DAL"
   },
   {
    "actuals": {
@@ -485,7 +485,7 @@
     "9": 16.6
    },
    "espnId": 4374302,
-   "injuryStatus": "QUESTIONABLE",
+   "injuryStatus": "ACTIVE",
    "name": "Amon-Ra St. Brown",
    "pos": "WR",
    "proTeamId": 8,
@@ -2214,7 +2214,7 @@
     "9": 10.5
    },
    "espnId": 4362238,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Chase Brown",
    "pos": "RB",
    "proTeamId": 4,
@@ -2649,73 +2649,6 @@
   },
   {
    "actuals": {
-    "1": 0.0,
-    "11": 34.9,
-    "12": 15.2,
-    "13": 16.3,
-    "14": 10.9,
-    "15": 18.2,
-    "2": 14.8,
-    "7": 8.9,
-    "8": 20.4,
-    "9": 18.8
-   },
-   "espnId": 4702555,
-   "injuryStatus": "ACTIVE",
-   "name": "Jonah Coleman",
-   "pos": "RB",
-   "proTeamId": 7,
-   "projection": {
-    "appliedTotal": 14.77670341,
-    "stats": {
-     "210": 1.0,
-     "212": 3.917541834,
-     "213": 0.719817724,
-     "23": 15.39226854,
-     "24": 67.84647117,
-     "25": 0.764146838,
-     "26": 0.05034519,
-     "27": 13.0,
-     "28": 6.0,
-     "29": 3.0,
-     "30": 2.0,
-     "31": 1.0,
-     "33": 3.0,
-     "34": 1.0,
-     "35": 0.032246652,
-     "36": 0.022572656,
-     "37": 0.201,
-     "38": 0.00687,
-     "39": 4.40782793,
-     "40": 67.84647117,
-     "42": 12.8624668,
-     "43": 0.043347797,
-     "44": 0.003502122,
-     "45": 0.0025157,
-     "46": 0.00164401,
-     "47": 2.0,
-     "48": 1.0,
-     "53": 1.820823676,
-     "56": 0.00480679,
-     "57": 0.000149,
-     "58": 2.292914708,
-     "60": 7.064092457,
-     "61": 12.8624668,
-     "62": 0.053847312,
-     "63": 0.000326,
-     "66": 0.066159764,
-     "67": 0.007826349,
-     "68": 0.073986113,
-     "70": 0.030433492,
-     "71": 0.004382755,
-     "72": 0.034816247,
-     "73": 0.034816247
-    }
-   },
-   "team": "DEN"
-  },
-  {
-   "actuals": {
     "1": 8.5,
     "10": 9.0,
     "11": 19.3,
@@ -2780,6 +2713,73 @@
     }
    },
    "team": "DET"
+  },
+  {
+   "actuals": {
+    "1": 0.0,
+    "11": 34.9,
+    "12": 15.2,
+    "13": 16.3,
+    "14": 10.9,
+    "15": 18.2,
+    "2": 14.8,
+    "7": 8.9,
+    "8": 20.4,
+    "9": 18.8
+   },
+   "espnId": 4702555,
+   "injuryStatus": "ACTIVE",
+   "name": "Jonah Coleman",
+   "pos": "RB",
+   "proTeamId": 7,
+   "projection": {
+    "appliedTotal": 14.77670341,
+    "stats": {
+     "210": 1.0,
+     "212": 3.917541834,
+     "213": 0.719817724,
+     "23": 15.39226854,
+     "24": 67.84647117,
+     "25": 0.764146838,
+     "26": 0.05034519,
+     "27": 13.0,
+     "28": 6.0,
+     "29": 3.0,
+     "30": 2.0,
+     "31": 1.0,
+     "33": 3.0,
+     "34": 1.0,
+     "35": 0.032246652,
+     "36": 0.022572656,
+     "37": 0.201,
+     "38": 0.00687,
+     "39": 4.40782793,
+     "40": 67.84647117,
+     "42": 12.8624668,
+     "43": 0.043347797,
+     "44": 0.003502122,
+     "45": 0.0025157,
+     "46": 0.00164401,
+     "47": 2.0,
+     "48": 1.0,
+     "53": 1.820823676,
+     "56": 0.00480679,
+     "57": 0.000149,
+     "58": 2.292914708,
+     "60": 7.064092457,
+     "61": 12.8624668,
+     "62": 0.053847312,
+     "63": 0.000326,
+     "66": 0.066159764,
+     "67": 0.007826349,
+     "68": 0.073986113,
+     "70": 0.030433492,
+     "71": 0.004382755,
+     "72": 0.034816247,
+     "73": 0.034816247
+    }
+   },
+   "team": "DEN"
   },
   {
    "actuals": {
@@ -3546,30 +3546,6 @@
   },
   {
    "actuals": {
-    "1": 20.3,
-    "11": 19.0,
-    "12": 29.7,
-    "13": 20.8,
-    "14": 9.8,
-    "2": 13.0,
-    "3": 7.8,
-    "4": 6.1,
-    "5": 31.5,
-    "6": 6.9,
-    "7": 24.0,
-    "8": 21.0,
-    "9": 28.5
-   },
-   "espnId": 4596448,
-   "injuryStatus": "OUT",
-   "name": "Bucky Irving",
-   "pos": "RB",
-   "proTeamId": 27,
-   "projection": null,
-   "team": "TB"
-  },
-  {
-   "actuals": {
     "1": 13.6,
     "11": 11.5,
     "12": 18.3,
@@ -3619,6 +3595,30 @@
     }
    },
    "team": "MIN"
+  },
+  {
+   "actuals": {
+    "1": 20.3,
+    "11": 19.0,
+    "12": 29.7,
+    "13": 20.8,
+    "14": 9.8,
+    "2": 13.0,
+    "3": 7.8,
+    "4": 6.1,
+    "5": 31.5,
+    "6": 6.9,
+    "7": 24.0,
+    "8": 21.0,
+    "9": 28.5
+   },
+   "espnId": 4596448,
+   "injuryStatus": "OUT",
+   "name": "Bucky Irving",
+   "pos": "RB",
+   "proTeamId": 27,
+   "projection": null,
+   "team": "TB"
   },
   {
    "actuals": {
@@ -6117,22 +6117,6 @@
   },
   {
    "actuals": {
-    "1": 24.96,
-    "2": 14.8,
-    "3": 20.44,
-    "4": 18.88,
-    "8": 0.0
-   },
-   "espnId": 3916387,
-   "injuryStatus": "INJURY_RESERVE",
-   "name": "Lamar Jackson",
-   "pos": "QB",
-   "proTeamId": 33,
-   "projection": null,
-   "team": "BAL"
-  },
-  {
-   "actuals": {
     "1": 0.0,
     "10": 13.92,
     "11": 22.88,
@@ -6200,6 +6184,22 @@
     }
    },
    "team": "LV"
+  },
+  {
+   "actuals": {
+    "1": 24.96,
+    "2": 14.8,
+    "3": 20.44,
+    "4": 18.88,
+    "8": 0.0
+   },
+   "espnId": 3916387,
+   "injuryStatus": "INJURY_RESERVE",
+   "name": "Lamar Jackson",
+   "pos": "QB",
+   "proTeamId": 33,
+   "projection": null,
+   "team": "BAL"
   },
   {
    "actuals": {
@@ -8177,7 +8177,7 @@
     "9": 4.3
    },
    "espnId": 3116389,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "QUESTIONABLE",
    "name": "Samaje Perine",
    "pos": "RB",
    "proTeamId": 4,
@@ -8977,7 +8977,7 @@
     "9": 0.0
    },
    "espnId": 4432773,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "QUESTIONABLE",
    "name": "Brian Thomas Jr.",
    "pos": "WR",
    "proTeamId": 30,
@@ -9723,7 +9723,7 @@
     "9": 7.28
    },
    "espnId": 4433970,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "QUESTIONABLE",
    "name": "J.J. McCarthy",
    "pos": "QB",
    "proTeamId": 19,
@@ -9860,59 +9860,6 @@
   {
    "actuals": {
     "1": 0.0,
-    "10": 11.1,
-    "12": 10.9,
-    "13": 6.3,
-    "14": 9.7,
-    "15": 16.9,
-    "2": 2.2,
-    "3": 19.3,
-    "4": 1.7,
-    "5": 0.0,
-    "6": 3.5,
-    "7": 2.5,
-    "8": 0.0,
-    "9": 4.0
-   },
-   "espnId": 4710855,
-   "injuryStatus": "ACTIVE",
-   "name": "Konata Mumpfield",
-   "pos": "WR",
-   "proTeamId": 14,
-   "projection": {
-    "appliedTotal": 9.00538646,
-    "stats": {
-     "210": 1.0,
-     "213": 2.140761472,
-     "42": 48.12570995,
-     "43": 0.093364544,
-     "44": 0.00388378,
-     "45": 0.011333343,
-     "46": 0.00740634,
-     "47": 9.0,
-     "48": 4.0,
-     "49": 2.0,
-     "50": 1.0,
-     "53": 3.698872152,
-     "56": 0.086879504,
-     "57": 0.00269,
-     "58": 5.96272724,
-     "60": 13.01091467,
-     "61": 48.12570995,
-     "62": 0.00388378,
-     "63": 0.000298,
-     "67": 0.067678132,
-     "68": 0.067678132,
-     "71": 0.037899754,
-     "72": 0.037899754,
-     "73": 0.037899754
-    }
-   },
-   "team": "LAR"
-  },
-  {
-   "actuals": {
-    "1": 0.0,
     "10": 1.0,
     "11": 10.0,
     "12": 6.8,
@@ -9975,6 +9922,59 @@
     }
    },
    "team": "PIT"
+  },
+  {
+   "actuals": {
+    "1": 0.0,
+    "10": 11.1,
+    "12": 10.9,
+    "13": 6.3,
+    "14": 9.7,
+    "15": 16.9,
+    "2": 2.2,
+    "3": 19.3,
+    "4": 1.7,
+    "5": 0.0,
+    "6": 3.5,
+    "7": 2.5,
+    "8": 0.0,
+    "9": 4.0
+   },
+   "espnId": 4710855,
+   "injuryStatus": "ACTIVE",
+   "name": "Konata Mumpfield",
+   "pos": "WR",
+   "proTeamId": 14,
+   "projection": {
+    "appliedTotal": 9.00538646,
+    "stats": {
+     "210": 1.0,
+     "213": 2.140761472,
+     "42": 48.12570995,
+     "43": 0.093364544,
+     "44": 0.00388378,
+     "45": 0.011333343,
+     "46": 0.00740634,
+     "47": 9.0,
+     "48": 4.0,
+     "49": 2.0,
+     "50": 1.0,
+     "53": 3.698872152,
+     "56": 0.086879504,
+     "57": 0.00269,
+     "58": 5.96272724,
+     "60": 13.01091467,
+     "61": 48.12570995,
+     "62": 0.00388378,
+     "63": 0.000298,
+     "67": 0.067678132,
+     "68": 0.067678132,
+     "71": 0.037899754,
+     "72": 0.037899754,
+     "73": 0.037899754
+    }
+   },
+   "team": "LAR"
   },
   {
    "actuals": {
@@ -10372,7 +10372,7 @@
     "9": 1.6
    },
    "espnId": 4879194,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "QUESTIONABLE",
    "name": "Josh Cameron",
    "pos": "WR",
    "proTeamId": 30,
@@ -10429,60 +10429,6 @@
   },
   {
    "actuals": {
-    "14": 8.7
-   },
-   "espnId": 4361529,
-   "injuryStatus": "QUESTIONABLE",
-   "name": "Isiah Pacheco",
-   "pos": "RB",
-   "proTeamId": 8,
-   "projection": {
-    "appliedTotal": 1.97621916,
-    "stats": {
-     "101": 0.005314103,
-     "114": 48.51826032,
-     "116": 4.0,
-     "117": 1.0,
-     "210": 0.5,
-     "212": 0.648166501,
-     "213": 0.040548996,
-     "23": 2.233445949,
-     "24": 9.743460046,
-     "25": 0.082635263,
-     "26": 0.001373037,
-     "27": 1.0,
-     "35": 0.00418054,
-     "36": 0.002926378,
-     "37": 0.00409,
-     "38": 0.00014,
-     "39": 4.362523323,
-     "40": 19.48692009,
-     "42": 1.641822004,
-     "43": 0.011880244,
-     "44": 0.000303047,
-     "45": 0.002030524,
-     "46": 0.001326947,
-     "53": 0.254662484,
-     "56": 0.000904765,
-     "57": 2.8e-05,
-     "58": 0.320395046,
-     "60": 6.447050921,
-     "61": 3.283644009,
-     "62": 0.001676084,
-     "63": 9.29e-05,
-     "66": 0.018954528,
-     "67": 0.002161238,
-     "68": 0.021115765,
-     "70": 0.008719083,
-     "71": 0.001210293,
-     "72": 0.009929376,
-     "73": 0.009929376
-    }
-   },
-   "team": "DET"
-  },
-  {
-   "actuals": {
     "1": 4.2,
     "10": 19.1,
     "11": 2.1,
@@ -10533,6 +10479,60 @@
     }
    },
    "team": "DAL"
+  },
+  {
+   "actuals": {
+    "14": 8.7
+   },
+   "espnId": 4361529,
+   "injuryStatus": "OUT",
+   "name": "Isiah Pacheco",
+   "pos": "RB",
+   "proTeamId": 8,
+   "projection": {
+    "appliedTotal": 1.97621916,
+    "stats": {
+     "101": 0.005314103,
+     "114": 48.51826032,
+     "116": 4.0,
+     "117": 1.0,
+     "210": 0.5,
+     "212": 0.648166501,
+     "213": 0.040548996,
+     "23": 2.233445949,
+     "24": 9.743460046,
+     "25": 0.082635263,
+     "26": 0.001373037,
+     "27": 1.0,
+     "35": 0.00418054,
+     "36": 0.002926378,
+     "37": 0.00409,
+     "38": 0.00014,
+     "39": 4.362523323,
+     "40": 19.48692009,
+     "42": 1.641822004,
+     "43": 0.011880244,
+     "44": 0.000303047,
+     "45": 0.002030524,
+     "46": 0.001326947,
+     "53": 0.254662484,
+     "56": 0.000904765,
+     "57": 2.8e-05,
+     "58": 0.320395046,
+     "60": 6.447050921,
+     "61": 3.283644009,
+     "62": 0.001676084,
+     "63": 9.29e-05,
+     "66": 0.018954528,
+     "67": 0.002161238,
+     "68": 0.021115765,
+     "70": 0.008719083,
+     "71": 0.001210293,
+     "72": 0.009929376,
+     "73": 0.009929376
+    }
+   },
+   "team": "DET"
   },
   {
    "actuals": {
@@ -11810,7 +11810,7 @@
     "9": 5.3
    },
    "espnId": 4242557,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "QUESTIONABLE",
    "name": "Colby Parkinson",
    "pos": "TE",
    "proTeamId": 14,
@@ -12240,7 +12240,7 @@
     "9": 1.9
    },
    "espnId": 5123663,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Isaac TeSlaa",
    "pos": "WR",
    "proTeamId": 8,
@@ -12364,7 +12364,7 @@
     "9": 3.82
    },
    "espnId": 4242512,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Malik Willis",
    "pos": "QB",
    "proTeamId": 15,
@@ -13781,7 +13781,7 @@
     "9": 12.8
    },
    "espnId": 4819231,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Kaleb Johnson",
    "pos": "RB",
    "proTeamId": 9,
@@ -14095,49 +14095,6 @@
   },
   {
    "actuals": {
-    "1": 3.2,
-    "12": 7.1,
-    "13": 7.5,
-    "14": 0.0,
-    "15": 2.2,
-    "2": 1.7
-   },
-   "espnId": 4368003,
-   "injuryStatus": "ACTIVE",
-   "name": "Andrei Iosivas",
-   "pos": "WR",
-   "proTeamId": 4,
-   "projection": {
-    "appliedTotal": 3.9293573,
-    "stats": {
-     "210": 1.0,
-     "213": 0.801425043,
-     "42": 17.14976848,
-     "43": 0.117885258,
-     "44": 0.00253061,
-     "45": 0.005413456,
-     "46": 0.003537694,
-     "47": 3.0,
-     "48": 1.0,
-     "53": 1.526442501,
-     "56": 0.007038818,
-     "57": 0.000218,
-     "58": 2.526309816,
-     "60": 11.2351225,
-     "61": 17.14976848,
-     "62": 0.00253061,
-     "63": 9.83e-05,
-     "67": 0.022343411,
-     "68": 0.022343411,
-     "71": 0.01251231,
-     "72": 0.01251231,
-     "73": 0.01251231
-    }
-   },
-   "team": "CIN"
-  },
-  {
-   "actuals": {
     "10": 0.1,
     "11": 6.5,
     "12": 6.2,
@@ -14183,6 +14140,49 @@
     }
    },
    "team": "NYG"
+  },
+  {
+   "actuals": {
+    "1": 3.2,
+    "12": 7.1,
+    "13": 7.5,
+    "14": 0.0,
+    "15": 2.2,
+    "2": 1.7
+   },
+   "espnId": 4368003,
+   "injuryStatus": "ACTIVE",
+   "name": "Andrei Iosivas",
+   "pos": "WR",
+   "proTeamId": 4,
+   "projection": {
+    "appliedTotal": 3.9293573,
+    "stats": {
+     "210": 1.0,
+     "213": 0.801425043,
+     "42": 17.14976848,
+     "43": 0.117885258,
+     "44": 0.00253061,
+     "45": 0.005413456,
+     "46": 0.003537694,
+     "47": 3.0,
+     "48": 1.0,
+     "53": 1.526442501,
+     "56": 0.007038818,
+     "57": 0.000218,
+     "58": 2.526309816,
+     "60": 11.2351225,
+     "61": 17.14976848,
+     "62": 0.00253061,
+     "63": 9.83e-05,
+     "67": 0.022343411,
+     "68": 0.022343411,
+     "71": 0.01251231,
+     "72": 0.01251231,
+     "73": 0.01251231
+    }
+   },
+   "team": "CIN"
   },
   {
    "actuals": {},
@@ -16212,7 +16212,7 @@
     "9": -2.76
    },
    "espnId": 2573079,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Carson Wentz",
    "pos": "QB",
    "proTeamId": 16,
@@ -16255,30 +16255,6 @@
     }
    },
    "team": "LV"
-  },
-  {
-   "actuals": {
-    "1": 0.0,
-    "10": 0.9,
-    "11": 0.0,
-    "12": 0.0,
-    "13": 0.0,
-    "14": 1.5,
-    "15": 0.3,
-    "2": 0.0,
-    "3": 0.0,
-    "4": 0.0,
-    "5": 0.0,
-    "7": 0.0,
-    "8": 0.0
-   },
-   "espnId": 4383429,
-   "injuryStatus": "ACTIVE",
-   "name": "Jacob Saylors",
-   "pos": "RB",
-   "proTeamId": 8,
-   "projection": null,
-   "team": "DET"
   },
   {
    "actuals": {
@@ -16346,6 +16322,30 @@
     }
    },
    "team": "ATL"
+  },
+  {
+   "actuals": {
+    "1": 0.0,
+    "10": 0.9,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 1.5,
+    "15": 0.3,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "7": 0.0,
+    "8": 0.0
+   },
+   "espnId": 4383429,
+   "injuryStatus": "ACTIVE",
+   "name": "Jacob Saylors",
+   "pos": "RB",
+   "proTeamId": 8,
+   "projection": null,
+   "team": "DET"
   },
   {
    "actuals": {
@@ -16547,58 +16547,6 @@
   },
   {
    "actuals": {
-    "10": 0.0,
-    "12": 0.0,
-    "13": 0.0,
-    "14": 0.0,
-    "15": 1.9,
-    "2": 0.0,
-    "3": 7.8,
-    "4": 7.6,
-    "5": 0.0,
-    "6": 2.3,
-    "7": 0.0,
-    "8": 7.6,
-    "9": 4.2
-   },
-   "espnId": 4597703,
-   "injuryStatus": "ACTIVE",
-   "name": "Tory Horton",
-   "pos": "WR",
-   "proTeamId": 26,
-   "projection": {
-    "appliedTotal": 0.84864054,
-    "stats": {
-     "101": 0.004819126,
-     "114": 43.0397793,
-     "116": 4.0,
-     "117": 1.0,
-     "210": 1.0,
-     "213": 0.119634428,
-     "42": 4.001438071,
-     "43": 0.020482183,
-     "44": 0.000990995,
-     "45": 0.009125689,
-     "46": 0.005963638,
-     "53": 0.300724311,
-     "56": 0.001911623,
-     "57": 5.91e-05,
-     "58": 0.522330492,
-     "60": 13.30600127,
-     "61": 4.001438071,
-     "62": 0.000990995,
-     "63": 2.42e-05,
-     "67": 0.005502342,
-     "68": 0.005502342,
-     "71": 0.003081312,
-     "72": 0.003081312,
-     "73": 0.003081312
-    }
-   },
-   "team": "SEA"
-  },
-  {
-   "actuals": {
     "1": 11.5,
     "2": 0.0,
     "3": 0.0,
@@ -16648,6 +16596,58 @@
     }
    },
    "team": "TEN"
+  },
+  {
+   "actuals": {
+    "10": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 1.9,
+    "2": 0.0,
+    "3": 7.8,
+    "4": 7.6,
+    "5": 0.0,
+    "6": 2.3,
+    "7": 0.0,
+    "8": 7.6,
+    "9": 4.2
+   },
+   "espnId": 4597703,
+   "injuryStatus": "ACTIVE",
+   "name": "Tory Horton",
+   "pos": "WR",
+   "proTeamId": 26,
+   "projection": {
+    "appliedTotal": 0.84864054,
+    "stats": {
+     "101": 0.004819126,
+     "114": 43.0397793,
+     "116": 4.0,
+     "117": 1.0,
+     "210": 1.0,
+     "213": 0.119634428,
+     "42": 4.001438071,
+     "43": 0.020482183,
+     "44": 0.000990995,
+     "45": 0.009125689,
+     "46": 0.005963638,
+     "53": 0.300724311,
+     "56": 0.001911623,
+     "57": 5.91e-05,
+     "58": 0.522330492,
+     "60": 13.30600127,
+     "61": 4.001438071,
+     "62": 0.000990995,
+     "63": 2.42e-05,
+     "67": 0.005502342,
+     "68": 0.005502342,
+     "71": 0.003081312,
+     "72": 0.003081312,
+     "73": 0.003081312
+    }
+   },
+   "team": "SEA"
   },
   {
    "actuals": {
@@ -16779,7 +16779,7 @@
     "9": 2.5
    },
    "espnId": 4243315,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Salvon Ahmed",
    "pos": "RB",
    "proTeamId": 3,
@@ -17446,7 +17446,7 @@
   {
    "actuals": {},
    "espnId": 4685522,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Ty Simpson",
    "pos": "QB",
    "proTeamId": 14,
@@ -17459,7 +17459,7 @@
     "2": 0.0
    },
    "espnId": 5081508,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Eli Heidenreich",
    "pos": "RB",
    "proTeamId": 23,
@@ -17473,7 +17473,7 @@
     "5": 0.72
    },
    "espnId": 15168,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Case Keenum",
    "pos": "QB",
    "proTeamId": 3,
@@ -17544,7 +17544,7 @@
     "6": 0.0
    },
    "espnId": 4683153,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Skyler Bell",
    "pos": "WR",
    "proTeamId": 2,
@@ -17604,7 +17604,7 @@
   {
    "actuals": {},
    "espnId": 4685526,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Adam Randall",
    "pos": "RB",
    "proTeamId": 33,
@@ -18551,7 +18551,7 @@
     "9": 0.0
    },
    "espnId": 4879276,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Bryce Lance",
    "pos": "WR",
    "proTeamId": 18,
@@ -19008,76 +19008,6 @@
   },
   {
    "actuals": {
-    "11": 10.7,
-    "12": -1.16,
-    "13": 0.24
-   },
-   "espnId": 11394,
-   "injuryStatus": "ACTIVE",
-   "name": "Josh Johnson",
-   "pos": "QB",
-   "proTeamId": 22,
-   "projection": null,
-   "team": "ARI"
-  },
-  {
-   "actuals": {
-    "1": 0.0,
-    "10": 0.0,
-    "2": 0.0,
-    "3": 0.0,
-    "4": 0.0,
-    "5": 0.0,
-    "6": 0.0,
-    "7": 0.0,
-    "8": 0.0
-   },
-   "espnId": 5081338,
-   "injuryStatus": "OUT",
-   "name": "Kaden Wetjen",
-   "pos": "WR",
-   "proTeamId": 23,
-   "projection": null,
-   "team": "PIT"
-  },
-  {
-   "actuals": {
-    "1": 0.0,
-    "10": 0.0,
-    "11": 0.0,
-    "12": 1.2,
-    "14": 0.0,
-    "15": 0.0,
-    "2": 0.0,
-    "3": 0.0,
-    "4": 0.0,
-    "6": -2.0,
-    "7": 0.0,
-    "8": 0.0,
-    "9": 0.0
-   },
-   "espnId": 4372716,
-   "injuryStatus": "ACTIVE",
-   "name": "Nikko Remigio",
-   "pos": "WR",
-   "proTeamId": 34,
-   "projection": {
-    "appliedTotal": 0.13177287,
-    "stats": {
-     "101": 0.003944364,
-     "102": 0.018017781,
-     "114": 45.20292703,
-     "115": 19.82638423,
-     "116": 4.0,
-     "117": 1.0,
-     "118": 1.0,
-     "210": 1.0
-    }
-   },
-   "team": "HOU"
-  },
-  {
-   "actuals": {
     "1": 1.5,
     "10": 3.1,
     "11": 6.2,
@@ -19125,6 +19055,76 @@
     }
    },
    "team": "DET"
+  },
+  {
+   "actuals": {
+    "11": 10.7,
+    "12": -1.16,
+    "13": 0.24
+   },
+   "espnId": 11394,
+   "injuryStatus": "ACTIVE",
+   "name": "Josh Johnson",
+   "pos": "QB",
+   "proTeamId": 22,
+   "projection": null,
+   "team": "ARI"
+  },
+  {
+   "actuals": {
+    "1": 0.0,
+    "10": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0
+   },
+   "espnId": 5081338,
+   "injuryStatus": "ACTIVE",
+   "name": "Kaden Wetjen",
+   "pos": "WR",
+   "proTeamId": 23,
+   "projection": null,
+   "team": "PIT"
+  },
+  {
+   "actuals": {
+    "1": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 1.2,
+    "14": 0.0,
+    "15": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "6": -2.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+   },
+   "espnId": 4372716,
+   "injuryStatus": "ACTIVE",
+   "name": "Nikko Remigio",
+   "pos": "WR",
+   "proTeamId": 34,
+   "projection": {
+    "appliedTotal": 0.13177287,
+    "stats": {
+     "101": 0.003944364,
+     "102": 0.018017781,
+     "114": 45.20292703,
+     "115": 19.82638423,
+     "116": 4.0,
+     "117": 1.0,
+     "118": 1.0,
+     "210": 1.0
+    }
+   },
+   "team": "HOU"
   },
   {
    "actuals": {
@@ -19349,7 +19349,7 @@
     "9": 0.0
    },
    "espnId": 4808839,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Isaiah Bond",
    "pos": "WR",
    "proTeamId": 5,
@@ -19550,6 +19550,31 @@
     }
    },
    "team": "LAR"
+  },
+  {
+   "actuals": {
+    "1": 0.0,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 2.0,
+    "15": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 2.1
+   },
+   "espnId": 4245144,
+   "injuryStatus": "ACTIVE",
+   "name": "Tay Martin",
+   "pos": "WR",
+   "proTeamId": 8,
+   "projection": null,
+   "team": "DET"
   },
   {
    "actuals": {
@@ -19834,7 +19859,7 @@
     "9": 0.0
    },
    "espnId": 5092508,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Colbie Young",
    "pos": "WR",
    "proTeamId": 4,
@@ -20036,7 +20061,7 @@
     "9": 0.0
    },
    "espnId": 3043275,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Austin Hooper",
    "pos": "TE",
    "proTeamId": 1,
@@ -20474,25 +20499,48 @@
    "actuals": {
     "1": 0.0,
     "10": 0.0,
-    "11": 0.0,
-    "12": 0.0,
-    "13": 0.0,
-    "14": 2.0,
-    "15": 0.0,
+    "11": 2.8,
+    "12": 1.9,
+    "13": 2.1,
+    "14": 0.0,
+    "15": 2.5,
     "2": 0.0,
-    "3": 0.0,
-    "4": 0.0,
     "5": 0.0,
-    "7": 0.0,
-    "8": 0.0,
-    "9": 2.1
+    "7": 1.4,
+    "8": 1.7,
+    "9": 0.0
    },
-   "espnId": 4245144,
+   "espnId": 3915486,
    "injuryStatus": "ACTIVE",
-   "name": "Tay Martin",
-   "pos": "WR",
+   "name": "Tyler Conklin",
+   "pos": "TE",
    "proTeamId": 8,
-   "projection": null,
+   "projection": {
+    "appliedTotal": 1.66262305,
+    "stats": {
+     "210": 1.0,
+     "213": 0.294319775,
+     "42": 6.632747661,
+     "43": 0.052593456,
+     "44": 0.001341579,
+     "45": 0.005815949,
+     "46": 0.003800723,
+     "47": 1.0,
+     "53": 0.691160787,
+     "56": 0.002782655,
+     "57": 8.61e-05,
+     "58": 0.961185138,
+     "60": 9.596533521,
+     "61": 6.632747661,
+     "62": 0.001341579,
+     "63": 4.05e-05,
+     "67": 0.009195892,
+     "68": 0.009195892,
+     "71": 0.0051497,
+     "72": 0.0051497,
+     "73": 0.0051497
+    }
+   },
    "team": "DET"
   },
   {
@@ -20837,6 +20885,51 @@
   },
   {
    "actuals": {
+    "10": 0.0,
+    "11": 1.4,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "7": 0.0,
+    "9": 0.0
+   },
+   "espnId": 4692590,
+   "injuryStatus": "ACTIVE",
+   "name": "Jalin Hyatt",
+   "pos": "WR",
+   "proTeamId": 19,
+   "projection": {
+    "appliedTotal": 3.78911415,
+    "stats": {
+     "210": 1.0,
+     "213": 0.799222018,
+     "42": 17.76244508,
+     "43": 0.08958503,
+     "44": 0.005909443,
+     "45": 0.006826774,
+     "46": 0.004461297,
+     "47": 3.0,
+     "48": 1.0,
+     "53": 1.493424735,
+     "56": 0.007457368,
+     "57": 0.000231,
+     "58": 2.481190959,
+     "60": 11.8937665,
+     "61": 17.76244508,
+     "62": 0.005909443,
+     "63": 0.00012,
+     "67": 0.027325139,
+     "68": 0.027325139,
+     "71": 0.015302078,
+     "72": 0.015302078,
+     "73": 0.015302078
+    }
+   },
+   "team": "NYG"
+  },
+  {
+   "actuals": {
     "1": 0.0,
     "10": 6.7,
     "12": -2.0,
@@ -21090,54 +21183,6 @@
   {
    "actuals": {
     "1": 0.0,
-    "10": 0.0,
-    "11": 2.8,
-    "12": 1.9,
-    "13": 2.1,
-    "14": 0.0,
-    "15": 2.5,
-    "2": 0.0,
-    "5": 0.0,
-    "7": 1.4,
-    "8": 1.7,
-    "9": 0.0
-   },
-   "espnId": 3915486,
-   "injuryStatus": "ACTIVE",
-   "name": "Tyler Conklin",
-   "pos": "TE",
-   "proTeamId": 8,
-   "projection": {
-    "appliedTotal": 1.66262305,
-    "stats": {
-     "210": 1.0,
-     "213": 0.294319775,
-     "42": 6.632747661,
-     "43": 0.052593456,
-     "44": 0.001341579,
-     "45": 0.005815949,
-     "46": 0.003800723,
-     "47": 1.0,
-     "53": 0.691160787,
-     "56": 0.002782655,
-     "57": 8.61e-05,
-     "58": 0.961185138,
-     "60": 9.596533521,
-     "61": 6.632747661,
-     "62": 0.001341579,
-     "63": 4.05e-05,
-     "67": 0.009195892,
-     "68": 0.009195892,
-     "71": 0.0051497,
-     "72": 0.0051497,
-     "73": 0.0051497
-    }
-   },
-   "team": "DET"
-  },
-  {
-   "actuals": {
-    "1": 0.0,
     "10": 1.5,
     "11": 0.0,
     "12": 2.7,
@@ -21286,7 +21331,7 @@
     "9": 2.0
    },
    "espnId": 4691889,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Greg Desrosiers Jr.",
    "pos": "RB",
    "proTeamId": 24,
@@ -21547,7 +21592,7 @@
   {
    "actuals": {},
    "espnId": 4432775,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Dont'e Thornton Jr.",
    "pos": "WR",
    "proTeamId": 13,
@@ -22075,7 +22120,7 @@
     "9": 0.0
    },
    "espnId": 4569609,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Evan Hull",
    "pos": "RB",
    "proTeamId": 22,
@@ -22144,51 +22189,6 @@
    "team": "TEN"
   },
   {
-   "actuals": {
-    "10": 0.0,
-    "11": 1.4,
-    "12": 0.0,
-    "13": 0.0,
-    "14": 0.0,
-    "15": 0.0,
-    "7": 0.0,
-    "9": 0.0
-   },
-   "espnId": 4692590,
-   "injuryStatus": "ACTIVE",
-   "name": "Jalin Hyatt",
-   "pos": "WR",
-   "proTeamId": 19,
-   "projection": {
-    "appliedTotal": 3.78911415,
-    "stats": {
-     "210": 1.0,
-     "213": 0.799222018,
-     "42": 17.76244508,
-     "43": 0.08958503,
-     "44": 0.005909443,
-     "45": 0.006826774,
-     "46": 0.004461297,
-     "47": 3.0,
-     "48": 1.0,
-     "53": 1.493424735,
-     "56": 0.007457368,
-     "57": 0.000231,
-     "58": 2.481190959,
-     "60": 11.8937665,
-     "61": 17.76244508,
-     "62": 0.005909443,
-     "63": 0.00012,
-     "67": 0.027325139,
-     "68": 0.027325139,
-     "71": 0.015302078,
-     "72": 0.015302078,
-     "73": 0.015302078
-    }
-   },
-   "team": "NYG"
-  },
-  {
    "actuals": {},
    "espnId": 4383351,
    "injuryStatus": "INJURY_RESERVE",
@@ -22242,7 +22242,7 @@
     "7": 0.0
    },
    "espnId": 3134353,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Tim Patrick",
    "pos": "WR",
    "proTeamId": 20,
@@ -22337,7 +22337,7 @@
   {
    "actuals": {},
    "espnId": 4431325,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Taylen Green",
    "pos": "QB",
    "proTeamId": 5,
@@ -22706,7 +22706,7 @@
     "9": 2.32
    },
    "espnId": 4573398,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Max Brosmer",
    "pos": "QB",
    "proTeamId": 16,
@@ -22777,6 +22777,21 @@
    "proTeamId": 33,
    "projection": null,
    "team": "BAL"
+  },
+  {
+   "actuals": {
+    "13": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 4.2
+   },
+   "espnId": 3051738,
+   "injuryStatus": "ACTIVE",
+   "name": "Marquez Valdes-Scantling",
+   "pos": "WR",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
   },
   {
    "actuals": {
@@ -23134,7 +23149,7 @@
     "2": -0.56
    },
    "espnId": 2972515,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Cooper Rush",
    "pos": "QB",
    "proTeamId": 23,
@@ -23338,22 +23353,12 @@
     "13": 0.0
    },
    "espnId": 4431342,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Brennan Presley",
    "pos": "WR",
    "proTeamId": 14,
    "projection": null,
    "team": "LAR"
-  },
-  {
-   "actuals": {},
-   "espnId": 15807,
-   "injuryStatus": "ACTIVE",
-   "name": "Cordarrelle Patterson",
-   "pos": "RB",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
   },
   {
    "actuals": {
@@ -23413,7 +23418,7 @@
   {
    "actuals": {},
    "espnId": 4429435,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Brady Cook",
    "pos": "QB",
    "proTeamId": 15,
@@ -23445,7 +23450,7 @@
     "2": -0.04
    },
    "espnId": 5344782,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Jack Strand",
    "pos": "QB",
    "proTeamId": 1,
@@ -23595,6 +23600,18 @@
    "proTeamId": 9,
    "projection": null,
    "team": "GB"
+  },
+  {
+   "actuals": {
+    "15": 0.0
+   },
+   "espnId": 4036335,
+   "injuryStatus": "ACTIVE",
+   "name": "Cedrick Wilson Jr.",
+   "pos": "WR",
+   "proTeamId": 8,
+   "projection": null,
+   "team": "DET"
   },
   {
    "actuals": {
@@ -23758,21 +23775,6 @@
   },
   {
    "actuals": {
-    "13": 0.0,
-    "3": 0.0,
-    "4": 0.0,
-    "5": 4.2
-   },
-   "espnId": 3051738,
-   "injuryStatus": "ACTIVE",
-   "name": "Marquez Valdes-Scantling",
-   "pos": "WR",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
-   "actuals": {
     "15": 0.0,
     "3": 0.0,
     "4": 0.0,
@@ -23868,7 +23870,7 @@
     "4": 0.0
    },
    "espnId": 3059989,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Nick Mullens",
    "pos": "QB",
    "proTeamId": 26,
@@ -23931,7 +23933,7 @@
     "5": 4.2
    },
    "espnId": 4360637,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Jeshaun Jones",
    "pos": "WR",
    "proTeamId": 16,
@@ -23951,7 +23953,7 @@
   {
    "actuals": {},
    "espnId": 4430431,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Kurtis Rourke",
    "pos": "QB",
    "proTeamId": 25,
@@ -24066,7 +24068,7 @@
     "7": 3.9
    },
    "espnId": 4590292,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Thomas Fidone II",
    "pos": "TE",
    "proTeamId": 19,
@@ -24124,7 +24126,7 @@
   {
    "actuals": {},
    "espnId": 4567747,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Garrett Nussmeier",
    "pos": "QB",
    "proTeamId": 12,
@@ -24136,7 +24138,7 @@
     "4": 11.04
    },
    "espnId": 4432722,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Athan Kaliakmanis",
    "pos": "QB",
    "proTeamId": 28,
@@ -24183,16 +24185,6 @@
    "injuryStatus": "ACTIVE",
    "name": "Clyde Edwards-Helaire",
    "pos": "RB",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
-   "actuals": {},
-   "espnId": 4367178,
-   "injuryStatus": "ACTIVE",
-   "name": "Dorian Thompson-Robinson",
-   "pos": "QB",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -24357,7 +24349,7 @@
   {
    "actuals": {},
    "espnId": 4428993,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Haynes King",
    "pos": "QB",
    "proTeamId": 29,
@@ -24415,6 +24407,21 @@
    "injuryStatus": "ACTIVE",
    "name": "Max Duggan",
    "pos": "QB",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
+  },
+  {
+   "actuals": {
+    "10": 0.0,
+    "12": 1.6,
+    "13": 0.0,
+    "9": 0.0
+   },
+   "espnId": 4431210,
+   "injuryStatus": "ACTIVE",
+   "name": "Beaux Collins",
+   "pos": "WR",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -24533,6 +24540,16 @@
   },
   {
    "actuals": {},
+   "espnId": 15807,
+   "injuryStatus": "ACTIVE",
+   "name": "Cordarrelle Patterson",
+   "pos": "RB",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
+  },
+  {
+   "actuals": {},
    "espnId": 4877824,
    "injuryStatus": "ACTIVE",
    "name": "Zach Horton",
@@ -24564,7 +24581,7 @@
   {
    "actuals": {},
    "espnId": 3120590,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Easton Stick",
    "pos": "QB",
    "proTeamId": 27,
@@ -24930,18 +24947,6 @@
   },
   {
    "actuals": {
-    "15": 0.0
-   },
-   "espnId": 4036335,
-   "injuryStatus": "ACTIVE",
-   "name": "Cedrick Wilson Jr.",
-   "pos": "WR",
-   "proTeamId": 8,
-   "projection": null,
-   "team": "DET"
-  },
-  {
-   "actuals": {
     "14": 4.3,
     "15": 0.0,
     "5": 1.8
@@ -24967,7 +24972,7 @@
   {
    "actuals": {},
    "espnId": 3886812,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Jake Browning",
    "pos": "QB",
    "proTeamId": 24,
@@ -25145,7 +25150,7 @@
     "9": 0.0
    },
    "espnId": 4241374,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Grant Calcaterra",
    "pos": "TE",
    "proTeamId": 21,
@@ -25188,7 +25193,7 @@
     "9": 0.0
    },
    "espnId": 4241410,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Jelani Woods",
    "pos": "TE",
    "proTeamId": 20,
@@ -25391,6 +25396,16 @@
     }
    },
    "team": "CLE"
+  },
+  {
+   "actuals": {},
+   "espnId": 4249616,
+   "injuryStatus": "ACTIVE",
+   "name": "Owen Wright",
+   "pos": "RB",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
   },
   {
    "actuals": {
@@ -25854,7 +25869,7 @@
   {
    "actuals": {},
    "espnId": 4039034,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Shane Buechele",
    "pos": "QB",
    "proTeamId": 11,
@@ -26054,7 +26069,7 @@
   {
    "actuals": {},
    "espnId": 4241820,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Sam Ehlinger",
    "pos": "QB",
    "proTeamId": 7,
@@ -26066,7 +26081,7 @@
     "10": 0.4
    },
    "espnId": 5151317,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Robert Henry Jr.",
    "pos": "RB",
    "proTeamId": 28,
@@ -26403,7 +26418,7 @@
     "9": 1.8
    },
    "espnId": 4248425,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Carlos Washington Jr.",
    "pos": "RB",
    "proTeamId": 15,
@@ -26423,7 +26438,7 @@
   {
    "actuals": {},
    "espnId": 5159802,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Dallen Bentley",
    "pos": "TE",
    "proTeamId": 7,
@@ -26498,6 +26513,16 @@
    "proTeamId": 12,
    "projection": null,
    "team": "KC"
+  },
+  {
+   "actuals": {},
+   "espnId": 4379405,
+   "injuryStatus": "ACTIVE",
+   "name": "Jaylen Johnson",
+   "pos": "WR",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
   },
   {
    "actuals": {
@@ -26613,6 +26638,16 @@
    "injuryStatus": "ACTIVE",
    "name": "CJ Dippre",
    "pos": "TE",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
+  },
+  {
+   "actuals": {},
+   "espnId": 4367178,
+   "injuryStatus": "ACTIVE",
+   "name": "Dorian Thompson-Robinson",
+   "pos": "QB",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -27185,21 +27220,6 @@
    "team": "WAS"
   },
   {
-   "actuals": {
-    "10": 0.0,
-    "12": 1.6,
-    "13": 0.0,
-    "9": 0.0
-   },
-   "espnId": 4431210,
-   "injuryStatus": "ACTIVE",
-   "name": "Beaux Collins",
-   "pos": "WR",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
    "actuals": {},
    "espnId": 4240750,
    "injuryStatus": "ACTIVE",
@@ -27398,6 +27418,16 @@
    "proTeamId": 6,
    "projection": null,
    "team": "DAL"
+  },
+  {
+   "actuals": {},
+   "espnId": 5103197,
+   "injuryStatus": "ACTIVE",
+   "name": "Tyren Montgomery",
+   "pos": "WR",
+   "proTeamId": 10,
+   "projection": null,
+   "team": "TEN"
   },
   {
    "actuals": {},
@@ -27653,6 +27683,16 @@
   },
   {
    "actuals": {},
+   "espnId": 4696062,
+   "injuryStatus": "ACTIVE",
+   "name": "Antwane Wells Jr.",
+   "pos": "WR",
+   "proTeamId": 1,
+   "projection": null,
+   "team": "ATL"
+  },
+  {
+   "actuals": {},
    "espnId": 2977800,
    "injuryStatus": "ACTIVE",
    "name": "Alex Erickson",
@@ -27747,16 +27787,6 @@
    "injuryStatus": "ACTIVE",
    "name": "Lawrence Cager",
    "pos": "TE",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
-   "actuals": {},
-   "espnId": 4249616,
-   "injuryStatus": "ACTIVE",
-   "name": "Owen Wright",
-   "pos": "RB",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -28187,9 +28217,9 @@
    "injuryStatus": "ACTIVE",
    "name": "Zach Davidson",
    "pos": "TE",
-   "proTeamId": 0,
+   "proTeamId": 2,
    "projection": null,
-   "team": null
+   "team": "BUF"
   },
   {
    "actuals": {
@@ -28209,16 +28239,6 @@
    "injuryStatus": "QUESTIONABLE",
    "name": "Tyree Jackson",
    "pos": "TE",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
-   "actuals": {},
-   "espnId": 4379405,
-   "injuryStatus": "ACTIVE",
-   "name": "Jaylen Johnson",
-   "pos": "WR",
    "proTeamId": 0,
    "projection": null,
    "team": null
@@ -28507,26 +28527,6 @@
    "proTeamId": 0,
    "projection": null,
    "team": null
-  },
-  {
-   "actuals": {},
-   "espnId": 5103197,
-   "injuryStatus": "ACTIVE",
-   "name": "Tyren Montgomery",
-   "pos": "WR",
-   "proTeamId": 10,
-   "projection": null,
-   "team": "TEN"
-  },
-  {
-   "actuals": {},
-   "espnId": 4696062,
-   "injuryStatus": "ACTIVE",
-   "name": "Antwane Wells Jr.",
-   "pos": "WR",
-   "proTeamId": 1,
-   "projection": null,
-   "team": "ATL"
   },
   {
    "actuals": {
@@ -30682,7 +30682,7 @@
     "9": 4.0
    },
    "espnId": 3055899,
-   "injuryStatus": "OUT",
+   "injuryStatus": "ACTIVE",
    "name": "Harrison Butker",
    "pos": "K",
    "proTeamId": 12,
@@ -31133,7 +31133,7 @@
     "9": 17.0
    },
    "espnId": 5082424,
-   "injuryStatus": "ACTIVE",
+   "injuryStatus": "OUT",
    "name": "Dominic Zvada",
    "pos": "K",
    "proTeamId": 19,
@@ -32448,6 +32448,44 @@
   },
   {
    "actuals": {
+    "15": 2.0
+   },
+   "espnId": 4566158,
+   "injuryStatus": "ACTIVE",
+   "name": "Ben Sauls",
+   "pos": "K",
+   "proTeamId": 19,
+   "projection": {
+    "appliedTotal": 8.48020301,
+    "stats": {
+     "198": 0.352331953,
+     "199": 0.507768561,
+     "200": 0.155436608,
+     "210": 1.0,
+     "214": 70.08578143,
+     "215": 14.80970835,
+     "216": 84.89548978,
+     "74": 0.352331953,
+     "75": 0.507768561,
+     "76": 0.155436608,
+     "77": 0.467079158,
+     "78": 0.580306927,
+     "79": 0.113227769,
+     "80": 1.001376462,
+     "81": 1.04540586,
+     "82": 0.044029398,
+     "83": 1.820787573,
+     "84": 2.133481348,
+     "85": 0.312693775,
+     "86": 2.158791006,
+     "87": 2.246674248,
+     "88": 0.087883242
+    }
+   },
+   "team": "NYG"
+  },
+  {
+   "actuals": {
     "1": 5.0,
     "11": 13.0,
     "12": 6.0,
@@ -32506,44 +32544,6 @@
    "proTeamId": 14,
    "projection": null,
    "team": "LAR"
-  },
-  {
-   "actuals": {
-    "15": 2.0
-   },
-   "espnId": 4566158,
-   "injuryStatus": "ACTIVE",
-   "name": "Ben Sauls",
-   "pos": "K",
-   "proTeamId": 19,
-   "projection": {
-    "appliedTotal": 8.48020301,
-    "stats": {
-     "198": 0.352331953,
-     "199": 0.507768561,
-     "200": 0.155436608,
-     "210": 1.0,
-     "214": 70.08578143,
-     "215": 14.80970835,
-     "216": 84.89548978,
-     "74": 0.352331953,
-     "75": 0.507768561,
-     "76": 0.155436608,
-     "77": 0.467079158,
-     "78": 0.580306927,
-     "79": 0.113227769,
-     "80": 1.001376462,
-     "81": 1.04540586,
-     "82": 0.044029398,
-     "83": 1.820787573,
-     "84": 2.133481348,
-     "85": 0.312693775,
-     "86": 2.158791006,
-     "87": 2.246674248,
-     "88": 0.087883242
-    }
-   },
-   "team": "NYG"
   },
   {
    "actuals": {
@@ -32680,6 +32680,16 @@
    "team": null
   },
   {
+   "actuals": {},
+   "espnId": 14993,
+   "injuryStatus": "QUESTIONABLE",
+   "name": "Greg Zuerlein",
+   "pos": "K",
+   "proTeamId": 0,
+   "projection": null,
+   "team": null
+  },
+  {
    "actuals": {
     "10": 0.0,
     "12": 0.0,
@@ -32769,16 +32779,6 @@
   },
   {
    "actuals": {},
-   "espnId": 14993,
-   "injuryStatus": "QUESTIONABLE",
-   "name": "Greg Zuerlein",
-   "pos": "K",
-   "proTeamId": 0,
-   "projection": null,
-   "team": null
-  },
-  {
-   "actuals": {},
    "espnId": 4696736,
    "injuryStatus": "ACTIVE",
    "name": "Tanner Brown",
@@ -32838,6 +32838,6 @@
    "team": null
   }
  ],
- "fetchedAt": "2026-12-28T03:25:16Z",
+ "fetchedAt": "2026-12-29T04:59:29Z",
  "source": "espn_defaults"
 }

@@ -21,24 +21,8 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-28T03:25:17Z",
- "ideas": [
-  {
-   "get": [
-    "12522"
-   ],
-   "give": [
-    "10213"
-   ],
-   "myGain": 2.0,
-   "playoffGain": 2.0,
-   "stretchGain": 0,
-   "team": "Honorary Brown",
-   "theirGain": 0.2,
-   "thisWeek": 2.0,
-   "youthFlag": false
-  }
- ],
+ "generatedAt": "2026-12-29T04:59:30Z",
+ "ideas": [],
  "league": "fantasizing",
  "minIdeaGain": 2.0,
  "playoffWeeks": [
@@ -226,10 +210,10 @@
      "games": 11,
      "id": "12481",
      "name": "Cam Skattebo",
-     "points": 10.5,
+     "points": 10.4,
      "pos": "RB",
      "ppg": 12.4,
-     "rate": 10.5,
+     "rate": 10.4,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "NYG",
@@ -290,10 +274,10 @@
      "games": 13,
      "id": "11729",
      "name": "Sione Vaki",
-     "points": 2.4,
+     "points": 2.8,
      "pos": "RB",
      "ppg": 3.9,
-     "rate": 2.4,
+     "rate": 2.8,
      "rateFrom": "projection",
      "slot": "BN",
      "team": "DET",
@@ -332,10 +316,10 @@
      "games": 13,
      "id": "9221",
      "name": "Jahmyr Gibbs",
-     "points": 26.9,
+     "points": 27.0,
      "pos": "RB",
      "ppg": 29.5,
-     "rate": 26.9,
+     "rate": 27.0,
      "rateFrom": "projection",
      "slot": "RB",
      "team": "DET",
@@ -570,7 +554,9 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 14,
      "id": "6786",
      "name": "CeeDee Lamb",
@@ -616,7 +602,7 @@
      "yearsExp": 13
     },
     {
-     "age": 25,
+     "age": 26,
      "eligible": true,
      "flags": [
       "QUESTIONABLE"
@@ -1116,10 +1102,10 @@
      "games": 14,
      "id": "8131",
      "name": "Isaiah Likely",
-     "points": 14.4,
+     "points": 14.3,
      "pos": "TE",
      "ppg": 14.8,
-     "rate": 14.4,
+     "rate": 14.3,
      "rateFrom": "projection",
      "slot": "TE",
      "team": "NYG",
@@ -1521,16 +1507,14 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 14,
      "id": "7547",
      "name": "Amon-Ra St. Brown",
-     "points": 16.8,
+     "points": 16.7,
      "pos": "WR",
      "ppg": 18.8,
-     "rate": 16.8,
+     "rate": 16.7,
      "rateFrom": "projection",
      "slot": "WR",
      "team": "DET",
@@ -2295,7 +2279,7 @@
      "games": 14,
      "id": "11539",
      "name": "Jake Bates",
-     "points": 9.5,
+     "points": 9.6,
      "pos": "K",
      "ppg": 9.2,
      "rate": 9.2,
@@ -2876,14 +2860,14 @@
     },
     {
      "age": 27,
-     "eligible": true,
+     "eligible": false,
      "flags": [
-      "QUESTIONABLE"
+      "OUT"
      ],
      "games": 1,
      "id": "8205",
      "name": "Isiah Pacheco",
-     "points": 1.8,
+     "points": 2.0,
      "pos": "RB",
      "ppg": 8.7,
      "rate": 0.0,
@@ -3163,10 +3147,10 @@
      "games": 14,
      "id": "3163",
      "name": "Jared Goff",
-     "points": 17.6,
+     "points": 17.7,
      "pos": "QB",
      "ppg": 18.0,
-     "rate": 17.6,
+     "rate": 17.7,
      "rateFrom": "projection",
      "slot": "QB",
      "team": "DET",
@@ -3386,28 +3370,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:16Z",
+   "lastUpdated": "2026-12-29T04:59:29Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:17.000Z",
+   "lastUpdated": "2026-12-29T04:59:30.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:16Z",
+   "lastUpdated": "2026-12-29T04:59:30Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:14Z",
+   "lastUpdated": "2026-12-29T04:59:28Z",
    "ok": true,
    "stale": false,
    "state": "fresh"

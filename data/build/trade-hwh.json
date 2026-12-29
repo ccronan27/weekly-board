@@ -21,7 +21,7 @@
    "WR"
   ]
  },
- "generatedAt": "2026-12-28T03:25:17Z",
+ "generatedAt": "2026-12-29T04:59:30Z",
  "ideas": [
   {
    "get": [
@@ -45,12 +45,12 @@
    "give": [
     "3163"
    ],
-   "myGain": 4.0,
-   "playoffGain": 4.0,
+   "myGain": 3.9,
+   "playoffGain": 3.9,
    "stretchGain": 0,
    "team": "Adam4Arbutus",
-   "theirGain": 7.4,
-   "thisWeek": -10.2,
+   "theirGain": 7.5,
+   "thisWeek": -10.3,
    "youthFlag": false
   },
   {
@@ -506,7 +506,7 @@
      "yearsExp": 7
     },
     {
-     "age": 25,
+     "age": 26,
      "eligible": true,
      "flags": [
       "QUESTIONABLE"
@@ -1069,10 +1069,10 @@
      "games": 11,
      "id": "12481",
      "name": "Cam Skattebo",
-     "points": 10.5,
+     "points": 10.4,
      "pos": "RB",
      "ppg": 12.4,
-     "rate": 10.5,
+     "rate": 10.4,
      "rateFrom": "projection",
      "slot": "START",
      "team": "NYG",
@@ -1191,10 +1191,10 @@
      "games": 13,
      "id": "9221",
      "name": "Jahmyr Gibbs",
-     "points": 26.9,
+     "points": 27.0,
      "pos": "RB",
      "ppg": 29.5,
-     "rate": 26.9,
+     "rate": 27.0,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DET",
@@ -1267,7 +1267,9 @@
     {
      "age": 31,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 14,
      "id": "4147",
      "name": "Samaje Perine",
@@ -1441,10 +1443,10 @@
      "games": 14,
      "id": "3163",
      "name": "Jared Goff",
-     "points": 18.2,
+     "points": 18.3,
      "pos": "QB",
      "ppg": 18.3,
-     "rate": 18.2,
+     "rate": 18.3,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DET",
@@ -1505,10 +1507,10 @@
      "games": 14,
      "id": "8131",
      "name": "Isaiah Likely",
-     "points": 14.4,
+     "points": 14.3,
      "pos": "TE",
      "ppg": 14.8,
-     "rate": 14.4,
+     "rate": 14.3,
      "rateFrom": "projection",
      "slot": "START",
      "team": "NYG",
@@ -1720,7 +1722,9 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [],
+     "flags": [
+      "QUESTIONABLE"
+     ],
      "games": 14,
      "id": "6786",
      "name": "CeeDee Lamb",
@@ -2790,16 +2794,14 @@
     {
      "age": 27,
      "eligible": true,
-     "flags": [
-      "QUESTIONABLE"
-     ],
+     "flags": [],
      "games": 14,
      "id": "7547",
      "name": "Amon-Ra St. Brown",
-     "points": 16.8,
+     "points": 16.7,
      "pos": "WR",
      "ppg": 18.8,
-     "rate": 16.8,
+     "rate": 16.7,
      "rateFrom": "projection",
      "slot": "START",
      "team": "DET",
@@ -2950,6 +2952,24 @@
      "yearsExp": null
     },
     {
+     "age": 24,
+     "eligible": false,
+     "flags": [
+      "OUT"
+     ],
+     "games": 9,
+     "id": "12535",
+     "name": "Isaac TeSlaa",
+     "points": 6.7,
+     "pos": "WR",
+     "ppg": 6.1,
+     "rate": 6.1,
+     "rateFrom": "season",
+     "slot": "BN",
+     "team": "DET",
+     "yearsExp": 1
+    },
+    {
      "age": 23,
      "eligible": true,
      "flags": [],
@@ -2964,22 +2984,6 @@
      "slot": "BN",
      "team": "KC",
      "yearsExp": 0
-    },
-    {
-     "age": 24,
-     "eligible": true,
-     "flags": [],
-     "games": 9,
-     "id": "12535",
-     "name": "Isaac TeSlaa",
-     "points": 5.6,
-     "pos": "WR",
-     "ppg": 6.1,
-     "rate": 5.6,
-     "rateFrom": "projection",
-     "slot": "BN",
-     "team": "DET",
-     "yearsExp": 1
     },
     {
      "age": 26,
@@ -3294,35 +3298,35 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:16Z",
+   "lastUpdated": "2026-12-29T04:59:29Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:16Z",
+   "lastUpdated": "2026-12-29T04:59:30Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_leagues": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:14Z",
+   "lastUpdated": "2026-12-29T04:59:27Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_players": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:14Z",
+   "lastUpdated": "2026-12-29T04:59:28Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-28T03:25:14Z",
+   "lastUpdated": "2026-12-29T04:59:28Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
