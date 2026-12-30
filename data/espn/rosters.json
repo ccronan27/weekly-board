@@ -739,39 +739,88 @@
    "week": 15
   },
   {
+   "awayPoints": 96.3,
    "awayTeamId": 2,
+   "homePoints": 90.94,
    "homeTeamId": 4,
    "week": 16
   },
   {
+   "awayPoints": 83.74,
    "awayTeamId": 9,
+   "homePoints": 109.08,
    "homeTeamId": 6,
    "week": 16
   },
   {
+   "awayPoints": 88.1,
    "awayTeamId": 10,
+   "homePoints": 112.18,
    "homeTeamId": 11,
    "week": 16
   },
   {
+   "awayPoints": 101.56,
    "awayTeamId": 13,
+   "homePoints": 128.82,
    "homeTeamId": 5,
    "week": 16
   },
   {
+   "awayPoints": 128.54,
    "awayTeamId": 1,
+   "homePoints": 104.96,
    "homeTeamId": 14,
    "week": 16
   },
   {
+   "awayPoints": 66.0,
    "awayTeamId": 8,
+   "homePoints": 105.34,
    "homeTeamId": 7,
    "week": 16
   },
   {
+   "awayPoints": 64.68,
    "awayTeamId": 3,
+   "homePoints": 104.4,
    "homeTeamId": 12,
    "week": 16
+  },
+  {
+   "awayTeamId": 2,
+   "homeTeamId": 6,
+   "week": 17
+  },
+  {
+   "awayTeamId": 9,
+   "homeTeamId": 4,
+   "week": 17
+  },
+  {
+   "awayTeamId": 5,
+   "homeTeamId": 11,
+   "week": 17
+  },
+  {
+   "awayTeamId": 13,
+   "homeTeamId": 10,
+   "week": 17
+  },
+  {
+   "awayTeamId": 1,
+   "homeTeamId": 7,
+   "week": 17
+  },
+  {
+   "awayTeamId": 12,
+   "homeTeamId": 14,
+   "week": 17
+  },
+  {
+   "awayTeamId": 3,
+   "homeTeamId": 8,
+   "week": 17
   }
  ],
  "season": 2026,
@@ -1020,7 +1069,7 @@
    "wins": 6
   }
  ],
- "syncedAt": "2026-12-29T04:59:30.000Z",
+ "syncedAt": "2026-12-30T10:30:28.000Z",
  "teams": [
   {
    "name": "JSN Lover",
@@ -1213,7 +1262,7 @@
      "name": "Kenny Gainwell",
      "pos": "RB",
      "proTeamId": 27,
-     "slot": "BN"
+     "slot": "IR"
     },
     {
      "espnId": -16002,
@@ -1229,7 +1278,7 @@
      "name": "Pat Freiermuth",
      "pos": "TE",
      "proTeamId": 23,
-     "slot": "IR"
+     "slot": "BN"
     },
     {
      "espnId": 5081335,
@@ -1613,7 +1662,7 @@
      "name": "George Pickens",
      "pos": "WR",
      "proTeamId": 6,
-     "slot": "FLEX"
+     "slot": "WR"
     },
     {
      "espnId": 4361579,
@@ -1621,7 +1670,7 @@
      "name": "Javonte Williams",
      "pos": "RB",
      "proTeamId": 6,
-     "slot": "RB"
+     "slot": "FLEX"
     },
     {
      "espnId": 4431299,
@@ -1629,7 +1678,7 @@
      "name": "Rome Odunze",
      "pos": "WR",
      "proTeamId": 3,
-     "slot": "WR"
+     "slot": "BN"
     },
     {
      "espnId": 4596448,
@@ -1637,7 +1686,7 @@
      "name": "Bucky Irving",
      "pos": "RB",
      "proTeamId": 27,
-     "slot": "BN"
+     "slot": "IR"
     },
     {
      "espnId": 4360761,
@@ -1661,7 +1710,7 @@
      "name": "Jalen Coker",
      "pos": "WR",
      "proTeamId": 29,
-     "slot": "BN"
+     "slot": "FLEX"
     },
     {
      "espnId": 4880281,
@@ -1688,14 +1737,6 @@
      "slot": "K"
     },
     {
-     "espnId": 4686728,
-     "injuryStatus": "NORMAL",
-     "name": "Gunnar Helm",
-     "pos": "TE",
-     "proTeamId": 10,
-     "slot": "TE"
-    },
-    {
      "espnId": -16034,
      "injuryStatus": "NORMAL",
      "name": "Texans D/ST",
@@ -1709,7 +1750,23 @@
      "name": "Justice Hill",
      "pos": "RB",
      "proTeamId": 33,
-     "slot": "FLEX"
+     "slot": "RB"
+    },
+    {
+     "espnId": 4569682,
+     "injuryStatus": "NORMAL",
+     "name": "Audric Estime",
+     "pos": "RB",
+     "proTeamId": 18,
+     "slot": "BN"
+    },
+    {
+     "espnId": 4360248,
+     "injuryStatus": "NORMAL",
+     "name": "Kyle Pitts Sr.",
+     "pos": "TE",
+     "proTeamId": 1,
+     "slot": "TE"
     }
    ],
    "teamId": 6
@@ -2195,7 +2252,7 @@
      "name": "Travis Etienne Jr.",
      "pos": "RB",
      "proTeamId": 18,
-     "slot": "FLEX"
+     "slot": "RB"
     },
     {
      "espnId": 16800,
@@ -2243,7 +2300,7 @@
      "name": "Rhamondre Stevenson",
      "pos": "RB",
      "proTeamId": 17,
-     "slot": "RB"
+     "slot": "FLEX"
     },
     {
      "espnId": 4432708,
@@ -2251,7 +2308,7 @@
      "name": "Marvin Harrison Jr.",
      "pos": "WR",
      "proTeamId": 34,
-     "slot": "BN"
+     "slot": "WR"
     },
     {
      "espnId": 5081397,
@@ -2291,7 +2348,7 @@
      "name": "Elic Ayomanor",
      "pos": "WR",
      "proTeamId": 10,
-     "slot": "WR"
+     "slot": "BN"
     }
    ],
    "teamId": 11
@@ -2439,7 +2496,7 @@
      "name": "Emeka Egbuka",
      "pos": "WR",
      "proTeamId": 27,
-     "slot": "BN"
+     "slot": "WR"
     },
     {
      "espnId": 4430027,
@@ -2455,7 +2512,7 @@
      "name": "Mike Evans",
      "pos": "WR",
      "proTeamId": 25,
-     "slot": "BN"
+     "slot": "WR"
     },
     {
      "espnId": 4241416,
@@ -2495,7 +2552,7 @@
      "name": "Packers D/ST",
      "pos": "D/ST",
      "proTeamId": 9,
-     "slot": "BN"
+     "slot": "D/ST"
     },
     {
      "espnId": 4597500,
@@ -2503,7 +2560,7 @@
      "name": "Adonai Mitchell",
      "pos": "WR",
      "proTeamId": 20,
-     "slot": "WR"
+     "slot": "BN"
     },
     {
      "espnId": -16003,
@@ -2511,7 +2568,7 @@
      "name": "Bears D/ST",
      "pos": "D/ST",
      "proTeamId": 3,
-     "slot": "D/ST"
+     "slot": "BN"
     },
     {
      "espnId": 4600981,
@@ -2519,7 +2576,7 @@
      "name": "Pat Bryant",
      "pos": "WR",
      "proTeamId": 7,
-     "slot": "WR"
+     "slot": "BN"
     },
     {
      "espnId": 3912547,
@@ -2651,5 +2708,5 @@
    "teamId": 14
   }
  ],
- "week": 16
+ "week": 17
 }
