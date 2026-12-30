@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T10:30:29Z",
+ "generatedAt": "2026-12-30T13:15:54Z",
  "league": "fantasizing",
  "players": [
   {
@@ -164,11 +164,11 @@
    "teamName": "2024 Purdue Football"
   },
   {
-   "ceiling": 33.8,
+   "ceiling": 33.7,
    "eligible": true,
    "espn": 21.4,
    "flags": [],
-   "floor": 12.7,
+   "floor": 12.5,
    "game": {
     "home": false,
     "implied": 24.5,
@@ -184,7 +184,7 @@
    "locked": false,
    "name": "Jaxon Smith-Njigba",
    "newsUpdated": "2026-12-26T17:15:47Z",
-   "points": 23.2,
+   "points": 23.1,
    "pos": "WR",
    "ppg": 25.5,
    "recent": [
@@ -206,7 +206,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 25.1,
+   "rotowire": 24.8,
    "sd": 10.57,
    "sources": [
     "espn",
@@ -791,7 +791,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 17.3,
+   "rotowire": 17.4,
    "sd": 10.01,
    "sources": [
     "espn",
@@ -2398,7 +2398,7 @@
    "teamName": "Emeka Me Bust"
   },
   {
-   "ceiling": 23.2,
+   "ceiling": 23.1,
    "eligible": true,
    "espn": 14.5,
    "flags": [],
@@ -2418,7 +2418,7 @@
    "locked": false,
    "name": "Sam Darnold",
    "newsUpdated": "2026-12-26T17:20:46Z",
-   "points": 15.0,
+   "points": 14.9,
    "pos": "QB",
    "ppg": 14.2,
    "recent": [
@@ -2440,7 +2440,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 15.5,
+   "rotowire": 15.4,
    "sd": 8.17,
    "sources": [
     "espn",
@@ -2449,112 +2449,6 @@
    "status": null,
    "team": "SEA",
    "teamName": "Emeka Me Bust"
-  },
-  {
-   "ceiling": 22.7,
-   "eligible": true,
-   "espn": 15.7,
-   "flags": [],
-   "floor": 7.1,
-   "game": {
-    "home": true,
-    "implied": 21.0,
-    "kickoff": "2027-01-03T18:00Z",
-    "opp": "SEA",
-    "oppImplied": 24.5,
-    "spread": 3.5,
-    "total": 45.5
-   },
-   "games": 15,
-   "id": "9228",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Bryce Young",
-   "newsUpdated": "2026-12-28T03:10:06Z",
-   "points": 14.9,
-   "pos": "QB",
-   "ppg": 18.9,
-   "recent": [
-    {
-     "pts": 20.2,
-     "week": 13
-    },
-    {
-     "pts": 28.2,
-     "week": 14
-    },
-    {
-     "pts": 30.5,
-     "week": 15
-    },
-    {
-     "pts": 13.3,
-     "week": 16
-    }
-   ],
-   "rostered": true,
-   "rotowire": 14.1,
-   "sd": 7.82,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "CAR",
-   "teamName": "C0K3 H3AD"
-  },
-  {
-   "ceiling": 25.6,
-   "eligible": true,
-   "espn": 14.9,
-   "flags": [],
-   "floor": 4.2,
-   "game": {
-    "home": true,
-    "implied": 21.0,
-    "kickoff": "2027-01-03T18:00Z",
-    "opp": "SEA",
-    "oppImplied": 24.5,
-    "spread": 3.5,
-    "total": 45.5
-   },
-   "games": 15,
-   "id": "12526",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Tetairoa McMillan",
-   "newsUpdated": "2026-12-28T03:05:07Z",
-   "points": 14.9,
-   "pos": "WR",
-   "ppg": 17.3,
-   "recent": [
-    {
-     "pts": 22.4,
-     "week": 13
-    },
-    {
-     "pts": 18.1,
-     "week": 14
-    },
-    {
-     "pts": 34.1,
-     "week": 15
-    },
-    {
-     "pts": 21.7,
-     "week": 16
-    }
-   ],
-   "rostered": true,
-   "rotowire": 14.8,
-   "sd": 10.7,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "CAR",
-   "teamName": "I Aint Brown"
   },
   {
    "ceiling": 23.5,
@@ -2768,6 +2662,112 @@
    ],
    "status": "QUESTIONABLE",
    "team": "TEN",
+   "teamName": "I Aint Brown"
+  },
+  {
+   "ceiling": 22.7,
+   "eligible": true,
+   "espn": 15.7,
+   "flags": [],
+   "floor": 7.0,
+   "game": {
+    "home": true,
+    "implied": 21.0,
+    "kickoff": "2027-01-03T18:00Z",
+    "opp": "SEA",
+    "oppImplied": 24.5,
+    "spread": 3.5,
+    "total": 45.5
+   },
+   "games": 15,
+   "id": "9228",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Bryce Young",
+   "newsUpdated": "2026-12-28T03:10:06Z",
+   "points": 14.8,
+   "pos": "QB",
+   "ppg": 18.9,
+   "recent": [
+    {
+     "pts": 20.2,
+     "week": 13
+    },
+    {
+     "pts": 28.2,
+     "week": 14
+    },
+    {
+     "pts": 30.5,
+     "week": 15
+    },
+    {
+     "pts": 13.3,
+     "week": 16
+    }
+   ],
+   "rostered": true,
+   "rotowire": 13.9,
+   "sd": 7.82,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "CAR",
+   "teamName": "C0K3 H3AD"
+  },
+  {
+   "ceiling": 25.5,
+   "eligible": true,
+   "espn": 14.9,
+   "flags": [],
+   "floor": 4.1,
+   "game": {
+    "home": true,
+    "implied": 21.0,
+    "kickoff": "2027-01-03T18:00Z",
+    "opp": "SEA",
+    "oppImplied": 24.5,
+    "spread": 3.5,
+    "total": 45.5
+   },
+   "games": 15,
+   "id": "12526",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Tetairoa McMillan",
+   "newsUpdated": "2026-12-28T03:05:07Z",
+   "points": 14.8,
+   "pos": "WR",
+   "ppg": 17.3,
+   "recent": [
+    {
+     "pts": 22.4,
+     "week": 13
+    },
+    {
+     "pts": 18.1,
+     "week": 14
+    },
+    {
+     "pts": 34.1,
+     "week": 15
+    },
+    {
+     "pts": 21.7,
+     "week": 16
+    }
+   ],
+   "rostered": true,
+   "rotowire": 14.7,
+   "sd": 10.7,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "CAR",
    "teamName": "I Aint Brown"
   },
   {
@@ -5089,59 +5089,6 @@
    "teamName": "Fantasy Virgin"
   },
   {
-   "ceiling": 21.2,
-   "eligible": true,
-   "espn": 11.3,
-   "flags": [],
-   "floor": 1.2,
-   "game": {
-    "home": true,
-    "implied": 21.0,
-    "kickoff": "2027-01-03T18:00Z",
-    "opp": "SEA",
-    "oppImplied": 24.5,
-    "spread": 3.5,
-    "total": 45.5
-   },
-   "games": 14,
-   "id": "11646",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Jalen Coker",
-   "newsUpdated": "2026-12-28T03:20:07Z",
-   "points": 11.2,
-   "pos": "WR",
-   "ppg": 11.6,
-   "recent": [
-    {
-     "pts": 2.0,
-     "week": 13
-    },
-    {
-     "pts": 17.0,
-     "week": 14
-    },
-    {
-     "pts": 4.8,
-     "week": 15
-    },
-    {
-     "pts": 14.8,
-     "week": 16
-    }
-   ],
-   "rostered": true,
-   "rotowire": 11.0,
-   "sd": 9.97,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "CAR",
-   "teamName": "C0K3 H3AD"
-  },
-  {
    "ceiling": 17.3,
    "eligible": true,
    "espn": 12.2,
@@ -5246,6 +5193,59 @@
    "status": null,
    "team": "NYG",
    "teamName": null
+  },
+  {
+   "ceiling": 21.1,
+   "eligible": true,
+   "espn": 11.3,
+   "flags": [],
+   "floor": 1.2,
+   "game": {
+    "home": true,
+    "implied": 21.0,
+    "kickoff": "2027-01-03T18:00Z",
+    "opp": "SEA",
+    "oppImplied": 24.5,
+    "spread": 3.5,
+    "total": 45.5
+   },
+   "games": 14,
+   "id": "11646",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Jalen Coker",
+   "newsUpdated": "2026-12-28T03:20:07Z",
+   "points": 11.1,
+   "pos": "WR",
+   "ppg": 11.6,
+   "recent": [
+    {
+     "pts": 2.0,
+     "week": 13
+    },
+    {
+     "pts": 17.0,
+     "week": 14
+    },
+    {
+     "pts": 4.8,
+     "week": 15
+    },
+    {
+     "pts": 14.8,
+     "week": 16
+    }
+   ],
+   "rostered": true,
+   "rotowire": 10.9,
+   "sd": 9.97,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "CAR",
+   "teamName": "C0K3 H3AD"
   },
   {
    "ceiling": 17.7,
@@ -8648,7 +8648,7 @@
    "teamName": "Slimelord’s Nickolodean"
   },
   {
-   "ceiling": 12.3,
+   "ceiling": 12.2,
    "eligible": true,
    "espn": 7.7,
    "flags": [],
@@ -8690,7 +8690,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 7.9,
+   "rotowire": 7.8,
    "sd": 4.46,
    "sources": [
     "espn",
@@ -8758,7 +8758,7 @@
    "eligible": true,
    "espn": 9.1,
    "flags": [],
-   "floor": 0.1,
+   "floor": 0.2,
    "game": {
     "home": false,
     "implied": 24.5,
@@ -8796,7 +8796,7 @@
     }
    ],
    "rostered": true,
-   "rotowire": 6.4,
+   "rotowire": 6.5,
    "sd": 7.64,
    "sources": [
     "espn",
@@ -9975,59 +9975,6 @@
    "teamName": null
   },
   {
-   "ceiling": 11.8,
-   "eligible": true,
-   "espn": 7.5,
-   "flags": [],
-   "floor": 2.3,
-   "game": {
-    "home": false,
-    "implied": 24.5,
-    "kickoff": "2027-01-03T18:00Z",
-    "opp": "CAR",
-    "oppImplied": 21.0,
-    "spread": -3.5,
-    "total": 45.5
-   },
-   "games": 15,
-   "id": "4039",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Cooper Kupp",
-   "newsUpdated": "2026-12-26T17:05:47Z",
-   "points": 7.1,
-   "pos": "WR",
-   "ppg": 7.3,
-   "recent": [
-    {
-     "pts": 2.2,
-     "week": 13
-    },
-    {
-     "pts": 7.2,
-     "week": 14
-    },
-    {
-     "pts": 16.6,
-     "week": 15
-    },
-    {
-     "pts": 2.2,
-     "week": 16
-    }
-   ],
-   "rostered": false,
-   "rotowire": 6.6,
-   "sd": 4.76,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "SEA",
-   "teamName": null
-  },
-  {
    "ceiling": 13.1,
    "eligible": true,
    "espn": 6.9,
@@ -10290,6 +10237,59 @@
    ],
    "status": null,
    "team": "CAR",
+   "teamName": null
+  },
+  {
+   "ceiling": 11.8,
+   "eligible": true,
+   "espn": 7.5,
+   "flags": [],
+   "floor": 2.3,
+   "game": {
+    "home": false,
+    "implied": 24.5,
+    "kickoff": "2027-01-03T18:00Z",
+    "opp": "CAR",
+    "oppImplied": 21.0,
+    "spread": -3.5,
+    "total": 45.5
+   },
+   "games": 15,
+   "id": "4039",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Cooper Kupp",
+   "newsUpdated": "2026-12-26T17:05:47Z",
+   "points": 7.0,
+   "pos": "WR",
+   "ppg": 7.3,
+   "recent": [
+    {
+     "pts": 2.2,
+     "week": 13
+    },
+    {
+     "pts": 7.2,
+     "week": 14
+    },
+    {
+     "pts": 16.6,
+     "week": 15
+    },
+    {
+     "pts": 2.2,
+     "week": 16
+    }
+   ],
+   "rostered": false,
+   "rotowire": 6.6,
+   "sd": 4.76,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "SEA",
    "teamName": null
   },
   {
@@ -10931,7 +10931,7 @@
    "teamName": "I Aint Brown"
   },
   {
-   "ceiling": 14.5,
+   "ceiling": 14.4,
    "eligible": true,
    "espn": 6.2,
    "flags": [],
@@ -11673,61 +11673,6 @@
    "teamName": "3rd and Likely"
   },
   {
-   "ceiling": 12.8,
-   "eligible": true,
-   "espn": 6.2,
-   "flags": [
-    "QUESTIONABLE"
-   ],
-   "floor": 0.0,
-   "game": {
-    "home": true,
-    "implied": 21.0,
-    "kickoff": "2027-01-03T18:00Z",
-    "opp": "SEA",
-    "oppImplied": 24.5,
-    "spread": 3.5,
-    "total": 45.5
-   },
-   "games": 11,
-   "id": "2505",
-   "injuryNotes": "Soreness",
-   "locked": false,
-   "name": "Darren Waller",
-   "newsUpdated": "2026-12-27T17:10:03Z",
-   "points": 6.2,
-   "pos": "TE",
-   "ppg": 9.4,
-   "recent": [
-    {
-     "pts": 4.4,
-     "week": 10
-    },
-    {
-     "pts": 7.2,
-     "week": 11
-    },
-    {
-     "pts": 2.4,
-     "week": 12
-    },
-    {
-     "pts": 12.1,
-     "week": 13
-    }
-   ],
-   "rostered": false,
-   "rotowire": 6.2,
-   "sd": 6.63,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": "QUESTIONABLE",
-   "team": "CAR",
-   "teamName": null
-  },
-  {
    "ceiling": 9.2,
    "eligible": true,
    "espn": 7.1,
@@ -11889,6 +11834,61 @@
    "teamName": null
   },
   {
+   "ceiling": 12.8,
+   "eligible": true,
+   "espn": 6.2,
+   "flags": [
+    "QUESTIONABLE"
+   ],
+   "floor": 0.0,
+   "game": {
+    "home": true,
+    "implied": 21.0,
+    "kickoff": "2027-01-03T18:00Z",
+    "opp": "SEA",
+    "oppImplied": 24.5,
+    "spread": 3.5,
+    "total": 45.5
+   },
+   "games": 11,
+   "id": "2505",
+   "injuryNotes": "Soreness",
+   "locked": false,
+   "name": "Darren Waller",
+   "newsUpdated": "2026-12-27T17:10:03Z",
+   "points": 6.1,
+   "pos": "TE",
+   "ppg": 9.4,
+   "recent": [
+    {
+     "pts": 4.4,
+     "week": 10
+    },
+    {
+     "pts": 7.2,
+     "week": 11
+    },
+    {
+     "pts": 2.4,
+     "week": 12
+    },
+    {
+     "pts": 12.1,
+     "week": 13
+    }
+   ],
+   "rostered": false,
+   "rotowire": 6.1,
+   "sd": 6.63,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": "QUESTIONABLE",
+   "team": "CAR",
+   "teamName": null
+  },
+  {
    "ceiling": 10.5,
    "eligible": true,
    "espn": 6.1,
@@ -11993,59 +11993,6 @@
    "status": null,
    "team": "KC",
    "teamName": "3rd and Likely"
-  },
-  {
-   "ceiling": 9.7,
-   "eligible": true,
-   "espn": 6.1,
-   "flags": [],
-   "floor": 2.3,
-   "game": {
-    "home": false,
-    "implied": 24.5,
-    "kickoff": "2027-01-03T18:00Z",
-    "opp": "CAR",
-    "oppImplied": 21.0,
-    "spread": -3.5,
-    "total": 45.5
-   },
-   "games": 12,
-   "id": "8676",
-   "injuryNotes": null,
-   "locked": false,
-   "name": "Rashid Shaheed",
-   "newsUpdated": "2026-12-26T17:05:47Z",
-   "points": 6.0,
-   "pos": "WR",
-   "ppg": 4.8,
-   "recent": [
-    {
-     "pts": 4.2,
-     "week": 13
-    },
-    {
-     "pts": 3.7,
-     "week": 14
-    },
-    {
-     "pts": 1.8,
-     "week": 15
-    },
-    {
-     "pts": 4.0,
-     "week": 16
-    }
-   ],
-   "rostered": false,
-   "rotowire": 5.8,
-   "sd": 3.7,
-   "sources": [
-    "espn",
-    "rotowire"
-   ],
-   "status": null,
-   "team": "SEA",
-   "teamName": null
   },
   {
    "ceiling": 12.5,
@@ -12257,6 +12204,59 @@
    ],
    "status": null,
    "team": "ATL",
+   "teamName": null
+  },
+  {
+   "ceiling": 9.6,
+   "eligible": true,
+   "espn": 6.1,
+   "flags": [],
+   "floor": 2.2,
+   "game": {
+    "home": false,
+    "implied": 24.5,
+    "kickoff": "2027-01-03T18:00Z",
+    "opp": "CAR",
+    "oppImplied": 21.0,
+    "spread": -3.5,
+    "total": 45.5
+   },
+   "games": 12,
+   "id": "8676",
+   "injuryNotes": null,
+   "locked": false,
+   "name": "Rashid Shaheed",
+   "newsUpdated": "2026-12-26T17:05:47Z",
+   "points": 5.9,
+   "pos": "WR",
+   "ppg": 4.8,
+   "recent": [
+    {
+     "pts": 4.2,
+     "week": 13
+    },
+    {
+     "pts": 3.7,
+     "week": 14
+    },
+    {
+     "pts": 1.8,
+     "week": 15
+    },
+    {
+     "pts": 4.0,
+     "week": 16
+    }
+   ],
+   "rostered": false,
+   "rotowire": 5.8,
+   "sd": 3.7,
+   "sources": [
+    "espn",
+    "rotowire"
+   ],
+   "status": null,
+   "team": "SEA",
    "teamName": null
   },
   {
@@ -15007,7 +15007,7 @@
     }
    ],
    "rostered": false,
-   "rotowire": 3.3,
+   "rotowire": 3.4,
    "sd": 4.9,
    "sources": [
     "espn",
@@ -25477,28 +25477,28 @@
  "sources": {
   "espn_defaults": {
    "error": null,
-   "lastUpdated": "2026-12-30T10:30:28Z",
+   "lastUpdated": "2026-12-30T13:15:53Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "espn_rosters": {
    "error": null,
-   "lastUpdated": "2026-12-30T10:30:28.000Z",
+   "lastUpdated": "2026-12-30T13:15:54.000Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "nflverse_lines": {
    "error": null,
-   "lastUpdated": "2026-12-30T10:30:28Z",
+   "lastUpdated": "2026-12-30T13:15:54Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
   },
   "sleeper_projections": {
    "error": null,
-   "lastUpdated": "2026-12-30T10:30:26Z",
+   "lastUpdated": "2026-12-30T13:15:52Z",
    "ok": true,
    "stale": false,
    "state": "fresh"
