@@ -1070,7 +1070,7 @@
     "wins": 6
    }
   ],
-  "syncedAt": "2026-12-30T13:15:54.000Z",
+  "syncedAt": "2027-01-01T01:20:33.000Z",
   "teams": [
    {
     "name": "JSN Lover",
@@ -1537,7 +1537,7 @@
       "name": "Jeremiyah Love",
       "pos": "RB",
       "proTeamId": 22,
-      "slot": "IR"
+      "slot": "BN"
      },
      {
       "espnId": 4429615,
@@ -1596,14 +1596,6 @@
       "slot": "FLEX"
      },
      {
-      "espnId": 4832955,
-      "injuryStatus": "NORMAL",
-      "name": "Emmett Johnson",
-      "pos": "RB",
-      "proTeamId": 12,
-      "slot": "BN"
-     },
-     {
       "espnId": 4372016,
       "injuryStatus": "NORMAL",
       "name": "Jaylen Waddle",
@@ -1617,15 +1609,7 @@
       "name": "Chiefs D/ST",
       "pos": "D/ST",
       "proTeamId": 12,
-      "slot": "BN"
-     },
-     {
-      "espnId": 4429084,
-      "injuryStatus": "NORMAL",
-      "name": "Anthony Richardson Sr.",
-      "pos": "QB",
-      "proTeamId": 11,
-      "slot": "QB"
+      "slot": "D/ST"
      },
      {
       "espnId": 4430871,
@@ -1641,7 +1625,15 @@
       "name": "Saints D/ST",
       "pos": "D/ST",
       "proTeamId": 18,
-      "slot": "D/ST"
+      "slot": "BN"
+     },
+     {
+      "espnId": 2969939,
+      "injuryStatus": "NORMAL",
+      "name": "Jameis Winston",
+      "pos": "QB",
+      "proTeamId": 19,
+      "slot": "QB"
      }
     ],
     "teamId": 5
@@ -2711,6 +2703,6 @@
   ],
   "week": 17
  },
- "fetchedAt": "2026-12-30T13:15:54Z",
+ "fetchedAt": "2027-01-01T01:20:33Z",
  "source": "espn_league"
 }
